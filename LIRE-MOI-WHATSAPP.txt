@@ -1,0 +1,45 @@
+ROBOT WHATSAPP DE JETSON AI
+===========================
+
+Les élèves écrivent à un numéro WhatsApp et Jetson AI répond : questions de cours, photos d'exercices ou de copies,
+messages vocaux, quatre modes (Comprendre, M'entraîner, Corriger ma copie, Réviser un examen). Les cours sont utilisés comme dans le site.
+
+CE QUE FAIT LE ROBOT
+- Premier message : il se présente et demande la classe (1 = 6e ... 7 = Terminale, 0 = autre).
+- Ensuite l'élève pose n'importe quelle question. Le robot se souvient des 10 derniers échanges.
+- Photo : il lit l'exercice ou la copie. Message vocal : il le transcrit puis répond.
+- Commandes : "menu" (aide), "mode 1/2/3/4", "niveau" (changer de classe), "effacer" (supprime classe et historique).
+- Les réponses sont découpées si elles sont longues, et le texte est adapté à WhatsApp.
+- Anti-spam : au-delà de 10 messages par minute pour un même numéro, il demande d'attendre. Aucune limite par jour.
+
+CE QU'IL TE FAUT
+- La version en ligne de Jetson AI (adresse https), car Meta doit pouvoir joindre ton serveur.
+- Un compte Facebook, un compte développeur (developers.facebook.com) et un compte Meta Business.
+- Un numéro de téléphone réservé au robot (pas un numéro déjà utilisé dans WhatsApp). Pour les essais, Meta fournit un numéro de test.
+
+ÉTAPES (les écrans de Meta changent parfois : suis les mêmes idées)
+1. developers.facebook.com > Mes applications > Créer une application > type "Entreprise" (Business) > ajoute le produit "WhatsApp".
+2. Menu WhatsApp > "API Setup" : note le "Phone number ID" et le jeton d'accès temporaire (valable environ 24 h, pour les essais).
+   Ajoute ton propre numéro dans la liste des destinataires de test.
+3. Chez ton hébergeur, ajoute ces variables d'environnement, puis redéploie :
+      WHATSAPP_TOKEN         = le jeton d'accès
+      WHATSAPP_PHONE_ID      = le Phone number ID
+      WHATSAPP_VERIFY_TOKEN  = un mot de passe que tu inventes (par exemple jetson-verif-2026)
+      WHATSAPP_APP_SECRET    = "Secret de l'application" (Paramètres de l'application > Général)
+4. WhatsApp > Configuration > Webhook > Modifier :
+      URL de rappel : https://TON-SITE/whatsapp
+      Jeton de vérification : le même mot de passe que WHATSAPP_VERIFY_TOKEN
+   Clique sur "Vérifier et enregistrer", puis abonne-toi au champ "messages".
+5. Depuis ton téléphone, écris "Bonjour" au numéro de test : le robot répond.
+
+POUR OUVRIR AU PUBLIC
+- Remplace le jeton temporaire par un jeton permanent (utilisateur système dans Meta Business).
+- Fais vérifier ton entreprise chez Meta et valider le nom du robot. Cela peut prendre du temps.
+- Les messages WhatsApp Business peuvent être payants selon le type de conversation et le pays : vérifie la grille tarifaire actuelle.
+- Donne aux élèves le lien https://wa.me/NUMERO (par exemple sur une affiche avec un QR code).
+
+VIE PRIVÉE (élèves mineurs)
+- Le robot garde : le numéro, la classe et les 20 derniers messages. L'élève peut tout supprimer en écrivant "effacer".
+- Les photos et les vocaux sont envoyés au fournisseur de l'IA pour être lus : à indiquer dans la politique de confidentialité.
+- Garde WHATSAPP_APP_SECRET renseigné : il vérifie que les messages viennent bien de Meta.
+- Ne partage jamais tes jetons ni ta clé API.

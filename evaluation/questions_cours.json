@@ -1,0 +1,5718 @@
+[
+ {
+  "n": 1,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE DANS LE MONDE",
+  "question": "Quelles mesures sont suggérées pour limiter les naissances face au risque de famine et de misère ?",
+  "points_attendus": [
+   "espacement des naissances",
+   "recul de l'âge de mariage",
+   "abstinence sexuelle"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 2,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE DANS LE MONDE",
+  "question": "Quelle forme souple de politique anti-nataliste existe ?",
+  "points_attendus": [
+   "sensibiliser",
+   "planning familial",
+   "scolarisation"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 3,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "Les facteurs de la mondialisation",
+  "question": "Quelle est la caractéristique essentielle d'une économie mondialisée ?",
+  "points_attendus": [
+   "répercussion immédiate des décisions ou des faits d'une région sur les autres"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 4,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "Les facteurs de la mondialisation",
+  "question": "Quel exemple illustre la répercussion immédiate des décisions dans une économie mondialisée ?",
+  "points_attendus": [
+   "paysan africain",
+   "cours du café"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 5,
+  "niveau": "1ère",
+  "matiere": "Histoire",
+  "lecon": "LES REVOLUTIONS INDUSTRIELLES",
+  "question": "Quelle découverte a permis de remplacer le charbon de bois comme source d'énergie lors de la révolution industrielle ?",
+  "points_attendus": [
+   "coke",
+   "Angleterre",
+   "houille"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 6,
+  "niveau": "1ère",
+  "matiere": "Histoire",
+  "lecon": "LES REVOLUTIONS INDUSTRIELLES",
+  "question": "Qui a découvert le courant électrique selon le cours sur les révolutions industrielles ?",
+  "points_attendus": [
+   "André-Marie Ampère"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 7,
+  "niveau": "1ère",
+  "matiere": "Histoire",
+  "lecon": "LA DEUXIEME GUERRE MONDIALE : CAUSES ET CONSEQUENCES",
+  "question": "Cite des conséquences de la Deuxième Guerre mondiale.",
+  "points_attendus": [
+   "création de l'ONU",
+   "nouvelles puissances",
+   "effondrement des régimes fascistes"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 8,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "La planète terre",
+  "question": "Que se passe-t-il aux équinoxes ?",
+  "points_attendus": [
+   "durée du jour égale à celle de la nuit (12 heures)",
+   "21 mars et 21 septembre",
+   "soleil à l'équateur"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 9,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "La planète terre",
+  "question": "Pourquoi la chaleur est-elle inégalement répartie sur la Terre ?",
+  "points_attendus": [
+   "inclinaison des rayons du soleil"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 10,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "LE MILIEU TROPICAL IVOIRIEN",
+  "question": "Quels types d'élevage pratique-t-on dans le milieu tropical ivoirien et pourquoi ?",
+  "points_attendus": [
+   "bovins, ovins, caprins, volailles",
+   "climat peu pluvieux",
+   "abondance d'herbes"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 11,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "LE MILIEU TROPICAL IVOIRIEN",
+  "question": "À quelles cultures la zone tropicale est-elle très adaptée ?",
+  "points_attendus": [
+   "cultures céréalières"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 12,
+  "niveau": "2nde",
+  "matiere": "Histoire",
+  "lecon": "LA CIVILISATION DE L’EGYPTE ANCIENNE",
+  "question": "Comment l'Égypte ancienne est-elle divisée et quelles sont les capitales ?",
+  "points_attendus": [
+   "Basse Égypte au nord (Memphis)",
+   "Haute Égypte au sud (Thèbes)"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 13,
+  "niveau": "2nde",
+  "matiere": "Histoire",
+  "lecon": "LA CIVILISATION DE L’EGYPTE ANCIENNE",
+  "question": "Sur quelle période s'étend la civilisation de l'Égypte ancienne ?",
+  "points_attendus": [
+   "de 3300 ans à 30 ans avant Jésus-Christ"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 14,
+  "niveau": "2nde",
+  "matiere": "Histoire",
+  "lecon": "LES TRAITES DES NOIRS",
+  "question": "Dans quel thème et quelle leçon de seconde étudie-t-on les traites des Noirs ?",
+  "points_attendus": [
+   "thème 2",
+   "leçon 5"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 15,
+  "niveau": "3e",
+  "matiere": "Géographie",
+  "lecon": "La place de l’Afrique dans la mondialisation",
+  "question": "Quels obstacles freinent la place de l'Afrique dans la mondialisation ?",
+  "points_attendus": [
+   "pauvreté et misère",
+   "non-compétitivité de produits africains",
+   "instabilité politique et conflits",
+   "retard technologique"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 16,
+  "niveau": "3e",
+  "matiere": "Géographie",
+  "lecon": "La place de l’Afrique dans la mondialisation",
+  "question": "Quelle organisation créée en 1995 a favorisé la libération des échanges ?",
+  "points_attendus": [
+   "OMC",
+   "réduction des droits de douane"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 17,
+  "niveau": "3e",
+  "matiere": "Géographie",
+  "lecon": "LES PROBLÈMES DE DÉVELOPPEMENT ÉCONOMIQUE DE LA CÔTE",
+  "question": "Qu'appelle-t-on « miracle économique ivoirien » et que se passe-t-il à partir de 1980 ?",
+  "points_attendus": [
+   "période de forte croissance",
+   "à partir de 1980 de nombreuses difficultés"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 18,
+  "niveau": "3e",
+  "matiere": "Géographie",
+  "lecon": "LES PROBLÈMES DE DÉVELOPPEMENT ÉCONOMIQUE DE LA CÔTE",
+  "question": "Quels types de problèmes freinent le développement de la Côte d'Ivoire ?",
+  "points_attendus": [
+   "économiques",
+   "sociopolitiques",
+   "environnementaux"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 19,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "L’ACCESSION DE LA CÔTE D’IVOIRE A L’INDEPENDANCE.",
+  "question": "Quelles réformes la nouvelle constitution a-t-elle permis d'obtenir pour les colonies ?",
+  "points_attendus": [
+   "citoyenneté française à tous les Africains",
+   "suppression du code de l'indigénat"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 20,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "L’ACCESSION DE LA CÔTE D’IVOIRE A L’INDEPENDANCE.",
+  "question": "Quelle loi a supprimé le code de l'indigénat ?",
+  "points_attendus": [
+   "loi Lamine Gueye"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 21,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "LES CAUSES, CARACTERES ET CONSEQUENCES DE LA DEUXIEME",
+  "question": "Quelle cause lointaine de la Seconde Guerre mondiale est liée au traité de Versailles ?",
+  "points_attendus": [
+   "refus des clauses par l'Allemagne",
+   "Allemagne humiliée, tenue pour responsable"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 22,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "LES CAUSES, CARACTERES ET CONSEQUENCES DE LA DEUXIEME",
+  "question": "À quelle date a été signé le traité de Versailles ?",
+  "points_attendus": [
+   "28 juin 1919"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 23,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "L’UNION AFRICAINE (U.A)",
+  "question": "Quand la charte de l'Union africaine a-t-elle été signée et qui fut le premier président ?",
+  "points_attendus": [
+   "9 juillet 2002",
+   "Durban",
+   "Thabo Mbeki"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 24,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "L’UNION AFRICAINE (U.A)",
+  "question": "Combien de pays compte l'Union africaine et où est son siège ?",
+  "points_attendus": [
+   "55 pays",
+   "Addis-Abeba (Éthiopie)"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 25,
+  "niveau": "4e",
+  "matiere": "Géographie",
+  "lecon": "L’UNION EUROPEENNE (UE) : UN EXEMPLE D’INTEGRATION REGIONALE",
+  "question": "Quels sont des principes de l'Union européenne ?",
+  "points_attendus": [
+   "communauté de valeurs",
+   "supranationalité",
+   "communauté de droit",
+   "subsidiarité"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 26,
+  "niveau": "4e",
+  "matiere": "Géographie",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE.",
+  "question": "Comment sont organisés les services extérieurs de l'État en Côte d'Ivoire ?",
+  "points_attendus": [
+   "directions régionales",
+   "directions départementales",
+   "inspections ou circonscriptions"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 27,
+  "niveau": "4e",
+  "matiere": "Géographie",
+  "lecon": "LES INSUFFISANCES DE L’ORGANISATION ADMINISTRATIVE DANS LE DEVELOPPEMENT",
+  "question": "Quelles insuffisances économiques touchent l'organisation administrative ?",
+  "points_attendus": [
+   "insuffisance des budgets de l'État",
+   "faible mobilisation des ressources locales",
+   "retard des subventions",
+   "fraudes et corruption"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 28,
+  "niveau": "4e",
+  "matiere": "Histoire",
+  "lecon": "LA REVOLUTION INDUSTRIELLE AUX XVIIIème ET XIXème SIECLES EN EUROPE",
+  "question": "Quelles conséquences de la révolution industrielle dans l'industrie et les transports ?",
+  "points_attendus": [
+   "productions abondantes",
+   "métallurgie et sidérurgie",
+   "textile",
+   "Europe première puissance industrielle",
+   "réduction des distances et des coûts de transport"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 29,
+  "niveau": "4e",
+  "matiere": "Histoire",
+  "lecon": "L’ORGANISATION SOCIO – POLITIQUE DES PEUPLES DE CÔTE D’IVOIRE.",
+  "question": "Que dit le cours sur la société sénoufo ?",
+  "points_attendus": [
+   "cérémonie d'initiation",
+   "société hiérarchisée"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 30,
+  "niveau": "5e",
+  "matiere": "Géographie",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE EN CÔTE D’IVOIRE",
+  "question": "Quel était le taux de natalité de la Côte d'Ivoire en 2020 et quelle est la formule ?",
+  "points_attendus": [
+   "28 pour mille",
+   "TN = naissances × 1000 / population totale"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 31,
+  "niveau": "5e",
+  "matiere": "Géographie",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE EN CÔTE D’IVOIRE",
+  "question": "Pourquoi la natalité est-elle forte en Côte d'Ivoire ?",
+  "points_attendus": [
+   "amélioration des conditions de vie, d'hygiène et de santé",
+   "mariages forcés, polygamie",
+   "non pratique du planning familial"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 32,
+  "niveau": "5e",
+  "matiere": "Histoire",
+  "lecon": "LES PREMIERS MOUVEMENTS MIGRATOIRES EN CÔTE D’IVOIRE",
+  "question": "Qu'est-ce qu'une migration ?",
+  "points_attendus": [
+   "déplacement massif d'un peuple vers une nouvelle zone",
+   "pour s'y établir définitivement"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 33,
+  "niveau": "5e",
+  "matiere": "Géographie",
+  "lecon": "PRESENTATION",
+  "question": "Combien de groupes ethniques compte la Côte d'Ivoire ?",
+  "points_attendus": [
+   "4 groupes ethniques"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 34,
+  "niveau": "6e",
+  "matiere": "Histoire",
+  "lecon": "LES SOURCES DE L’HISTOIRE",
+  "question": "Définis la source orale et la source archéologique.",
+  "points_attendus": [
+   "orale : témoignage verbal transmis d'une génération à l'autre",
+   "archéologique : vestige matériel du passé révélé par fouille"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 35,
+  "niveau": "6e",
+  "matiere": "Histoire",
+  "lecon": "LES SOURCES DE L’HISTOIRE",
+  "question": "Quelles difficultés présentent les sources écrites ?",
+  "points_attendus": [
+   "moins nombreuses",
+   "très coûteuses"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 36,
+  "niveau": "6e",
+  "matiere": "Histoire",
+  "lecon": "LA NOTION DE CHRONOLOGIE",
+  "question": "Combien d'années comptent un siècle et un millénaire ?",
+  "points_attendus": [
+   "siècle : 100 ans",
+   "millénaire : 1000 ans"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 37,
+  "niveau": "6e",
+  "matiere": "Géographie",
+  "lecon": "L’HOMME ET LE CYCLE DE L’EAU",
+  "question": "Quelle part de la surface de la Terre l'eau occupe-t-elle ?",
+  "points_attendus": [
+   "70 %"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 38,
+  "niveau": "6e",
+  "matiere": "Géographie",
+  "lecon": "L’HOMME ET LE CYCLE DE L’EAU",
+  "question": "Quelle est l'importance de l'eau ?",
+  "points_attendus": [
+   "ressource essentielle de la vie sur Terre"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 39,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES SECTEURS D’ACTIVITES ECONOMIQUES DE LA CÔTE D’IVOIRE",
+  "question": "Quelle est la part du secteur tertiaire dans le PIB ivoirien et celle du primaire ?",
+  "points_attendus": [
+   "tertiaire : 55,5 %",
+   "primaire : 20 %"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 40,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES SECTEURS D’ACTIVITES ECONOMIQUES DE LA CÔTE D’IVOIRE",
+  "question": "Quel pourcentage de la population active le secteur primaire emploie-t-il ?",
+  "points_attendus": [
+   "plus de 50 %"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 41,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES RELATIONS UE/ACP : UN EXEMPLE",
+  "question": "Quand le groupe ACP a-t-il été institué et par quel accord ?",
+  "points_attendus": [
+   "1975",
+   "accord de Georgetown (Guyana)"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 42,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES RELATIONS UE/ACP : UN EXEMPLE",
+  "question": "Combien d'États regroupe aujourd'hui l'ACP ?",
+  "points_attendus": [
+   "79 États",
+   "48 d'Afrique"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 43,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES RELATIONS UE/ACP : UN EXEMPLE",
+  "question": "Qui a adhéré aux États associés en 1972 et en 1973 ?",
+  "points_attendus": [
+   "1972 : île Maurice",
+   "1973 : adhésion de la Grande-Bretagne à la CEE"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 44,
+  "niveau": "Terminale",
+  "matiere": "Histoire",
+  "lecon": "L’ERE DE LA BIPOLARISATION DE 1947 A 1991",
+  "question": "Quel événement a fait frôler le pire aux deux Grands pendant la bipolarisation ?",
+  "points_attendus": [
+   "crise des fusées de Cuba"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 45,
+  "niveau": "Terminale",
+  "matiere": "Histoire",
+  "lecon": "L’ERE DE LA BIPOLARISATION DE 1947 A 1991",
+  "question": "Quand Khrouchtchev a-t-il été destitué ?",
+  "points_attendus": [
+   "1964"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 46,
+  "niveau": "Terminale",
+  "matiere": "Histoire",
+  "lecon": "L’ERE DE LA BIPOLARISATION DE 1947 A 1991",
+  "question": "Quelle période de bipolarisation est étudiée dans la leçon et entre quelles dates ?",
+  "points_attendus": [
+   "de 1947 à 1991"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 47,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "DYNAMISME DEMOGRAPHIQUE ET QUALITE DE VIE EN COTE D’IVOIRE",
+  "question": "Quelles sont les deux phases de la croissance démographique de la Côte d'Ivoire ?",
+  "points_attendus": [
+   "1920-1960 : croissance lente",
+   "1960-2014 : croissance rapide"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 48,
+  "niveau": "1ère",
+  "matiere": "Histoire",
+  "lecon": "L’ESSOR DU CAPITALISME ET SES CONSEQUENCES",
+  "question": "Qu'est-ce que le profit pour le capitaliste ?",
+  "points_attendus": [
+   "bénéfice",
+   "différence entre la valeur de la production vendue et son coût"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 49,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "LA GEOGRAPHIE : OBJET, INTERET ET DEMARCHE",
+  "question": "Que étudie la géographie humaine ?",
+  "points_attendus": [
+   "la population et son cadre de vie (habitat)",
+   "composition, structure, répartition, mobilité"
+  ],
+  "origine": "départ"
+ },
+ {
+  "n": 50,
+  "niveau": "2nde",
+  "matiere": "Histoire",
+  "lecon": "L’HISTOIRE ET LA FORMATION DU CITOYEN",
+  "question": "Quel est l'objet de la science historique ?",
+  "points_attendus": [
+   "étude des faits et événements qui ont marqué la vie des sociétés humaines"
+  ],
+  "origine": "départ"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "DYNAMISME DEMOGRAPHIQUE ET QUALITE DE VIE EN COTE D’IVOIRE",
+  "question": "Explique-moi la leçon : Dynamisme demographique et qualite de vie en cote d’ivoire",
+  "points_attendus": [],
+  "n": 51,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "DYNAMISME DEMOGRAPHIQUE ET QUALITE DE VIE EN COTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : Dynamisme demographique et qualite de vie en cote d’ivoire ?",
+  "points_attendus": [],
+  "n": 52,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE DANS LE MONDE",
+  "question": "Explique-moi la leçon : La croissance demographique dans le monde",
+  "points_attendus": [],
+  "n": 53,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE DANS LE MONDE",
+  "question": "Quels sont les points essentiels de la leçon : La croissance demographique dans le monde ?",
+  "points_attendus": [],
+  "n": 54,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’URBANISATION DANS LES PAYS EN DEVELOPPEMENT :",
+  "question": "Explique-moi la leçon : L’urbanisation dans les pays en developpement :",
+  "points_attendus": [],
+  "n": 55,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’URBANISATION DANS LES PAYS EN DEVELOPPEMENT :",
+  "question": "Quels sont les points essentiels de la leçon : L’urbanisation dans les pays en developpement : ?",
+  "points_attendus": [],
+  "n": 56,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’URBANISATION DANS LES PAYS DEVELOPPES : L’EXEMPLE DE LA",
+  "question": "Explique-moi la leçon : L’urbanisation dans les pays developpes : l’exemple de la",
+  "points_attendus": [],
+  "n": 57,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’URBANISATION DANS LES PAYS DEVELOPPES : L’EXEMPLE DE LA",
+  "question": "Quels sont les points essentiels de la leçon : L’urbanisation dans les pays developpes : l’exemple de la ?",
+  "points_attendus": [],
+  "n": 58,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’ORGANISATION ADMINISTRATIVE DE LA COTE D’IVOIRE",
+  "question": "Explique-moi la leçon : L’organisation administrative de la cote d’ivoire",
+  "points_attendus": [],
+  "n": 59,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’ORGANISATION ADMINISTRATIVE DE LA COTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : L’organisation administrative de la cote d’ivoire ?",
+  "points_attendus": [],
+  "n": 60,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’AMENAGEMENT DU TERRITOIRE IVOIRIEN",
+  "question": "Explique-moi la leçon : L’amenagement du territoire ivoirien",
+  "points_attendus": [],
+  "n": 61,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’AMENAGEMENT DU TERRITOIRE IVOIRIEN",
+  "question": "Quels sont les points essentiels de la leçon : L’amenagement du territoire ivoirien ?",
+  "points_attendus": [],
+  "n": 62,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "Les facteurs de la mondialisation",
+  "question": "Explique-moi la leçon : Les facteurs de la mondialisation",
+  "points_attendus": [],
+  "n": 63,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "Les facteurs de la mondialisation",
+  "question": "Quels sont les points essentiels de la leçon : Les facteurs de la mondialisation ?",
+  "points_attendus": [],
+  "n": 64,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "Les conséquences de la mondialisation",
+  "question": "Explique-moi la leçon : Les conséquences de la mondialisation",
+  "points_attendus": [],
+  "n": 65,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "Les conséquences de la mondialisation",
+  "question": "Quels sont les points essentiels de la leçon : Les conséquences de la mondialisation ?",
+  "points_attendus": [],
+  "n": 66,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’ESSOR DU CAPITALISME ET SES CONSEQUENCES",
+  "question": "Explique-moi la leçon : L’essor du capitalisme et ses consequences",
+  "points_attendus": [],
+  "n": 67,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’ESSOR DU CAPITALISME ET SES CONSEQUENCES",
+  "question": "Quels sont les points essentiels de la leçon : L’essor du capitalisme et ses consequences ?",
+  "points_attendus": [],
+  "n": 68,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES REVOLUTIONS INDUSTRIELLES",
+  "question": "Explique-moi la leçon : Les revolutions industrielles",
+  "points_attendus": [],
+  "n": 69,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES REVOLUTIONS INDUSTRIELLES",
+  "question": "Quels sont les points essentiels de la leçon : Les revolutions industrielles ?",
+  "points_attendus": [],
+  "n": 70,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LE MOUVEMENT IMPERIALISTE ET LE CONGRES DE BERLIN",
+  "question": "Explique-moi la leçon : Le mouvement imperialiste et le congres de berlin",
+  "points_attendus": [],
+  "n": 71,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LE MOUVEMENT IMPERIALISTE ET LE CONGRES DE BERLIN",
+  "question": "Quels sont les points essentiels de la leçon : Le mouvement imperialiste et le congres de berlin ?",
+  "points_attendus": [],
+  "n": 72,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES RESISTANCES AUX CONQUETES TERRITORIALES EN AFRIQUE :",
+  "question": "Explique-moi la leçon : Les resistances aux conquetes territoriales en afrique :",
+  "points_attendus": [],
+  "n": 73,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES RESISTANCES AUX CONQUETES TERRITORIALES EN AFRIQUE :",
+  "question": "Quels sont les points essentiels de la leçon : Les resistances aux conquetes territoriales en afrique : ?",
+  "points_attendus": [],
+  "n": 74,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA COLONISATION ET LES RESISTANCES EN",
+  "question": "Explique-moi la leçon : La colonisation et les resistances en",
+  "points_attendus": [],
+  "n": 75,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA COLONISATION ET LES RESISTANCES EN",
+  "question": "Quels sont les points essentiels de la leçon : La colonisation et les resistances en ?",
+  "points_attendus": [],
+  "n": 76,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA PREMIERE GUERRE MONDIALE : CAUSES ET CONSEQUENCES",
+  "question": "Explique-moi la leçon : La premiere guerre mondiale : causes et consequences",
+  "points_attendus": [],
+  "n": 77,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA PREMIERE GUERRE MONDIALE : CAUSES ET CONSEQUENCES",
+  "question": "Quels sont les points essentiels de la leçon : La premiere guerre mondiale : causes et consequences ?",
+  "points_attendus": [],
+  "n": 78,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA DEUXIEME GUERRE MONDIALE : CAUSES ET CONSEQUENCES",
+  "question": "Explique-moi la leçon : La deuxieme guerre mondiale : causes et consequences",
+  "points_attendus": [],
+  "n": 79,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA DEUXIEME GUERRE MONDIALE : CAUSES ET CONSEQUENCES",
+  "question": "Quels sont les points essentiels de la leçon : La deuxieme guerre mondiale : causes et consequences ?",
+  "points_attendus": [],
+  "n": 80,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES VIOLENCES DE MASSE : LES GENOCIDES DU XXe",
+  "question": "Explique-moi la leçon : Les violences de masse : les genocides du xxe",
+  "points_attendus": [],
+  "n": 81,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES VIOLENCES DE MASSE : LES GENOCIDES DU XXe",
+  "question": "Quels sont les points essentiels de la leçon : Les violences de masse : les genocides du xxe ?",
+  "points_attendus": [],
+  "n": 82,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’URBANISATION DANS LES PAYS EN DEVELOPPEMENT :",
+  "question": "Qu'est-ce que la ville ?",
+  "points_attendus": [
+   "une entité traversée par les problèmes d’éducation, de santé, de trafic routier, de résilience, de changement climatique, énergétique"
+  ],
+  "n": 83,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’URBANISATION DANS LES PAYS DEVELOPPES : L’EXEMPLE DE LA",
+  "question": "Qu'est-ce que la caractéristique majeure du réseau urbain français ?",
+  "points_attendus": [
+   "la taille exceptionnelle de Paris par rapport aux autres villes"
+  ],
+  "n": 84,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’ORGANISATION ADMINISTRATIVE DE LA COTE D’IVOIRE",
+  "question": "Qu'est-ce que l’organisation administrative ?",
+  "points_attendus": [
+   "le mode de structuration et de fonctionnement d’un Etat"
+  ],
+  "n": 85,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’ORGANISATION ADMINISTRATIVE DE LA COTE D’IVOIRE",
+  "question": "Qu'est-ce que le village Il ?",
+  "points_attendus": [
+   "la circonscription administrative de base du territoire national"
+  ],
+  "n": 86,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’ORGANISATION ADMINISTRATIVE DE LA COTE D’IVOIRE",
+  "question": "Qu'est-ce que le préfet ?",
+  "points_attendus": [
+   "le représentant direct du chef de l’Etat et de chacun des ministres dans son département"
+  ],
+  "n": 87,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’ESSOR DU CAPITALISME ET SES CONSEQUENCES",
+  "question": "Qu'est-ce que le capitalisme ?",
+  "points_attendus": [
+   "le produit d’initiation et d’adaptation successive au cours du temps"
+  ],
+  "n": 88,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES RESISTANCES AUX CONQUETES TERRITORIALES EN AFRIQUE :",
+  "question": "Qu'est-ce que la résistance ?",
+  "points_attendus": [
+   "un mouvement d’autodéfense pour garder sa liberté et sa dignité"
+  ],
+  "n": 89,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA COLONISATION ET LES RESISTANCES EN",
+  "question": "Qu'est-ce que la révolte des Abbey ?",
+  "points_attendus": [
+   "une forme de résistance : - à l’impérialisme"
+  ],
+  "n": 90,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DEUXIEME GUERRE MONDIALE : CAUSES ET CONSEQUENCES",
+  "question": "Que sont la moitié des victimes ?",
+  "points_attendus": [
+   "des civils morts par bombardement, par privation, par manque de médicaments, et par le froid"
+  ],
+  "n": 91,
+  "origine": "auto"
+ },
+ {
+  "niveau": "1ère",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES VIOLENCES DE MASSE : LES GENOCIDES DU XXe",
+  "question": "Qu'est-ce que la solution apportée par les instances internationales ?",
+  "points_attendus": [
+   "la création de Tribunaux internationaux et de Cour Pénale Internationale"
+  ],
+  "n": 92,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA GEOGRAPHIE : OBJET, INTERET ET DEMARCHE",
+  "question": "Explique-moi la leçon : La geographie : objet, interet et demarche",
+  "points_attendus": [],
+  "n": 93,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA GEOGRAPHIE : OBJET, INTERET ET DEMARCHE",
+  "question": "Quels sont les points essentiels de la leçon : La geographie : objet, interet et demarche ?",
+  "points_attendus": [],
+  "n": 94,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "La planète terre",
+  "question": "Explique-moi la leçon : La planète terre",
+  "points_attendus": [],
+  "n": 95,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "La planète terre",
+  "question": "Quels sont les points essentiels de la leçon : La planète terre ?",
+  "points_attendus": [],
+  "n": 96,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES TECHNIQUES DE REPRESENTATION DE LA TERRE",
+  "question": "Explique-moi la leçon : Les techniques de representation de la terre",
+  "points_attendus": [],
+  "n": 97,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES TECHNIQUES DE REPRESENTATION DE LA TERRE",
+  "question": "Quels sont les points essentiels de la leçon : Les techniques de representation de la terre ?",
+  "points_attendus": [],
+  "n": 98,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LE MILIEU SUBEQUATORIAL IVOIRIEN",
+  "question": "Explique-moi la leçon : Le milieu subequatorial ivoirien",
+  "points_attendus": [],
+  "n": 99,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LE MILIEU SUBEQUATORIAL IVOIRIEN",
+  "question": "Quels sont les points essentiels de la leçon : Le milieu subequatorial ivoirien ?",
+  "points_attendus": [],
+  "n": 100,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LE MILIEU TROPICAL IVOIRIEN",
+  "question": "Explique-moi la leçon : Le milieu tropical ivoirien",
+  "points_attendus": [],
+  "n": 101,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LE MILIEU TROPICAL IVOIRIEN",
+  "question": "Quels sont les points essentiels de la leçon : Le milieu tropical ivoirien ?",
+  "points_attendus": [],
+  "n": 102,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’espace ivoirien : un environnement menacé",
+  "question": "Explique-moi la leçon : L’espace ivoirien : un environnement menacé",
+  "points_attendus": [],
+  "n": 103,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’espace ivoirien : un environnement menacé",
+  "question": "Quels sont les points essentiels de la leçon : L’espace ivoirien : un environnement menacé ?",
+  "points_attendus": [],
+  "n": 104,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES GRANDS MILIEUX BIOGEOGRAPHIQUES DU",
+  "question": "Explique-moi la leçon : Les grands milieux biogeographiques du",
+  "points_attendus": [],
+  "n": 105,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES GRANDS MILIEUX BIOGEOGRAPHIQUES DU",
+  "question": "Quels sont les points essentiels de la leçon : Les grands milieux biogeographiques du ?",
+  "points_attendus": [],
+  "n": 106,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES PROBLÈMES ENVIRONNEMENTAUX ACTUELS",
+  "question": "Explique-moi la leçon : Les problèmes environnementaux actuels",
+  "points_attendus": [],
+  "n": 107,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES PROBLÈMES ENVIRONNEMENTAUX ACTUELS",
+  "question": "Quels sont les points essentiels de la leçon : Les problèmes environnementaux actuels ?",
+  "points_attendus": [],
+  "n": 108,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’HISTOIRE ET LA FORMATION DU CITOYEN",
+  "question": "Explique-moi la leçon : L’histoire et la formation du citoyen",
+  "points_attendus": [],
+  "n": 109,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’HISTOIRE ET LA FORMATION DU CITOYEN",
+  "question": "Quels sont les points essentiels de la leçon : L’histoire et la formation du citoyen ?",
+  "points_attendus": [],
+  "n": 110,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES METHODES D’ETUDE DE L’HISTOIRE",
+  "question": "Explique-moi la leçon : Les methodes d’etude de l’histoire",
+  "points_attendus": [],
+  "n": 111,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES METHODES D’ETUDE DE L’HISTOIRE",
+  "question": "Quels sont les points essentiels de la leçon : Les methodes d’etude de l’histoire ?",
+  "points_attendus": [],
+  "n": 112,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA METHODOLOGIE DE LA DISSERTATION ET DU COMMENTAIRE DE",
+  "question": "Explique-moi la leçon : La methodologie de la dissertation et du commentaire de",
+  "points_attendus": [],
+  "n": 113,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA METHODOLOGIE DE LA DISSERTATION ET DU COMMENTAIRE DE",
+  "question": "Quels sont les points essentiels de la leçon : La methodologie de la dissertation et du commentaire de ?",
+  "points_attendus": [],
+  "n": 114,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA PREHISTOIRE EN AFRIQUE ET DANS LE RESTE DU MONDE.",
+  "question": "Explique-moi la leçon : La prehistoire en afrique et dans le reste du monde.",
+  "points_attendus": [],
+  "n": 115,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA PREHISTOIRE EN AFRIQUE ET DANS LE RESTE DU MONDE.",
+  "question": "Quels sont les points essentiels de la leçon : La prehistoire en afrique et dans le reste du monde. ?",
+  "points_attendus": [],
+  "n": 116,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA CIVILISATION DE L’EGYPTE ANCIENNE",
+  "question": "Explique-moi la leçon : La civilisation de l’egypte ancienne",
+  "points_attendus": [],
+  "n": 117,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA CIVILISATION DE L’EGYPTE ANCIENNE",
+  "question": "Quels sont les points essentiels de la leçon : La civilisation de l’egypte ancienne ?",
+  "points_attendus": [],
+  "n": 118,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA DEMOCRATIE ATHENIENNE.",
+  "question": "Explique-moi la leçon : La democratie athenienne.",
+  "points_attendus": [],
+  "n": 119,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA DEMOCRATIE ATHENIENNE.",
+  "question": "Quels sont les points essentiels de la leçon : La democratie athenienne. ?",
+  "points_attendus": [],
+  "n": 120,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA CIVILISATION DU SOUDAN OCCIDENTAL AU MOYEN AGE.",
+  "question": "Explique-moi la leçon : La civilisation du soudan occidental au moyen age.",
+  "points_attendus": [],
+  "n": 121,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA CIVILISATION DU SOUDAN OCCIDENTAL AU MOYEN AGE.",
+  "question": "Quels sont les points essentiels de la leçon : La civilisation du soudan occidental au moyen age. ?",
+  "points_attendus": [],
+  "n": 122,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES TRAITES DES NOIRS",
+  "question": "Explique-moi la leçon : Les traites des noirs",
+  "points_attendus": [],
+  "n": 123,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES TRAITES DES NOIRS",
+  "question": "Quels sont les points essentiels de la leçon : Les traites des noirs ?",
+  "points_attendus": [],
+  "n": 124,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA REVOLUTION DU NEOLITHIQUE EN COTE D’IVOIRE",
+  "question": "Explique-moi la leçon : La revolution du neolithique en cote d’ivoire",
+  "points_attendus": [],
+  "n": 125,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA REVOLUTION DU NEOLITHIQUE EN COTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : La revolution du neolithique en cote d’ivoire ?",
+  "points_attendus": [],
+  "n": 126,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "La planète terre",
+  "question": "Qu'est-ce que la terre ?",
+  "points_attendus": [
+   "la seule planète habitée par les hommes mais aussi la seule planète sur laquelle s’est développée la vie animale et végétale"
+  ],
+  "n": 127,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "La planète terre",
+  "question": "Qu'est-ce que le continent le plus vaste ?",
+  "points_attendus": [
+   "l’Amérique alors que le continent le plus petit est l’Océanie"
+  ],
+  "n": 128,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES TECHNIQUES DE REPRESENTATION DE LA TERRE",
+  "question": "Qu'est-ce que le globe terrestre ?",
+  "points_attendus": [
+   "une représentation fidèle ou conforme de la terre"
+  ],
+  "n": 129,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES TECHNIQUES DE REPRESENTATION DE LA TERRE",
+  "question": "Qu'est-ce que la carte ?",
+  "points_attendus": [
+   "une représentation plane, réduite et simplifiée de la Terre"
+  ],
+  "n": 130,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES TECHNIQUES DE REPRESENTATION DE LA TERRE",
+  "question": "Qu'est-ce que la projection cartographique ?",
+  "points_attendus": [
+   "un procédé géométrique qui permet de faire correspondre à chaque point de la surface du globe un point sur un support"
+  ],
+  "n": 131,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES TECHNIQUES DE REPRESENTATION DE LA TERRE",
+  "question": "Qu'est-ce que la courbe de niveau ?",
+  "points_attendus": [
+   "une ligne imaginaire joignant les points de même altitude"
+  ],
+  "n": 132,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE MILIEU SUBEQUATORIAL IVOIRIEN",
+  "question": "Qu'est-ce que la forêt ombrophile ?",
+  "points_attendus": [
+   "une forêt dont les arbres sont grands et ne perdent pas leurs feuilles durant toute l’année au même moment"
+  ],
+  "n": 133,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE MILIEU SUBEQUATORIAL IVOIRIEN",
+  "question": "Qu'est-ce que la forêt sempervirente ?",
+  "points_attendus": [
+   "une forêt dont le feuillage abondant ne pe rmet pas aux rayons du soleil d’y pénétrer"
+  ],
+  "n": 134,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE MILIEU SUBEQUATORIAL IVOIRIEN",
+  "question": "Qu'est-ce que l’océan atlantique ?",
+  "points_attendus": [
+   "le siège de l’exploitation des hydrocarbures"
+  ],
+  "n": 135,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE MILIEU SUBEQUATORIAL IVOIRIEN",
+  "question": "Qu'est-ce que l’hétérogénéité de la population ?",
+  "points_attendus": [
+   "une somme de savoir -faire utile au développement de la région"
+  ],
+  "n": 136,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’HISTOIRE ET LA FORMATION DU CITOYEN",
+  "question": "Qu'est-ce que l’histoire ?",
+  "points_attendus": [
+   "la connaissance, scientifiquement élaborée, du passé humain"
+  ],
+  "n": 137,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "Les peuples de Côte d’Ivoire : diversité et unité",
+  "question": "Qu'est-ce que le modèle Mandé du nord ?",
+  "points_attendus": [
+   "le plus hiérarchisé en tant que société à ca ste en comparaison avec le modèle Akan, Gour, Krou, et M andé du sud"
+  ],
+  "n": 138,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA METHODOLOGIE DE LA DISSERTATION ET DU COMMENTAIRE DE",
+  "question": "Qu'est-ce que la problématique La problématique ?",
+  "points_attendus": [
+   "la question essentielle soulevée par le sujet ; le fil directeur"
+  ],
+  "n": 139,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA PREHISTOIRE EN AFRIQUE ET DANS LE RESTE DU MONDE.",
+  "question": "Qu'est-ce que l’homme actuel ?",
+  "points_attendus": [
+   "le fruit d’une évolution des espèces débuté avec l’australopithèque »"
+  ],
+  "n": 140,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA CIVILISATION DU SOUDAN OCCIDENTAL AU MOYEN AGE.",
+  "question": "Qu'est-ce que la monarchie ?",
+  "points_attendus": [
+   "le régime politique du Soudan occidental préislamique"
+  ],
+  "n": 141,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES TRAITES DES NOIRS",
+  "question": "Qu'est-ce que la traite transsaharienne ?",
+  "points_attendus": [
+   "le commerce des noirs pratiqué par les arabes à travers le sahel"
+  ],
+  "n": 142,
+  "origine": "auto"
+ },
+ {
+  "niveau": "2nde",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES TRAITES DES NOIRS",
+  "question": "Qu'est-ce que la traite atlantique ?",
+  "points_attendus": [
+   "le commerce des noirs entre l’Afrique et l’Amérique à travers l’océan atlantique du XV au XIXe siècle"
+  ],
+  "n": 143,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Français",
+  "type": "definition",
+  "lecon": "BEPC 2017 – Zone 2 – Français",
+  "question": "Qu'est-ce que l'éducation physique ?",
+  "points_attendus": [
+   "une matière majeure, que l’on doit situer au même niveau que l’éducation intellectuelle"
+  ],
+  "n": 144,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "La place de l’Afrique dans la mondialisation",
+  "question": "Explique-moi la leçon : La place de l’afrique dans la mondialisation",
+  "points_attendus": [],
+  "n": 145,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "La place de l’Afrique dans la mondialisation",
+  "question": "Quels sont les points essentiels de la leçon : La place de l’afrique dans la mondialisation ?",
+  "points_attendus": [],
+  "n": 146,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES SECTEURS D’ACTIVITÉS ÉCONOMIQUES DE LA CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : Les secteurs d’activités économiques de la côte d’ivoire",
+  "points_attendus": [],
+  "n": 147,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES SECTEURS D’ACTIVITÉS ÉCONOMIQUES DE LA CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : Les secteurs d’activités économiques de la côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 148,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES PROBLÈMES DE DÉVELOPPEMENT ÉCONOMIQUE DE LA CÔTE",
+  "question": "Explique-moi la leçon : Les problèmes de développement économique de la côte",
+  "points_attendus": [],
+  "n": 149,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES PROBLÈMES DE DÉVELOPPEMENT ÉCONOMIQUE DE LA CÔTE",
+  "question": "Quels sont les points essentiels de la leçon : Les problèmes de développement économique de la côte ?",
+  "points_attendus": [],
+  "n": 150,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "ETUDE ECONOMIQUE DE L’AFRIQUE",
+  "question": "Explique-moi la leçon : Etude economique de l’afrique",
+  "points_attendus": [],
+  "n": 151,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "ETUDE ECONOMIQUE DE L’AFRIQUE",
+  "question": "Quels sont les points essentiels de la leçon : Etude economique de l’afrique ?",
+  "points_attendus": [],
+  "n": 152,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES ATOUTS NATURELS ET HUMAINS DU DEVELOPPEMENT",
+  "question": "Explique-moi la leçon : Les atouts naturels et humains du developpement",
+  "points_attendus": [],
+  "n": 153,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES ATOUTS NATURELS ET HUMAINS DU DEVELOPPEMENT",
+  "question": "Quels sont les points essentiels de la leçon : Les atouts naturels et humains du developpement ?",
+  "points_attendus": [],
+  "n": 154,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’UNION AFRICAINE (U.A)",
+  "question": "Explique-moi la leçon : L’union africaine (u.a)",
+  "points_attendus": [],
+  "n": 155,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’UNION AFRICAINE (U.A)",
+  "question": "Quels sont les points essentiels de la leçon : L’union africaine (u.a) ?",
+  "points_attendus": [],
+  "n": 156,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LE MOUVEMENT IMPERIALISTE ET LA COLONISATION",
+  "question": "Explique-moi la leçon : Le mouvement imperialiste et la colonisation",
+  "points_attendus": [],
+  "n": 157,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LE MOUVEMENT IMPERIALISTE ET LA COLONISATION",
+  "question": "Quels sont les points essentiels de la leçon : Le mouvement imperialiste et la colonisation ?",
+  "points_attendus": [],
+  "n": 158,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’ACCESSION DE LA CÔTE D’IVOIRE A L’INDEPENDANCE.",
+  "question": "Explique-moi la leçon : L’accession de la côte d’ivoire a l’independance.",
+  "points_attendus": [],
+  "n": 159,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’ACCESSION DE LA CÔTE D’IVOIRE A L’INDEPENDANCE.",
+  "question": "Quels sont les points essentiels de la leçon : L’accession de la côte d’ivoire a l’independance. ?",
+  "points_attendus": [],
+  "n": 160,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "CAUSES ET CARACTERES DES CRISES SOCIO-POLITIQUES DE",
+  "question": "Explique-moi la leçon : Causes et caracteres des crises socio-politiques de",
+  "points_attendus": [],
+  "n": 161,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "CAUSES ET CARACTERES DES CRISES SOCIO-POLITIQUES DE",
+  "question": "Quels sont les points essentiels de la leçon : Causes et caracteres des crises socio-politiques de ?",
+  "points_attendus": [],
+  "n": 162,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES CAUSES, CARACTERES ET CONSEQUENCES DE LA DEUXIEME",
+  "question": "Explique-moi la leçon : Les causes, caracteres et consequences de la deuxieme",
+  "points_attendus": [],
+  "n": 163,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES CAUSES, CARACTERES ET CONSEQUENCES DE LA DEUXIEME",
+  "question": "Quels sont les points essentiels de la leçon : Les causes, caracteres et consequences de la deuxieme ?",
+  "points_attendus": [],
+  "n": 164,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES PROBLÈMES DE DÉVELOPPEMENT ÉCONOMIQUE DE LA CÔTE",
+  "question": "Qu'est-ce que l’agriculture ivoirienne ?",
+  "points_attendus": [
+   "une agriculture extensive aux ………………………… qui subit la concurrence des ………………………… sur le march é mondial"
+  ],
+  "n": 165,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "ETUDE ECONOMIQUE DE L’AFRIQUE",
+  "question": "Qu'est-ce que le pétrole ?",
+  "points_attendus": [
+   "la seule énergie dont dispose l’Afrique pou r son développement industriel"
+  ],
+  "n": 166,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "ETUDE ECONOMIQUE DE L’AFRIQUE",
+  "question": "Qu'est-ce que l’industrie lourde ?",
+  "points_attendus": [
+   "la moins répandue en Afrique"
+  ],
+  "n": 167,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES ATOUTS NATURELS ET HUMAINS DU DEVELOPPEMENT",
+  "question": "Qu'est-ce que la zone de montagne ?",
+  "points_attendus": [
+   "le domaine de la forêt dense, favorable à l’arboriculture et aussi à la riziculture"
+  ],
+  "n": 168,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’UNION AFRICAINE (U.A)",
+  "question": "Qu'est-ce que l’actuel Président ?",
+  "points_attendus": [
+   "le tchadien Moussa Faki MAHAMAT ✓ Le Comité des Représentants permanents (COREP) - Le Comité des Représentants permanents est composé des Ambassadeurs des États"
+  ],
+  "n": 169,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE MOUVEMENT IMPERIALISTE ET LA COLONISATION",
+  "question": "Qu'est-ce que la première ?",
+  "points_attendus": [
+   "l'espace où doit s'appliquer la \"manière forte\" avec une administration chargée de réprimer, pacifier, pénétrer, explorer toute la zone"
+  ],
+  "n": 170,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "BEPC 2016 – Zone 2 – Histoire-Géographie",
+  "question": "Qu'est-ce que la charte ?",
+  "points_attendus": [
+   "l’instrument constitutif de Elle a été signée à la fin de la conférence des Nations Unies"
+  ],
+  "n": 171,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "BEPC 2017 – Zone 3 – Physique-Chimie",
+  "question": "Qu'est-ce que le gaz dégagé à la cathode ?",
+  "points_attendus": [
+   "le Le volume de gaz dégagé à la cathode est le de celui dégagé à l’anode"
+  ],
+  "n": 172,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "SVT",
+  "type": "definition",
+  "lecon": "BEPC 2015 – Zone 1 – SVT",
+  "question": "Qu'est-ce que l'assolement ?",
+  "points_attendus": [
+   "le fait de remuer le sol afin de le rendre cultiveble"
+  ],
+  "n": 173,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "SVT",
+  "type": "definition",
+  "lecon": "BEPC 2015 – Zone 1 – SVT",
+  "question": "Qu'est-ce que le paillage ?",
+  "points_attendus": [
+   "l'action de recouvrir le sol d'herbes pour le e"
+  ],
+  "n": 174,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "SVT",
+  "type": "definition",
+  "lecon": "BEPC 2015 – Zone 1 – SVT",
+  "question": "Que sont l'eau et le vent ?",
+  "points_attendus": [
+   "des facteurs d'érosion des sols"
+  ],
+  "n": 175,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "SVT",
+  "type": "definition",
+  "lecon": "BEPC 2016 – Zone 2 – SVT",
+  "question": "Qu'est-ce que la faible production agricole ?",
+  "points_attendus": [
+   "une conséquence de l’érosion des sols"
+  ],
+  "n": 176,
+  "origine": "auto"
+ },
+ {
+  "niveau": "3e",
+  "matiere": "SVT",
+  "type": "definition",
+  "lecon": "BEPC 2019 – Zone 2 – SVT",
+  "question": "Qu'est-ce que le schéma ci-dessous ?",
+  "points_attendus": [
+   "le résultat de cette observation"
+  ],
+  "n": 177,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES INSUFFISANCES DE L’ORGANISATION ADMINISTRATIVE DANS LE DEVELOPPEMENT",
+  "question": "Explique-moi la leçon : Les insuffisances de l’organisation administrative dans le developpement",
+  "points_attendus": [],
+  "n": 178,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES INSUFFISANCES DE L’ORGANISATION ADMINISTRATIVE DANS LE DEVELOPPEMENT",
+  "question": "Quels sont les points essentiels de la leçon : Les insuffisances de l’organisation administrative dans le developpement ?",
+  "points_attendus": [],
+  "n": 179,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE.",
+  "question": "Explique-moi la leçon : La deconcentration administrative en côte d’ivoire.",
+  "points_attendus": [],
+  "n": 180,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE.",
+  "question": "Quels sont les points essentiels de la leçon : La deconcentration administrative en côte d’ivoire. ?",
+  "points_attendus": [],
+  "n": 181,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA DECENTRALISATION ADMINISTRATIVE EN COTE",
+  "question": "Explique-moi la leçon : La decentralisation administrative en cote",
+  "points_attendus": [],
+  "n": 182,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA DECENTRALISATION ADMINISTRATIVE EN COTE",
+  "question": "Quels sont les points essentiels de la leçon : La decentralisation administrative en cote ?",
+  "points_attendus": [],
+  "n": 183,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA COMMUNAUTE ECONOMIQUES DES ETATS DE L’AFRIQUE DE L’OUEST",
+  "question": "Explique-moi la leçon : La communaute economiques des etats de l’afrique de l’ouest",
+  "points_attendus": [],
+  "n": 184,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA COMMUNAUTE ECONOMIQUES DES ETATS DE L’AFRIQUE DE L’OUEST",
+  "question": "Quels sont les points essentiels de la leçon : La communaute economiques des etats de l’afrique de l’ouest ?",
+  "points_attendus": [],
+  "n": 185,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’UNION EUROPEENNE (UE) : UN EXEMPLE D’INTEGRATION REGIONALE",
+  "question": "Explique-moi la leçon : L’union europeenne (ue) : un exemple d’integration regionale",
+  "points_attendus": [],
+  "n": 186,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’UNION EUROPEENNE (UE) : UN EXEMPLE D’INTEGRATION REGIONALE",
+  "question": "Quels sont les points essentiels de la leçon : L’union europeenne (ue) : un exemple d’integration regionale ?",
+  "points_attendus": [],
+  "n": 187,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’ORGANISATION SOCIO – POLITIQUE DES PEUPLES DE CÔTE D’IVOIRE.",
+  "question": "Explique-moi la leçon : L’organisation socio – politique des peuples de côte d’ivoire.",
+  "points_attendus": [],
+  "n": 188,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’ORGANISATION SOCIO – POLITIQUE DES PEUPLES DE CÔTE D’IVOIRE.",
+  "question": "Quels sont les points essentiels de la leçon : L’organisation socio – politique des peuples de côte d’ivoire. ?",
+  "points_attendus": [],
+  "n": 189,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA MISE EN PLACE DES PEUPLES DE COTE D’IVOIRE AU XVIIE",
+  "question": "Explique-moi la leçon : La mise en place des peuples de cote d’ivoire au xviie",
+  "points_attendus": [],
+  "n": 190,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA MISE EN PLACE DES PEUPLES DE COTE D’IVOIRE AU XVIIE",
+  "question": "Quels sont les points essentiels de la leçon : La mise en place des peuples de cote d’ivoire au xviie ?",
+  "points_attendus": [],
+  "n": 191,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES MECANISMES DE PREVENTION ET DE RESOLUTION DES CONFLITS",
+  "question": "Explique-moi la leçon : Les mecanismes de prevention et de resolution des conflits",
+  "points_attendus": [],
+  "n": 192,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES MECANISMES DE PREVENTION ET DE RESOLUTION DES CONFLITS",
+  "question": "Quels sont les points essentiels de la leçon : Les mecanismes de prevention et de resolution des conflits ?",
+  "points_attendus": [],
+  "n": 193,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’évolution des contacts entre la Côte d’Ivoire et l’Europe du XVIe au",
+  "question": "Explique-moi la leçon : L’évolution des contacts entre la côte d’ivoire et l’europe du xvie au",
+  "points_attendus": [],
+  "n": 194,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’évolution des contacts entre la Côte d’Ivoire et l’Europe du XVIe au",
+  "question": "Quels sont les points essentiels de la leçon : L’évolution des contacts entre la côte d’ivoire et l’europe du xvie au ?",
+  "points_attendus": [],
+  "n": 195,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA TRAITE NEGRIERE DANS L’HISTOIRE DE L’HUMANITE",
+  "question": "Explique-moi la leçon : La traite negriere dans l’histoire de l’humanite",
+  "points_attendus": [],
+  "n": 196,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA TRAITE NEGRIERE DANS L’HISTOIRE DE L’HUMANITE",
+  "question": "Quels sont les points essentiels de la leçon : La traite negriere dans l’histoire de l’humanite ?",
+  "points_attendus": [],
+  "n": 197,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA REVOLUTION INDUSTRIELLE AUX XVIIIème ET XIXème SIECLES EN EUROPE",
+  "question": "Explique-moi la leçon : La revolution industrielle aux xviiième et xixème siecles en europe",
+  "points_attendus": [],
+  "n": 198,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA REVOLUTION INDUSTRIELLE AUX XVIIIème ET XIXème SIECLES EN EUROPE",
+  "question": "Quels sont les points essentiels de la leçon : La revolution industrielle aux xviiième et xixème siecles en europe ?",
+  "points_attendus": [],
+  "n": 199,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "I E UNION EUROPEENNE",
+  "question": "Explique-moi la leçon : I e union europeenne",
+  "points_attendus": [],
+  "n": 200,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "I E UNION EUROPEENNE",
+  "question": "Quels sont les points essentiels de la leçon : I e union europeenne ?",
+  "points_attendus": [],
+  "n": 201,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "deconcentration et decentralisation",
+  "question": "Explique-moi la leçon : Deconcentration et decentralisation",
+  "points_attendus": [],
+  "n": 202,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "deconcentration et decentralisation",
+  "question": "Quels sont les points essentiels de la leçon : Deconcentration et decentralisation ?",
+  "points_attendus": [],
+  "n": 203,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA DECENTRALISATION ADMINISTRATIVE EN CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : La decentralisation administrative en côte d’ivoire",
+  "points_attendus": [],
+  "n": 204,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA DECENTRALISATION ADMINISTRATIVE EN CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : La decentralisation administrative en côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 205,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE.",
+  "question": "Qu'est-ce que la région ?",
+  "points_attendus": [
+   "la plus grande circonscription administrative composée d’au moins 2 départements"
+  ],
+  "n": 206,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE.",
+  "question": "Qu'est-ce que la sous -préfecture ?",
+  "points_attendus": [
+   "une circonscription administrative composée de villages"
+  ],
+  "n": 207,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE.",
+  "question": "Qu'est-ce que le village ?",
+  "points_attendus": [
+   "la plus petite circons cription administrative"
+  ],
+  "n": 208,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE.",
+  "question": "Qu'est-ce que le département Le département ?",
+  "points_attendus": [
+   "une circonscription administrative composée de plusieurs sous - préfectures"
+  ],
+  "n": 209,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE.",
+  "question": "Qu'est-ce que la sous-préfecture La sous-préfecture ?",
+  "points_attendus": [
+   "une circonscription administrative composée de plusieurs villages"
+  ],
+  "n": 210,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE",
+  "question": "Qu'est-ce que le district ?",
+  "points_attendus": [
+   "la plus grande circonscription administrative du découpage territorial ivoirien"
+  ],
+  "n": 211,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE",
+  "question": "Qu'est-ce que le département ?",
+  "points_attendus": [
+   "l’échelon de relais entre la région et la sous- préfecture L’autorité qui dirige le département est le préfet de département"
+  ],
+  "n": 212,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE",
+  "question": "Qu'est-ce que le chef de village ?",
+  "points_attendus": [
+   "le premier responsable du village"
+  ],
+  "n": 213,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’ORGANISATION SOCIO – POLITIQUE DES PEUPLES DE CÔTE D’IVOIRE.",
+  "question": "Qu'est-ce que la société Akan ?",
+  "points_attendus": [
+   "une société hiérarchisée et animiste"
+  ],
+  "n": 214,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’ORGANISATION SOCIO – POLITIQUE DES PEUPLES DE CÔTE D’IVOIRE.",
+  "question": "Qu'est-ce que l’organisation sociale en pays Sénoufo ?",
+  "points_attendus": [
+   "le système des classes d’âge"
+  ],
+  "n": 215,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "Discipline : histoire Niveau : 4ème Durée : 03 heures",
+  "question": "Qu'est-ce que la société Mandé nord ?",
+  "points_attendus": [
+   "une société hiérarchisée 32 l’organisation de la Société Mandé nord"
+  ],
+  "n": 216,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "Discipline : histoire Niveau : 4ème Durée : 03 heures",
+  "question": "Qu'est-ce que l’esclave noir ?",
+  "points_attendus": [
+   "un objet de décoration en Europe"
+  ],
+  "n": 217,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "Discipline : histoire Niveau : 4ème Durée : 03 heures",
+  "question": "Qu'est-ce que la taille ?",
+  "points_attendus": [
+   "l’impôt direct par excellence mais de nombreux privilégiés en sont exemptés (nobles, clergé, voire de nombreuses villes), sa charge repose avant tout sur la pay"
+  ],
+  "n": 218,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "Discipline : histoire Niveau : 4ème Durée : 03 heures",
+  "question": "Qu'est-ce que la déconcentration ?",
+  "points_attendus": [
+   "l’une des deux bases de l’administration du territoire en Côte d’Ivoire"
+  ],
+  "n": 219,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "Discipline : histoire Niveau : 4ème Durée : 03 heures",
+  "question": "Qu'est-ce que le maire ?",
+  "points_attendus": [
+   "l’organe exécutif chargé d’exécuter les délibérations du conseil municipal"
+  ],
+  "n": 220,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "Discipline : histoire Niveau : 4ème Durée : 03 heures",
+  "question": "Qu'est-ce que la nouvelle entité décentralisée ?",
+  "points_attendus": [
+   "la ……………………… et la plus ancienne est la ……………………… Elles sont dirigées respectivement par le"
+  ],
+  "n": 221,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA DECENTRALISATION ADMINISTRATIVE EN CÔTE D’IVOIRE",
+  "question": "Qu'est-ce que la décentralisation ?",
+  "points_attendus": [
+   "une politique administrative dans laquelle l’Etat transfert des pouvoirs à des autorités élues dans les collectivités territoriale"
+  ],
+  "n": 222,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "PE et GE 4ème_OK",
+  "question": "Qu'est-ce que l’école ?",
+  "points_attendus": [
+   "le lieu où se forgent les valeurs humaines indispensables pour le développement harmonieux d’une nation"
+  ],
+  "n": 223,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "PE et GE 4ème_OK",
+  "question": "Qu'est-ce que le chef du Village ?",
+  "points_attendus": [
+   "l'auxiliaire de l'Administration préfectorale"
+  ],
+  "n": 224,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 3 : NOMBRES RATIONNELS – Séance 2/14 : PGCD de deux entiers naturels : détermination",
+  "question": "Qu'est-ce que l’ensemble des diviseurs communs ?",
+  "points_attendus": [
+   "l’ensemble des diviseurs de 36 : {1 ; 2 ; 3 ; 4 ; 6 ; 9 ; 12 ; 18 ; 36}"
+  ],
+  "n": 225,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 6 : CERCLES ET TRIANGLES – Séance 7/9 : Cercle inscrit dans un triangle",
+  "question": "Qu'est-ce que le ur point de concours ?",
+  "points_attendus": [
+   "le centre du cercle inscrit dans ce triangle"
+  ],
+  "n": 226,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 8 : VECTEURS – Séance 7/10 : Règle du parallélogramme ; construction d’une somme",
+  "question": "Qu'est-ce que la somme des deux vecteurs ?",
+  "points_attendus": [
+   "le vecteur qui a pour origine le point M et pour extrémité l’extrémité du deuxième vecteur"
+  ],
+  "n": 227,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 9 : SYMÉTRIES ET TRANSLATIONS – Séance 5/10 : Propriétés des symétries (orthogonale et centrale)",
+  "question": "Qu'est-ce que l’image du parallélogramme THON ?",
+  "points_attendus": [
+   "un parallélogramme de même forme ; l’image du cercle (C) est le cercle de ‖ Trace écrite : II.2 et III.2 PROPRIÉTÉS"
+  ],
+  "n": 228,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 9 : SYMÉTRIES ET TRANSLATIONS – Séance 6/10 : Propriétés de la translation",
+  "question": "Qu'est-ce que l’image du cercle ?",
+  "points_attendus": [
+   "un cercle de même rayon 3, de centre O' = t(O) ; T' et H' sont sur ce cercle"
+  ],
+  "n": 229,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 10 : STATISTIQUE – Séance 4/10 : Calculer une moyenne (méthode)",
+  "question": "Qu'est-ce que le vainqueur ?",
+  "points_attendus": [
+   "celui dont la moyenne des lancers est la plus élevée"
+  ],
+  "n": 230,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 11 : PERSPECTIVE CAVALIÈRE – Séance 1/11 : Plans et faces d’un solide en perspective cavalière",
+  "question": "Qu'est-ce que le plan contenant la face EFGH ?",
+  "points_attendus": [
+   "un plan vertical de profil"
+  ],
+  "n": 231,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 11 : PERSPECTIVE CAVALIÈRE – Séance 6/11 : Représenter un prisme droit",
+  "question": "Qu'est-ce que la base ABC ?",
+  "points_attendus": [
+   "un triangle rectangle et isocèle en A tel que AB = 2 cm"
+  ],
+  "n": 232,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 6 : CERCLES ET TRIANGLES – Informations générales, habiletés et répartition des séances",
+  "question": "Qu'est-ce que l’orthocentre ?",
+  "points_attendus": [
+   "le point de concours des hauteurs"
+  ],
+  "n": 233,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 6 : CERCLES ET TRIANGLES – Informations générales, habiletés et répartition des séances",
+  "question": "Qu'est-ce que le centre du cercle inscrit ?",
+  "points_attendus": [
+   "le point de concours des bissectrices des angles du triangle"
+  ],
+  "n": 234,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 7 : ÉQUATIONS ET INÉQUATIONS – Informations générales, habiletés et répartition des séances",
+  "question": "Qu'est-ce que le terrain de Théophile ?",
+  "points_attendus": [
+   "un trapèze (bases x et x + 20, hauteur 30) et celui d’Angui un parallélogramme (base x + 40, hauteur 20)"
+  ],
+  "n": 235,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 9 : SYMÉTRIES ET TRANSLATIONS – Informations générales, habiletés et répartition des séances",
+  "question": "Qu'est-ce que le triangle EAF ?",
+  "points_attendus": [
+   "l’image de EGF (angle droit conservé) : (AF) ⟂ (EA)"
+  ],
+  "n": 236,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 10 : STATISTIQUE – Informations générales, habiletés et répartition des séances",
+  "question": "Qu'est-ce que le secteur le plus aimé ?",
+  "points_attendus": [
+   "le secteur tertiaire (70 %)"
+  ],
+  "n": 237,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "LEÇON 4 : DISTANCES",
+  "question": "Qu'est-ce que la médiatrice de sa base ?",
+  "points_attendus": [
+   "l’axe de symétrie du triangle AIJ ainsi que de l’angle XAy"
+  ],
+  "n": 238,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "LEÇON 7 : ÉQUATIONS ET INÉQUATIONS",
+  "question": "Qu'est-ce que le code PIN ci-dessous ?",
+  "points_attendus": [
+   "celui du téléphone portable de Kouaho"
+  ],
+  "n": 239,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "LEÇON 9 : SYMÉTRIES ET TRANSLATIONS",
+  "question": "Qu'est-ce que la symétrie centrale ?",
+  "points_attendus": [
+   "une application du plan dans le plan"
+  ],
+  "n": 240,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "LEÇON 9 : SYMÉTRIES ET TRANSLATIONS",
+  "question": "Qu'est-ce que la symétrie orthogonale ?",
+  "points_attendus": [
+   "une application du plan dans le plan"
+  ],
+  "n": 241,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "LEÇON 11 : PERSPECTIVE CAVALIÈRE",
+  "question": "Qu'est-ce que l’angle CDH ?",
+  "points_attendus": [
+   "l’angle d’inclinaison des fuyantes où angle de fuite"
+  ],
+  "n": 242,
+  "origine": "auto"
+ },
+ {
+  "niveau": "4e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "LEÇON 11 : PERSPECTIVE CAVALIÈRE",
+  "question": "Qu'est-ce que le croquis ci-contre ?",
+  "points_attendus": [
+   "une rainure en T à l'échelle Z"
+  ],
+  "n": 243,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LE MILIEU PHYSIQUE EN CÔTE D’IVOIRE ET",
+  "question": "Explique-moi la leçon : Le milieu physique en côte d’ivoire et",
+  "points_attendus": [],
+  "n": 244,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LE MILIEU PHYSIQUE EN CÔTE D’IVOIRE ET",
+  "question": "Quels sont les points essentiels de la leçon : Le milieu physique en côte d’ivoire et ?",
+  "points_attendus": [],
+  "n": 245,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE EN CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : La croissance demographique en côte d’ivoire",
+  "points_attendus": [],
+  "n": 246,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE EN CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : La croissance demographique en côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 247,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’EAU DANS LE DÉVELOPPEMENT DE LA CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : L’eau dans le développement de la côte d’ivoire",
+  "points_attendus": [],
+  "n": 248,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’EAU DANS LE DÉVELOPPEMENT DE LA CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : L’eau dans le développement de la côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 249,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES CONSEQUENCES DES METHODES ET TECHNIQUES",
+  "question": "Explique-moi la leçon : Les consequences des methodes et techniques",
+  "points_attendus": [],
+  "n": 250,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES CONSEQUENCES DES METHODES ET TECHNIQUES",
+  "question": "Quels sont les points essentiels de la leçon : Les consequences des methodes et techniques ?",
+  "points_attendus": [],
+  "n": 251,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES EFFETS DE LA POLLUTION INDUSTRIELLE ET COMMERCIALE",
+  "question": "Explique-moi la leçon : Les effets de la pollution industrielle et commerciale",
+  "points_attendus": [],
+  "n": 252,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES EFFETS DE LA POLLUTION INDUSTRIELLE ET COMMERCIALE",
+  "question": "Quels sont les points essentiels de la leçon : Les effets de la pollution industrielle et commerciale ?",
+  "points_attendus": [],
+  "n": 253,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’IMPÔT ET L’AMÉNAGEMENT DU TERRITOIRE IVOIRIEN",
+  "question": "Explique-moi la leçon : L’impôt et l’aménagement du territoire ivoirien",
+  "points_attendus": [],
+  "n": 254,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’IMPÔT ET L’AMÉNAGEMENT DU TERRITOIRE IVOIRIEN",
+  "question": "Quels sont les points essentiels de la leçon : L’impôt et l’aménagement du territoire ivoirien ?",
+  "points_attendus": [],
+  "n": 255,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES PREMIERS HABITANTS DE LA CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : Les premiers habitants de la côte d’ivoire",
+  "points_attendus": [],
+  "n": 256,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES PREMIERS HABITANTS DE LA CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : Les premiers habitants de la côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 257,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES PREMIERS MOUVEMENTS MIGRATOIRES EN CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : Les premiers mouvements migratoires en côte d’ivoire",
+  "points_attendus": [],
+  "n": 258,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES PREMIERS MOUVEMENTS MIGRATOIRES EN CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : Les premiers mouvements migratoires en côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 259,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’ORIGINE ET L’INSTALLATION DES PEUPLES DES RÉGIONS DE CÔTE",
+  "question": "Explique-moi la leçon : L’origine et l’installation des peuples des régions de côte",
+  "points_attendus": [],
+  "n": 260,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’ORIGINE ET L’INSTALLATION DES PEUPLES DES RÉGIONS DE CÔTE",
+  "question": "Quels sont les points essentiels de la leçon : L’origine et l’installation des peuples des régions de côte ?",
+  "points_attendus": [],
+  "n": 261,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES TRAITS DE CIVILISATION DES PEUPLES DES DIFFERENTES REGIONS",
+  "question": "Explique-moi la leçon : Les traits de civilisation des peuples des differentes regions",
+  "points_attendus": [],
+  "n": 262,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES TRAITS DE CIVILISATION DES PEUPLES DES DIFFERENTES REGIONS",
+  "question": "Quels sont les points essentiels de la leçon : Les traits de civilisation des peuples des differentes regions ?",
+  "points_attendus": [],
+  "n": 263,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES CODES DE REGLEMENTATION DES CONFLITS DANS LES",
+  "question": "Explique-moi la leçon : Les codes de reglementation des conflits dans les",
+  "points_attendus": [],
+  "n": 264,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES CODES DE REGLEMENTATION DES CONFLITS DANS LES",
+  "question": "Quels sont les points essentiels de la leçon : Les codes de reglementation des conflits dans les ?",
+  "points_attendus": [],
+  "n": 265,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES TRAITS DE CIVILISATIONS DES PEUPLES DES DIFFERENTES",
+  "question": "Explique-moi la leçon : Les traits de civilisations des peuples des differentes",
+  "points_attendus": [],
+  "n": 266,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES TRAITS DE CIVILISATIONS DES PEUPLES DES DIFFERENTES",
+  "question": "Quels sont les points essentiels de la leçon : Les traits de civilisations des peuples des differentes ?",
+  "points_attendus": [],
+  "n": 267,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "PRESENTATION",
+  "question": "Explique-moi la leçon : Presentation",
+  "points_attendus": [],
+  "n": 268,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "PRESENTATION",
+  "question": "Quels sont les points essentiels de la leçon : Presentation ?",
+  "points_attendus": [],
+  "n": 269,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’EAU DANS LE DEVELOPPEMENT DE LA CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : L’eau dans le developpement de la côte d’ivoire",
+  "points_attendus": [],
+  "n": 270,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’EAU DANS LE DEVELOPPEMENT DE LA CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : L’eau dans le developpement de la côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 271,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE EN CÔTE D’IVOIRE",
+  "question": "Qu'est-ce que le taux de mortalité ?",
+  "points_attendus": [
+   "le nombre de décès en une année par rapport à une population moyenne"
+  ],
+  "n": 272,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE EN CÔTE D’IVOIRE",
+  "question": "Qu'est-ce que l’immigration ?",
+  "points_attendus": [
+   "l’entrée des populations étrangères sur le territoire ivoirien"
+  ],
+  "n": 273,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’EAU DANS LE DÉVELOPPEMENT DE LA CÔTE D’IVOIRE",
+  "question": "Qu'est-ce que l’eau ?",
+  "points_attendus": [
+   "une………….qui est malheureusement menacée par les …………………..de l’homme"
+  ],
+  "n": 274,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’IMPÔT ET L’AMÉNAGEMENT DU TERRITOIRE IVOIRIEN",
+  "question": "Qu'est-ce que l’impôt direct ?",
+  "points_attendus": [
+   "celui perçu directement sur les revenus annuels des personnes imposables"
+  ],
+  "n": 275,
+  "origine": "auto"
+ },
+ {
+  "niveau": "5e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES TRAITS DE CIVILISATION DES PEUPLES DES DIFFERENTES REGIONS",
+  "question": "Qu'est-ce que la civilisation ?",
+  "points_attendus": [
+   "la manière de vivre d’un peuple"
+  ],
+  "n": 276,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "L’ABSTINENCE SEXUELLE ET LA PRÉSERVATION DE LA SANTÉ.",
+  "question": "Explique-moi la leçon : L’abstinence sexuelle et la préservation de la santé.",
+  "points_attendus": [],
+  "n": 277,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "L’ABSTINENCE SEXUELLE ET LA PRÉSERVATION DE LA SANTÉ.",
+  "question": "Quels sont les points essentiels de la leçon : L’abstinence sexuelle et la préservation de la santé. ?",
+  "points_attendus": [],
+  "n": 278,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "L’ENTRETIEN DU CADRE DE VIE ET LA SANTÉ DES POPULATIONS",
+  "question": "Explique-moi la leçon : L’entretien du cadre de vie et la santé des populations",
+  "points_attendus": [],
+  "n": 279,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "L’ENTRETIEN DU CADRE DE VIE ET LA SANTÉ DES POPULATIONS",
+  "question": "Quels sont les points essentiels de la leçon : L’entretien du cadre de vie et la santé des populations ?",
+  "points_attendus": [],
+  "n": 280,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "L’ENTRETIEN DES LATRINES ET DES TOILETTES ET LA",
+  "question": "Explique-moi la leçon : L’entretien des latrines et des toilettes et la",
+  "points_attendus": [],
+  "n": 281,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "L’ENTRETIEN DES LATRINES ET DES TOILETTES ET LA",
+  "question": "Quels sont les points essentiels de la leçon : L’entretien des latrines et des toilettes et la ?",
+  "points_attendus": [],
+  "n": 282,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "LES DROITS À LA SURVIE ET A LA PROTECTION DE L’ENFANT ET SON",
+  "question": "Explique-moi la leçon : Les droits à la survie et a la protection de l’enfant et son",
+  "points_attendus": [],
+  "n": 283,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "LES DROITS À LA SURVIE ET A LA PROTECTION DE L’ENFANT ET SON",
+  "question": "Quels sont les points essentiels de la leçon : Les droits à la survie et a la protection de l’enfant et son ?",
+  "points_attendus": [],
+  "n": 284,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "LES DROITS DE L’HOMME ET L’ÉPANOUISSEMENT INDIVIDUEL ET",
+  "question": "Explique-moi la leçon : Les droits de l’homme et l’épanouissement individuel et",
+  "points_attendus": [],
+  "n": 285,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "LES DROITS DE L’HOMME ET L’ÉPANOUISSEMENT INDIVIDUEL ET",
+  "question": "Quels sont les points essentiels de la leçon : Les droits de l’homme et l’épanouissement individuel et ?",
+  "points_attendus": [],
+  "n": 286,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "LE DROIT INTERNATIONAL HUMANITAIRE ET LA PRÉSERVATION",
+  "question": "Explique-moi la leçon : Le droit international humanitaire et la préservation",
+  "points_attendus": [],
+  "n": 287,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "LE DROIT INTERNATIONAL HUMANITAIRE ET LA PRÉSERVATION",
+  "question": "Quels sont les points essentiels de la leçon : Le droit international humanitaire et la préservation ?",
+  "points_attendus": [],
+  "n": 288,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "LES PRINCIPES ET RÈGLES DE VIE EN FAMILLE ET EN",
+  "question": "Explique-moi la leçon : Les principes et règles de vie en famille et en",
+  "points_attendus": [],
+  "n": 289,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "LES PRINCIPES ET RÈGLES DE VIE EN FAMILLE ET EN",
+  "question": "Quels sont les points essentiels de la leçon : Les principes et règles de vie en famille et en ?",
+  "points_attendus": [],
+  "n": 290,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "LA CONSTITUTION DE LA COTE D’IVOIRE ET LA PRESERVATION DE LA",
+  "question": "Explique-moi la leçon : La constitution de la cote d’ivoire et la preservation de la",
+  "points_attendus": [],
+  "n": 291,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "LA CONSTITUTION DE LA COTE D’IVOIRE ET LA PRESERVATION DE LA",
+  "question": "Quels sont les points essentiels de la leçon : La constitution de la cote d’ivoire et la preservation de la ?",
+  "points_attendus": [],
+  "n": 292,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "LES PRINCIPES DÉMOCRATIQUES ET LA JUSTICE SOCIALE",
+  "question": "Explique-moi la leçon : Les principes démocratiques et la justice sociale",
+  "points_attendus": [],
+  "n": 293,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "LES PRINCIPES DÉMOCRATIQUES ET LA JUSTICE SOCIALE",
+  "question": "Quels sont les points essentiels de la leçon : Les principes démocratiques et la justice sociale ?",
+  "points_attendus": [],
+  "n": 294,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "LES RÈGLES DE LA CIRCULATION ROUTIÈRE ET LA SÉCURITÉ DES",
+  "question": "Explique-moi la leçon : Les règles de la circulation routière et la sécurité des",
+  "points_attendus": [],
+  "n": 295,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "LES RÈGLES DE LA CIRCULATION ROUTIÈRE ET LA SÉCURITÉ DES",
+  "question": "Quels sont les points essentiels de la leçon : Les règles de la circulation routière et la sécurité des ?",
+  "points_attendus": [],
+  "n": 296,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "LES ACTIVITÉS DU SECTEUR PRIMAIRE ET LA LUTTE CONTRE LE",
+  "question": "Explique-moi la leçon : Les activités du secteur primaire et la lutte contre le",
+  "points_attendus": [],
+  "n": 297,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "LES ACTIVITÉS DU SECTEUR PRIMAIRE ET LA LUTTE CONTRE LE",
+  "question": "Quels sont les points essentiels de la leçon : Les activités du secteur primaire et la lutte contre le ?",
+  "points_attendus": [],
+  "n": 298,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "titre",
+  "lecon": "LA PUBERTÉ ET L’ÉPANOUISSEMENT PHYSIQUE, MORAL ET",
+  "question": "Explique-moi la leçon : La puberté et l’épanouissement physique, moral et",
+  "points_attendus": [],
+  "n": 299,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "EDHC",
+  "type": "essentiel",
+  "lecon": "LA PUBERTÉ ET L’ÉPANOUISSEMENT PHYSIQUE, MORAL ET",
+  "question": "Quels sont les points essentiels de la leçon : La puberté et l’épanouissement physique, moral et ?",
+  "points_attendus": [],
+  "n": 300,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "L’ŒUVRE INTEGRALE",
+  "question": "Explique-moi la leçon : L’œuvre integrale",
+  "points_attendus": [],
+  "n": 301,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "L’ŒUVRE INTEGRALE",
+  "question": "Quels sont les points essentiels de la leçon : L’œuvre integrale ?",
+  "points_attendus": [],
+  "n": 302,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "LE DIALOGUE ORAL",
+  "question": "Explique-moi la leçon : Le dialogue oral",
+  "points_attendus": [],
+  "n": 303,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "LE DIALOGUE ORAL",
+  "question": "Quels sont les points essentiels de la leçon : Le dialogue oral ?",
+  "points_attendus": [],
+  "n": 304,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "LA LETTRE PERSONNELLE",
+  "question": "Explique-moi la leçon : La lettre personnelle",
+  "points_attendus": [],
+  "n": 305,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "LA LETTRE PERSONNELLE",
+  "question": "Quels sont les points essentiels de la leçon : La lettre personnelle ?",
+  "points_attendus": [],
+  "n": 306,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "LA DESCRIPTION",
+  "question": "Explique-moi la leçon : La description",
+  "points_attendus": [],
+  "n": 307,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "LA DESCRIPTION",
+  "question": "Quels sont les points essentiels de la leçon : La description ?",
+  "points_attendus": [],
+  "n": 308,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "La protection des parcs nationaux et des réserves forestières et la",
+  "question": "Explique-moi la leçon : La protection des parcs nationaux et des réserves forestières et la",
+  "points_attendus": [],
+  "n": 309,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "La protection des parcs nationaux et des réserves forestières et la",
+  "question": "Quels sont les points essentiels de la leçon : La protection des parcs nationaux et des réserves forestières et la ?",
+  "points_attendus": [],
+  "n": 310,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "LE GROUPE NOMINAL",
+  "question": "Explique-moi la leçon : Le groupe nominal",
+  "points_attendus": [],
+  "n": 311,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "LE GROUPE NOMINAL",
+  "question": "Quels sont les points essentiels de la leçon : Le groupe nominal ?",
+  "points_attendus": [],
+  "n": 312,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "LES MODALITES DU DISCOURS",
+  "question": "Explique-moi la leçon : Les modalites du discours",
+  "points_attendus": [],
+  "n": 313,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "LES MODALITES DU DISCOURS",
+  "question": "Quels sont les points essentiels de la leçon : Les modalites du discours ?",
+  "points_attendus": [],
+  "n": 314,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "III : LE VERBE FORME ET EMPLOIS",
+  "question": "Explique-moi la leçon : Iii : le verbe forme et emplois",
+  "points_attendus": [],
+  "n": 315,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "III : LE VERBE FORME ET EMPLOIS",
+  "question": "Quels sont les points essentiels de la leçon : Iii : le verbe forme et emplois ?",
+  "points_attendus": [],
+  "n": 316,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "LEGROUPE VERBAL",
+  "question": "Explique-moi la leçon : Legroupe verbal",
+  "points_attendus": [],
+  "n": 317,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "LEGROUPE VERBAL",
+  "question": "Quels sont les points essentiels de la leçon : Legroupe verbal ?",
+  "points_attendus": [],
+  "n": 318,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "LES ADVERBES",
+  "question": "Explique-moi la leçon : Les adverbes",
+  "points_attendus": [],
+  "n": 319,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "LES ADVERBES",
+  "question": "Quels sont les points essentiels de la leçon : Les adverbes ?",
+  "points_attendus": [],
+  "n": 320,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "LE RECIT SIMPLE",
+  "question": "Explique-moi la leçon : Le recit simple",
+  "points_attendus": [],
+  "n": 321,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "LE RECIT SIMPLE",
+  "question": "Quels sont les points essentiels de la leçon : Le recit simple ?",
+  "points_attendus": [],
+  "n": 322,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "LE RECIT COMPLEXE",
+  "question": "Explique-moi la leçon : Le recit complexe",
+  "points_attendus": [],
+  "n": 323,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "LE RECIT COMPLEXE",
+  "question": "Quels sont les points essentiels de la leçon : Le recit complexe ?",
+  "points_attendus": [],
+  "n": 324,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "ORTHOGRAPHE LEXICALE",
+  "question": "Explique-moi la leçon : Orthographe lexicale",
+  "points_attendus": [],
+  "n": 325,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "ORTHOGRAPHE LEXICALE",
+  "question": "Quels sont les points essentiels de la leçon : Orthographe lexicale ?",
+  "points_attendus": [],
+  "n": 326,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "titre",
+  "lecon": "ORTHOGRAPHE GRAMMATICALE",
+  "question": "Explique-moi la leçon : Orthographe grammaticale",
+  "points_attendus": [],
+  "n": 327,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "essentiel",
+  "lecon": "ORTHOGRAPHE GRAMMATICALE",
+  "question": "Quels sont les points essentiels de la leçon : Orthographe grammaticale ?",
+  "points_attendus": [],
+  "n": 328,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Français",
+  "type": "definition",
+  "lecon": "6e Gr L1 S3 types phrases impér exclamatif",
+  "question": "Qu'est-ce que la phrase exclamative ?",
+  "points_attendus": [
+   "une phrase qui permet d’exprimer un sentiment"
+  ],
+  "n": 329,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA GEOGRAPHIE ET SON OBJET",
+  "question": "Explique-moi la leçon : La geographie et son objet",
+  "points_attendus": [],
+  "n": 330,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA GEOGRAPHIE ET SON OBJET",
+  "question": "Quels sont les points essentiels de la leçon : La geographie et son objet ?",
+  "points_attendus": [],
+  "n": 331,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LE RELIEF",
+  "question": "Explique-moi la leçon : Le relief",
+  "points_attendus": [],
+  "n": 332,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LE RELIEF",
+  "question": "Quels sont les points essentiels de la leçon : Le relief ?",
+  "points_attendus": [],
+  "n": 333,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LE CLIMAT",
+  "question": "Explique-moi la leçon : Le climat",
+  "points_attendus": [],
+  "n": 334,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LE CLIMAT",
+  "question": "Quels sont les points essentiels de la leçon : Le climat ?",
+  "points_attendus": [],
+  "n": 335,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’INTERRELATION ENTRE LES SOLS, LE CLIMAT ET LA",
+  "question": "Explique-moi la leçon : L’interrelation entre les sols, le climat et la",
+  "points_attendus": [],
+  "n": 336,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’INTERRELATION ENTRE LES SOLS, LE CLIMAT ET LA",
+  "question": "Quels sont les points essentiels de la leçon : L’interrelation entre les sols, le climat et la ?",
+  "points_attendus": [],
+  "n": 337,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES MOYENS DE REPRESENTATION DE LA TERRE",
+  "question": "Explique-moi la leçon : Les moyens de representation de la terre",
+  "points_attendus": [],
+  "n": 338,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES MOYENS DE REPRESENTATION DE LA TERRE",
+  "question": "Quels sont les points essentiels de la leçon : Les moyens de representation de la terre ?",
+  "points_attendus": [],
+  "n": 339,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES MOUVEMENTS DE LA TERRE ET LEURS INFLUENCES SUR LA VIE",
+  "question": "Explique-moi la leçon : Les mouvements de la terre et leurs influences sur la vie",
+  "points_attendus": [],
+  "n": 340,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES MOUVEMENTS DE LA TERRE ET LEURS INFLUENCES SUR LA VIE",
+  "question": "Quels sont les points essentiels de la leçon : Les mouvements de la terre et leurs influences sur la vie ?",
+  "points_attendus": [],
+  "n": 341,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "POPULATION ET ENVIRONNEMENT LOCAL",
+  "question": "Explique-moi la leçon : Population et environnement local",
+  "points_attendus": [],
+  "n": 342,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "POPULATION ET ENVIRONNEMENT LOCAL",
+  "question": "Quels sont les points essentiels de la leçon : Population et environnement local ?",
+  "points_attendus": [],
+  "n": 343,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’HOMME ET LE CYCLE DE L’EAU",
+  "question": "Explique-moi la leçon : L’homme et le cycle de l’eau",
+  "points_attendus": [],
+  "n": 344,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’HOMME ET LE CYCLE DE L’EAU",
+  "question": "Quels sont les points essentiels de la leçon : L’homme et le cycle de l’eau ?",
+  "points_attendus": [],
+  "n": 345,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’IMPORTANCE DE L’IMPÔT DANS LE DÉVELOPPEMENT DE MA",
+  "question": "Explique-moi la leçon : L’importance de l’impôt dans le développement de ma",
+  "points_attendus": [],
+  "n": 346,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’IMPORTANCE DE L’IMPÔT DANS LE DÉVELOPPEMENT DE MA",
+  "question": "Quels sont les points essentiels de la leçon : L’importance de l’impôt dans le développement de ma ?",
+  "points_attendus": [],
+  "n": 347,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’HISTOIRE ET SON",
+  "question": "Explique-moi la leçon : L’histoire et son",
+  "points_attendus": [],
+  "n": 348,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’HISTOIRE ET SON",
+  "question": "Quels sont les points essentiels de la leçon : L’histoire et son ?",
+  "points_attendus": [],
+  "n": 349,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES SOURCES DE L’HISTOIRE",
+  "question": "Explique-moi la leçon : Les sources de l’histoire",
+  "points_attendus": [],
+  "n": 350,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES SOURCES DE L’HISTOIRE",
+  "question": "Quels sont les points essentiels de la leçon : Les sources de l’histoire ?",
+  "points_attendus": [],
+  "n": 351,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES SOURCES D’INFORMATION ET LA DIGNITÉ HUMAINE EN TEMPS DE",
+  "question": "Explique-moi la leçon : Les sources d’information et la dignité humaine en temps de",
+  "points_attendus": [],
+  "n": 352,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES SOURCES D’INFORMATION ET LA DIGNITÉ HUMAINE EN TEMPS DE",
+  "question": "Quels sont les points essentiels de la leçon : Les sources d’information et la dignité humaine en temps de ?",
+  "points_attendus": [],
+  "n": 353,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA NOTION DE CHRONOLOGIE",
+  "question": "Explique-moi la leçon : La notion de chronologie",
+  "points_attendus": [],
+  "n": 354,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA NOTION DE CHRONOLOGIE",
+  "question": "Quels sont les points essentiels de la leçon : La notion de chronologie ?",
+  "points_attendus": [],
+  "n": 355,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES GRANDES PERIODES DE L’HISTOIRE",
+  "question": "Explique-moi la leçon : Les grandes periodes de l’histoire",
+  "points_attendus": [],
+  "n": 356,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES GRANDES PERIODES DE L’HISTOIRE",
+  "question": "Quels sont les points essentiels de la leçon : Les grandes periodes de l’histoire ?",
+  "points_attendus": [],
+  "n": 357,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LE PALEOLITHIQUE IVOIRIEN",
+  "question": "Explique-moi la leçon : Le paleolithique ivoirien",
+  "points_attendus": [],
+  "n": 358,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LE PALEOLITHIQUE IVOIRIEN",
+  "question": "Quels sont les points essentiels de la leçon : Le paleolithique ivoirien ?",
+  "points_attendus": [],
+  "n": 359,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA REVOLUTION DU NEOLITHIQUE EN COTE D’IVOIRE",
+  "question": "Explique-moi la leçon : La revolution du neolithique en cote d’ivoire",
+  "points_attendus": [],
+  "n": 360,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA REVOLUTION DU NEOLITHIQUE EN COTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : La revolution du neolithique en cote d’ivoire ?",
+  "points_attendus": [],
+  "n": 361,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA METALLURGIE DU FER EN CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : La metallurgie du fer en côte d’ivoire",
+  "points_attendus": [],
+  "n": 362,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA METALLURGIE DU FER EN CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : La metallurgie du fer en côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 363,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE RELIEF",
+  "question": "Qu'est-ce que la colline ?",
+  "points_attendus": [
+   "une petite élévation de terre avec un sommet arrondi"
+  ],
+  "n": 364,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE RELIEF",
+  "question": "Qu'est-ce que la butte ?",
+  "points_attendus": [
+   "une petite élévation de terre avec un sommet plat"
+  ],
+  "n": 365,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE RELIEF",
+  "question": "Qu'est-ce que l’interfluve ?",
+  "points_attendus": [
+   "la portion de terre ou espace topographique compris entre deux vallées voisines"
+  ],
+  "n": 366,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE RELIEF",
+  "question": "Qu'est-ce que la cuvette ?",
+  "points_attendus": [
+   "une dépression fermée vers le fond de laquelle, les pentes convergent de tous les côtés"
+  ],
+  "n": 367,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE CLIMAT",
+  "question": "Qu'est-ce que le temps ?",
+  "points_attendus": [
+   "l’état passager de l’atmosphère dans une région à un moment donné I/Les éléments du climat et leurs instruments de Mesure Les éléments du climat sont la tempéra"
+  ],
+  "n": 368,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE CLIMAT",
+  "question": "Qu'est-ce que le pluviomètre ?",
+  "points_attendus": [
+   "l’instrument qui sert à mesurer la quantité de pluie tombée en lieu donné"
+  ],
+  "n": 369,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE CLIMAT",
+  "question": "Qu'est-ce que la pression atmosphérique ?",
+  "points_attendus": [
+   "la force que l’air exerce sur tous les objets"
+  ],
+  "n": 370,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE CLIMAT",
+  "question": "Qu'est-ce que le baromètre ?",
+  "points_attendus": [
+   "l’instrument qui sert à mesurer la pression atmosphérique L’unité de mesure de la pression atmosphérique est le bar (b) ou pascal (P)"
+  ],
+  "n": 371,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’INTERRELATION ENTRE LES SOLS, LE CLIMAT ET LA",
+  "question": "Qu'est-ce que la savane ?",
+  "points_attendus": [
+   "une végétation des régions chaudes où dominent des herbes"
+  ],
+  "n": 372,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES MOYENS DE REPRESENTATION DE LA TERRE",
+  "question": "Qu'est-ce que la carte ?",
+  "points_attendus": [
+   "une représentation plane de la terre"
+  ],
+  "n": 373,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES MOYENS DE REPRESENTATION DE LA TERRE",
+  "question": "Qu'est-ce que l’échelle ?",
+  "points_attendus": [
+   "le rapport entre la dimension sur la carte et la distance réelle sur le terrain"
+  ],
+  "n": 374,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "POPULATION ET ENVIRONNEMENT LOCAL",
+  "question": "Qu'est-ce que l’environnement local ?",
+  "points_attendus": [
+   "le milieu dans lequel l’homme vit"
+  ],
+  "n": 375,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’IMPORTANCE DE L’IMPÔT DANS LE DÉVELOPPEMENT DE MA",
+  "question": "Qu'est-ce que le bon citoyen ?",
+  "points_attendus": [
+   "celui qui paye ses impôts"
+  ],
+  "n": 376,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’HISTOIRE ET SON",
+  "question": "Qu'est-ce que l’histoire ?",
+  "points_attendus": [
+   "la science qui étudie le passé de l’homme"
+  ],
+  "n": 377,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA NOTION DE CHRONOLOGIE",
+  "question": "Qu'est-ce que la naissance de Jésus Christ ?",
+  "points_attendus": [
+   "le début de l’ère chrétienne c’est-à-dire l’an 1 de l’ère chrétienne"
+  ],
+  "n": 378,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA NOTION DE CHRONOLOGIE",
+  "question": "Qu'est-ce que l’année de repère sur la frise ?",
+  "points_attendus": [
+   "l’an 1 qui correspond à"
+  ],
+  "n": 379,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES GRANDES PERIODES DE L’HISTOIRE",
+  "question": "Qu'est-ce que la période ?",
+  "points_attendus": [
+   "un intervalle de temps plus ou moins long marquée par des ruptures"
+  ],
+  "n": 380,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES GRANDES PERIODES DE L’HISTOIRE",
+  "question": "Qu'est-ce que la rupture ?",
+  "points_attendus": [
+   "un évènement ou une date qui marque la fin d’une période et le début d’une autre"
+  ],
+  "n": 381,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES GRANDES PERIODES DE L’HISTOIRE",
+  "question": "Qu'est-ce que la troisième période ?",
+  "points_attendus": [
+   "la période de la traite négrière"
+  ],
+  "n": 382,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES GRANDES PERIODES DE L’HISTOIRE",
+  "question": "Qu'est-ce que la quatrième période ?",
+  "points_attendus": [
+   "la période de la colonisation"
+  ],
+  "n": 383,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LE PALEOLITHIQUE IVOIRIEN",
+  "question": "Qu'est-ce que la préhistoire ?",
+  "points_attendus": [
+   "la période ancienne qui précède l’histoire"
+  ],
+  "n": 384,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "LES CONSTITUANTS D’UN ORDINATEUR",
+  "question": "Explique-moi la leçon : Les constituants d’un ordinateur",
+  "points_attendus": [],
+  "n": 385,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "LES CONSTITUANTS D’UN ORDINATEUR",
+  "question": "Quels sont les points essentiels de la leçon : Les constituants d’un ordinateur ?",
+  "points_attendus": [],
+  "n": 386,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "DECOUVERTE D’UN MOTEUR DE RECHERCHE",
+  "question": "Explique-moi la leçon : Decouverte d’un moteur de recherche",
+  "points_attendus": [],
+  "n": 387,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "DECOUVERTE D’UN MOTEUR DE RECHERCHE",
+  "question": "Quels sont les points essentiels de la leçon : Decouverte d’un moteur de recherche ?",
+  "points_attendus": [],
+  "n": 388,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "UTILISATION DE LA SOURIS",
+  "question": "Explique-moi la leçon : Utilisation de la souris",
+  "points_attendus": [],
+  "n": 389,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "UTILISATION DE LA SOURIS",
+  "question": "Quels sont les points essentiels de la leçon : Utilisation de la souris ?",
+  "points_attendus": [],
+  "n": 390,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "UTILISATION DU CLAVIER",
+  "question": "Explique-moi la leçon : Utilisation du clavier",
+  "points_attendus": [],
+  "n": 391,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "UTILISATION DU CLAVIER",
+  "question": "Quels sont les points essentiels de la leçon : Utilisation du clavier ?",
+  "points_attendus": [],
+  "n": 392,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "DECOUVERTE D’UN SYSTEME D’EXPLOITATION",
+  "question": "Explique-moi la leçon : Decouverte d’un systeme d’exploitation",
+  "points_attendus": [],
+  "n": 393,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "DECOUVERTE D’UN SYSTEME D’EXPLOITATION",
+  "question": "Quels sont les points essentiels de la leçon : Decouverte d’un systeme d’exploitation ?",
+  "points_attendus": [],
+  "n": 394,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "UTILISATION D’UN LOGICIEL DE DESSINS",
+  "question": "Explique-moi la leçon : Utilisation d’un logiciel de dessins",
+  "points_attendus": [],
+  "n": 395,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "UTILISATION D’UN LOGICIEL DE DESSINS",
+  "question": "Quels sont les points essentiels de la leçon : Utilisation d’un logiciel de dessins ?",
+  "points_attendus": [],
+  "n": 396,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "UTILISATION D’UN LOGICIEL DE TRAITEMENT DE TEXTES",
+  "question": "Explique-moi la leçon : Utilisation d’un logiciel de traitement de textes",
+  "points_attendus": [],
+  "n": 397,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "UTILISATION D’UN LOGICIEL DE TRAITEMENT DE TEXTES",
+  "question": "Quels sont les points essentiels de la leçon : Utilisation d’un logiciel de traitement de textes ?",
+  "points_attendus": [],
+  "n": 398,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "SAISIE ET MISE EN FORME DE TEXTES",
+  "question": "Explique-moi la leçon : Saisie et mise en forme de textes",
+  "points_attendus": [],
+  "n": 399,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "SAISIE ET MISE EN FORME DE TEXTES",
+  "question": "Quels sont les points essentiels de la leçon : Saisie et mise en forme de textes ?",
+  "points_attendus": [],
+  "n": 400,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "IMPRESSION DE DOCUMENTS",
+  "question": "Explique-moi la leçon : Impression de documents",
+  "points_attendus": [],
+  "n": 401,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "IMPRESSION DE DOCUMENTS",
+  "question": "Quels sont les points essentiels de la leçon : Impression de documents ?",
+  "points_attendus": [],
+  "n": 402,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "titre",
+  "lecon": "DECOUVERTE DU RESEAU INTERNET",
+  "question": "Explique-moi la leçon : Decouverte du reseau internet",
+  "points_attendus": [],
+  "n": 403,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "essentiel",
+  "lecon": "DECOUVERTE DU RESEAU INTERNET",
+  "question": "Quels sont les points essentiels de la leçon : Decouverte du reseau internet ?",
+  "points_attendus": [],
+  "n": 404,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "definition",
+  "lecon": "LES CONSTITUANTS D’UN ORDINATEUR",
+  "question": "Qu'est-ce que la partie matérielle ?",
+  "points_attendus": [
+   "l’ensemble des éléments physiques constituant l’ordinateur et la partie logicielle celui des programmes de traitement de l’information"
+  ],
+  "n": 405,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "definition",
+  "lecon": "LES CONSTITUANTS D’UN ORDINATEUR",
+  "question": "Qu'est-ce que le gros désavantage de ce branchement ?",
+  "points_attendus": [
+   "le fait de ne pas pouvoir brancher une souris ou un clavier une fois l'ordinateur en route"
+  ],
+  "n": 406,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "definition",
+  "lecon": "UTILISATION DU CLAVIER",
+  "question": "Qu'est-ce que le clavier ?",
+  "points_attendus": [
+   "un périphérique qui permet la saisie des informations (textes, chiffres, caractères, …) en direction de l’ordinateur"
+  ],
+  "n": 407,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "definition",
+  "lecon": "DECOUVERTE D’UN SYSTEME D’EXPLOITATION",
+  "question": "Qu'est-ce que le bureau ?",
+  "points_attendus": [
+   "l’écran qui apparait avec des icônes lorsque qu’on allume l’ordinateur"
+  ],
+  "n": 408,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "definition",
+  "lecon": "DECOUVERTE D’UN SYSTEME D’EXPLOITATION",
+  "question": "Qu'est-ce que la zone de travail ?",
+  "points_attendus": [
+   "la zone principale où vont s'effectuer les opérations"
+  ],
+  "n": 409,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Informatique-TIC",
+  "type": "definition",
+  "lecon": "DECOUVERTE D’UN SYSTEME D’EXPLOITATION",
+  "question": "Qu'est-ce que la corbeille ?",
+  "points_attendus": [
+   "un dossier spécial de Windows qui reçoit tous les fichiers et dossiers que l’on a supprimés antérieurement"
+  ],
+  "n": 410,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 12 : Statistiques",
+  "question": "Qu'est-ce que l’effectif total ?",
+  "points_attendus": [
+   "la somme des effectifs de toutes les données"
+  ],
+  "n": 411,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 13 : Pavé droit et cylindre droit",
+  "question": "Qu'est-ce que l’aire latérale ?",
+  "points_attendus": [
+   "la somme des aires des 4 faces latérales"
+  ],
+  "n": 412,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 13 : Pavé droit et cylindre droit",
+  "question": "Qu'est-ce que l’axe du cylindre ?",
+  "points_attendus": [
+   "la droite passant par les centres des deux disques de base"
+  ],
+  "n": 413,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 13 : Pavé droit et cylindre droit",
+  "question": "Qu'est-ce que la hauteur du cylindre ?",
+  "points_attendus": [
+   "la distance séparant les deux centres"
+  ],
+  "n": 414,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 6 : fractions",
+  "question": "Qu'est-ce que le gardien le plus efficace ?",
+  "points_attendus": [
+   "celui du Collège Moderne de BOUNA"
+  ],
+  "n": 415,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 2 : NOMBRES DÉCIMAUX RELATIFS – Séance 2/10 : Droite graduée ; abscisse d’un point",
+  "question": "Qu'est-ce que l’origine ?",
+  "points_attendus": [
+   "le point K, car c’est le point marqué"
+  ],
+  "n": 416,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 5 : PAVÉS DROITS ET CYLINDRES DROITS – Séance 4/7 : Le cylindre droit et son patron",
+  "question": "Qu'est-ce que la hauteur du cylindre droit ?",
+  "points_attendus": [
+   "la distance entre les ## deux bases"
+  ],
+  "n": 417,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 8 : ANGLES – Séance 1/7 : Notion d’angle ; nommer un angle",
+  "question": "Qu'est-ce que l’origine commune ?",
+  "points_attendus": [
+   "le sommet ; les demi-droites sont les côtés"
+  ],
+  "n": 418,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 8 : ANGLES – Séance 1/7 : Notion d’angle ; nommer un angle",
+  "question": "Qu'est-ce que la portion coloriée en bleu ?",
+  "points_attendus": [
+   "un angle saillant ; la portion non coloriée est un angle rentrant"
+  ],
+  "n": 419,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 8 : ANGLES – Séance 2/7 : Mesure d’un angle",
+  "question": "Qu'est-ce que le degré ?",
+  "points_attendus": [
+   "l’unité de mesure d’angle : un angle droit mesure 90°"
+  ],
+  "n": 420,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 8 : ANGLES – Séance 3/7 : Les types d’angles",
+  "question": "Qu'est-ce que l’angle AOB ?",
+  "points_attendus": [
+   "un angle : A plat ; B obtus ; C droit"
+  ],
+  "n": 421,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 9 : TRIANGLES – Séance 2/7 : Triangles particuliers",
+  "question": "Qu'est-ce que le point A ?",
+  "points_attendus": [
+   "le sommet principal ; le côté [BC] est la base"
+  ],
+  "n": 422,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 9 : TRIANGLES – Séance 2/7 : Triangles particuliers",
+  "question": "Qu'est-ce que le sommet principal ?",
+  "points_attendus": [
+   "le sommet commun aux deux côtés égaux ; la base est le côté opposé"
+  ],
+  "n": 423,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 10 : PROPORTIONNALITÉ – Séance 2/7 : Propriétés de linéarité",
+  "question": "Qu'est-ce que le coefficient ?",
+  "points_attendus": [
+   "le nombre π (ici environ 3,1)"
+  ],
+  "n": 424,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 12 : STATISTIQUE – Séance 5/5 : Exercices de synthèse",
+  "question": "Qu'est-ce que le football ?",
+  "points_attendus": [
+   "le sport le plus aimé (27,5 %)"
+  ],
+  "n": 425,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Mathématiques",
+  "type": "definition",
+  "lecon": "Leçon 13 : PARALLÉLOGRAMME – Séance 1/5 : Définition ; construction (méthode 1)",
+  "question": "Qu'est-ce que le quadrilatère ABCD ?",
+  "points_attendus": [
+   "un parallélogramme donc ses côtés opposés ont des supports parallèles deux à deux : (AB) // (CD) et (BC) // (AD)"
+  ],
+  "n": 426,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Musique",
+  "type": "definition",
+  "lecon": "Leçon 1 : Sol, La, Si",
+  "question": "Qu'est-ce que la clé de Sol ?",
+  "points_attendus": [
+   "un signe qui se place au début de la portée"
+  ],
+  "n": 427,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Musique",
+  "type": "definition",
+  "lecon": "Leçon 3 : le rôle et limportance de limpôt",
+  "question": "Qu'est-ce que l’impôt ?",
+  "points_attendus": [
+   "une somme d’argent que chaque citoyen paie à l’Etat selon ce qu’il gagne; c’est aussi ce que l’Etat prélève sur les biens des citoyens et des entreprises"
+  ],
+  "n": 428,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Musique",
+  "type": "definition",
+  "lecon": "Leçon 8 : Les instruments à cordes ou cordophones",
+  "question": "Qu'est-ce que la guitare ?",
+  "points_attendus": [
+   "un instrument à cordes pincées"
+  ],
+  "n": 429,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Musique",
+  "type": "definition",
+  "lecon": "Leçon 8 : Les instruments à cordes ou cordophones",
+  "question": "Qu'est-ce que l’arc musical ?",
+  "points_attendus": [
+   "un instrument à cordes frappées"
+  ],
+  "n": 430,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 12 : Volume dun liquide et dun solide",
+  "question": "Qu'est-ce que le volume ?",
+  "points_attendus": [
+   "une grandeur que l'on qualifie de grandeur extensive"
+  ],
+  "n": 431,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 1 : Le circuit électrique",
+  "question": "Qu'est-ce que la petite lame ?",
+  "points_attendus": [
+   "la borne positive (+) et la grande lame la borne négative (-)"
+  ],
+  "n": 432,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 1 : Le circuit électrique",
+  "question": "Qu'est-ce que le bouton central ?",
+  "points_attendus": [
+   "la borne positive (+) et l’enveloppe métallique la borne négative (-)"
+  ],
+  "n": 433,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 1 : Le circuit électrique",
+  "question": "Qu'est-ce que la pile électrique ?",
+  "points_attendus": [
+   "un générateur électrique car elle fait circuler le courant électrique"
+  ],
+  "n": 434,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 1 : Le circuit électrique",
+  "question": "Qu'est-ce que la lampe électrique ?",
+  "points_attendus": [
+   "un récepteur électrique car elle utilise le courant électrique"
+  ],
+  "n": 435,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 6 : Température dun corps",
+  "question": "Qu'est-ce que l’unité usuelle de température ?",
+  "points_attendus": [
+   "le degré Celsius de symbole ° C"
+  ],
+  "n": 436,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 6 : Température dun corps",
+  "question": "Qu'est-ce que l’unité légale de température ?",
+  "points_attendus": [
+   "le ………………..de symbole"
+  ],
+  "n": 437,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 6 : Température dun corps",
+  "question": "Qu'est-ce que le degré Celsius ?",
+  "points_attendus": [
+   "l’unité usuelle de température de symbole ℃"
+  ],
+  "n": 438,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 7 : Les constituants de lair",
+  "question": "Qu'est-ce que le gaz carbonique ?",
+  "points_attendus": [
+   "un constituant essentiel de l’air"
+  ],
+  "n": 439,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 7 : Les constituants de lair",
+  "question": "Qu'est-ce que le gaz oxygène ?",
+  "points_attendus": [
+   "le gaz le plus abondant dans l’air"
+  ],
+  "n": 440,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "Physique-Chimie",
+  "type": "definition",
+  "lecon": "Leçon 8 : Les changements détat de leau",
+  "question": "Qu'est-ce que la fusion La fusion ?",
+  "points_attendus": [
+   "le passage de l'eau de l'état solide à l'état liquide"
+  ],
+  "n": 441,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "titre",
+  "lecon": "LA FORMATION DE LA GRAINE",
+  "question": "Explique-moi la leçon : La formation de la graine",
+  "points_attendus": [],
+  "n": 442,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "essentiel",
+  "lecon": "LA FORMATION DE LA GRAINE",
+  "question": "Quels sont les points essentiels de la leçon : La formation de la graine ?",
+  "points_attendus": [],
+  "n": 443,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "titre",
+  "lecon": "LA GERMINATION D’UNE GRAINE",
+  "question": "Explique-moi la leçon : La germination d’une graine",
+  "points_attendus": [],
+  "n": 444,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "essentiel",
+  "lecon": "LA GERMINATION D’UNE GRAINE",
+  "question": "Quels sont les points essentiels de la leçon : La germination d’une graine ?",
+  "points_attendus": [],
+  "n": 445,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "titre",
+  "lecon": "LA REPRODUCTION CHEZ LES MAMMIFERES",
+  "question": "Explique-moi la leçon : La reproduction chez les mammiferes",
+  "points_attendus": [],
+  "n": 446,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "essentiel",
+  "lecon": "LA REPRODUCTION CHEZ LES MAMMIFERES",
+  "question": "Quels sont les points essentiels de la leçon : La reproduction chez les mammiferes ?",
+  "points_attendus": [],
+  "n": 447,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "titre",
+  "lecon": "LA REPRODUCTION CHEZ LES OISEAUX",
+  "question": "Explique-moi la leçon : La reproduction chez les oiseaux",
+  "points_attendus": [],
+  "n": 448,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "essentiel",
+  "lecon": "LA REPRODUCTION CHEZ LES OISEAUX",
+  "question": "Quels sont les points essentiels de la leçon : La reproduction chez les oiseaux ?",
+  "points_attendus": [],
+  "n": 449,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "titre",
+  "lecon": "LES FACTEURS DE CROISSANCE CHEZ LES PLANTES A FLEURS",
+  "question": "Explique-moi la leçon : Les facteurs de croissance chez les plantes a fleurs",
+  "points_attendus": [],
+  "n": 450,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "essentiel",
+  "lecon": "LES FACTEURS DE CROISSANCE CHEZ LES PLANTES A FLEURS",
+  "question": "Quels sont les points essentiels de la leçon : Les facteurs de croissance chez les plantes a fleurs ?",
+  "points_attendus": [],
+  "n": 451,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "titre",
+  "lecon": "L’INFLUENCE DES ALIMENTS SUR LA CROISSANCE DES",
+  "question": "Explique-moi la leçon : L’influence des aliments sur la croissance des",
+  "points_attendus": [],
+  "n": 452,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "essentiel",
+  "lecon": "L’INFLUENCE DES ALIMENTS SUR LA CROISSANCE DES",
+  "question": "Quels sont les points essentiels de la leçon : L’influence des aliments sur la croissance des ?",
+  "points_attendus": [],
+  "n": 453,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "titre",
+  "lecon": "LES ACTIONS NÉFASTES DE L’HOMME ET LEURS",
+  "question": "Explique-moi la leçon : Les actions néfastes de l’homme et leurs",
+  "points_attendus": [],
+  "n": 454,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "essentiel",
+  "lecon": "LES ACTIONS NÉFASTES DE L’HOMME ET LEURS",
+  "question": "Quels sont les points essentiels de la leçon : Les actions néfastes de l’homme et leurs ?",
+  "points_attendus": [],
+  "n": 455,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "titre",
+  "lecon": "LA LUTTE CONTRE LA DÉGRADATION DE L’ENVIRONNEMENT",
+  "question": "Explique-moi la leçon : La lutte contre la dégradation de l’environnement",
+  "points_attendus": [],
+  "n": 456,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "essentiel",
+  "lecon": "LA LUTTE CONTRE LA DÉGRADATION DE L’ENVIRONNEMENT",
+  "question": "Quels sont les points essentiels de la leçon : La lutte contre la dégradation de l’environnement ?",
+  "points_attendus": [],
+  "n": 457,
+  "origine": "auto"
+ },
+ {
+  "niveau": "6e",
+  "matiere": "SVT",
+  "type": "definition",
+  "lecon": "LA FORMATION DE LA GRAINE",
+  "question": "Qu'est-ce que la reproduction sexuée ?",
+  "points_attendus": [
+   "l’union entre la cellule reproductrice mâle et la cellule reproductrice femelle"
+  ],
+  "n": 458,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’ORGANISATION DES NATIONS UNIES (ONU)",
+  "question": "Explique-moi la leçon : L’organisation des nations unies (onu)",
+  "points_attendus": [],
+  "n": 459,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’ORGANISATION DES NATIONS UNIES (ONU)",
+  "question": "Quels sont les points essentiels de la leçon : L’organisation des nations unies (onu) ?",
+  "points_attendus": [],
+  "n": 460,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "De la fin de la guerre froide vers un monde",
+  "question": "Explique-moi la leçon : De la fin de la guerre froide vers un monde",
+  "points_attendus": [],
+  "n": 461,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "De la fin de la guerre froide vers un monde",
+  "question": "Quels sont les points essentiels de la leçon : De la fin de la guerre froide vers un monde ?",
+  "points_attendus": [],
+  "n": 462,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA MONTÉE DES NATIONALISMES EN AFRIQUE",
+  "question": "Explique-moi la leçon : La montée des nationalismes en afrique",
+  "points_attendus": [],
+  "n": 463,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA MONTÉE DES NATIONALISMES EN AFRIQUE",
+  "question": "Quels sont les points essentiels de la leçon : La montée des nationalismes en afrique ?",
+  "points_attendus": [],
+  "n": 464,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’ACCESSION DE LA CÔTE D’IVOIRE A L’INDEPENDANCE",
+  "question": "Explique-moi la leçon : L’accession de la côte d’ivoire a l’independance",
+  "points_attendus": [],
+  "n": 465,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’ACCESSION DE LA CÔTE D’IVOIRE A L’INDEPENDANCE",
+  "question": "Quels sont les points essentiels de la leçon : L’accession de la côte d’ivoire a l’independance ?",
+  "points_attendus": [],
+  "n": 466,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L'ACCESSION DE L'ALGÉRIE A L'INDÉPENDANCE",
+  "question": "Explique-moi la leçon : L'accession de l'algérie a l'indépendance",
+  "points_attendus": [],
+  "n": 467,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L'ACCESSION DE L'ALGÉRIE A L'INDÉPENDANCE",
+  "question": "Quels sont les points essentiels de la leçon : L'accession de l'algérie a l'indépendance ?",
+  "points_attendus": [],
+  "n": 468,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "L’UNION AFRICAINE (U.A.)",
+  "question": "Explique-moi la leçon : L’union africaine (u.a.)",
+  "points_attendus": [],
+  "n": 469,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "L’UNION AFRICAINE (U.A.)",
+  "question": "Quels sont les points essentiels de la leçon : L’union africaine (u.a.) ?",
+  "points_attendus": [],
+  "n": 470,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "CROYANCES ET VALEURS DOMINANTES DANS LE MONDE",
+  "question": "Explique-moi la leçon : Croyances et valeurs dominantes dans le monde",
+  "points_attendus": [],
+  "n": 471,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "CROYANCES ET VALEURS DOMINANTES DANS LE MONDE",
+  "question": "Quels sont les points essentiels de la leçon : Croyances et valeurs dominantes dans le monde ?",
+  "points_attendus": [],
+  "n": 472,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES MUTATIONS CONTEMPORAINES DE LA CIVILISATION NEGRO-AFRICAINE",
+  "question": "Explique-moi la leçon : Les mutations contemporaines de la civilisation negro-africaine",
+  "points_attendus": [],
+  "n": 473,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES MUTATIONS CONTEMPORAINES DE LA CIVILISATION NEGRO-AFRICAINE",
+  "question": "Quels sont les points essentiels de la leçon : Les mutations contemporaines de la civilisation negro-africaine ?",
+  "points_attendus": [],
+  "n": 474,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES MUTATIONS CONTEMPORAINES",
+  "question": "Explique-moi la leçon : Les mutations contemporaines",
+  "points_attendus": [],
+  "n": 475,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES MUTATIONS CONTEMPORAINES",
+  "question": "Quels sont les points essentiels de la leçon : Les mutations contemporaines ?",
+  "points_attendus": [],
+  "n": 476,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES FONDEMENTS DU DEVELOPPEMENT ECONOMIQUE",
+  "question": "Explique-moi la leçon : Les fondements du developpement economique",
+  "points_attendus": [],
+  "n": 477,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES FONDEMENTS DU DEVELOPPEMENT ECONOMIQUE",
+  "question": "Quels sont les points essentiels de la leçon : Les fondements du developpement economique ?",
+  "points_attendus": [],
+  "n": 478,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES SECTEURS D’ACTIVITES ECONOMIQUES",
+  "question": "Explique-moi la leçon : Les secteurs d’activites economiques",
+  "points_attendus": [],
+  "n": 479,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES SECTEURS D’ACTIVITES ECONOMIQUES",
+  "question": "Quels sont les points essentiels de la leçon : Les secteurs d’activites economiques ?",
+  "points_attendus": [],
+  "n": 480,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES PROBLEMES DE DEVELOPPEMENT ECONOMIQUE",
+  "question": "Explique-moi la leçon : Les problemes de developpement economique",
+  "points_attendus": [],
+  "n": 481,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES PROBLEMES DE DEVELOPPEMENT ECONOMIQUE",
+  "question": "Quels sont les points essentiels de la leçon : Les problemes de developpement economique ?",
+  "points_attendus": [],
+  "n": 482,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA CEDEAO : UNE ORGANISATION REGIONALE ACARACTERE",
+  "question": "Explique-moi la leçon : La cedeao : une organisation regionale acaractere",
+  "points_attendus": [],
+  "n": 483,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA CEDEAO : UNE ORGANISATION REGIONALE ACARACTERE",
+  "question": "Quels sont les points essentiels de la leçon : La cedeao : une organisation regionale acaractere ?",
+  "points_attendus": [],
+  "n": 484,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES RELATIONS UE/ACP : UN EXEMPLE",
+  "question": "Explique-moi la leçon : Les relations ue/acp : un exemple",
+  "points_attendus": [],
+  "n": 485,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES RELATIONS UE/ACP : UN EXEMPLE",
+  "question": "Quels sont les points essentiels de la leçon : Les relations ue/acp : un exemple ?",
+  "points_attendus": [],
+  "n": 486,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "ORGANES de l'UA",
+  "question": "Explique-moi la leçon : Organes de l'ua",
+  "points_attendus": [],
+  "n": 487,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "ORGANES de l'UA",
+  "question": "Quels sont les points essentiels de la leçon : Organes de l'ua ?",
+  "points_attendus": [],
+  "n": 488,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "De la fin de la guerre froide vers un monde multipolaire",
+  "question": "Explique-moi la leçon : De la fin de la guerre froide vers un monde multipolaire",
+  "points_attendus": [],
+  "n": 489,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "De la fin de la guerre froide vers un monde multipolaire",
+  "question": "Quels sont les points essentiels de la leçon : De la fin de la guerre froide vers un monde multipolaire ?",
+  "points_attendus": [],
+  "n": 490,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "CROYANCES ET VALEURS DOMINANTES DANS LE MONDE OCCIDENTAL",
+  "question": "Explique-moi la leçon : Croyances et valeurs dominantes dans le monde occidental",
+  "points_attendus": [],
+  "n": 491,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "CROYANCES ET VALEURS DOMINANTES DANS LE MONDE OCCIDENTAL",
+  "question": "Quels sont les points essentiels de la leçon : Croyances et valeurs dominantes dans le monde occidental ?",
+  "points_attendus": [],
+  "n": 492,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "CORRIGE BAREME EXAMEN BLANC CMC - Copie",
+  "question": "Explique-moi la leçon : Corrige bareme examen blanc cmc - copie",
+  "points_attendus": [],
+  "n": 493,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "CORRIGE BAREME EXAMEN BLANC CMC - Copie",
+  "question": "Quels sont les points essentiels de la leçon : Corrige bareme examen blanc cmc - copie ?",
+  "points_attendus": [],
+  "n": 494,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "CORRIGE BAREME EXAMEN BLANC TERMINAL - Copie",
+  "question": "Explique-moi la leçon : Corrige bareme examen blanc terminal - copie",
+  "points_attendus": [],
+  "n": 495,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "CORRIGE BAREME EXAMEN BLANC TERMINAL - Copie",
+  "question": "Quels sont les points essentiels de la leçon : Corrige bareme examen blanc terminal - copie ?",
+  "points_attendus": [],
+  "n": 496,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "CORRIGÉ BAREME EXAMEN BLANC TROISIEME - Copie",
+  "question": "Explique-moi la leçon : Corrigé bareme examen blanc troisieme - copie",
+  "points_attendus": [],
+  "n": 497,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "CORRIGÉ BAREME EXAMEN BLANC TROISIEME - Copie",
+  "question": "Quels sont les points essentiels de la leçon : Corrigé bareme examen blanc troisieme - copie ?",
+  "points_attendus": [],
+  "n": 498,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "Introduction",
+  "question": "Explique-moi la leçon : Introduction",
+  "points_attendus": [],
+  "n": 499,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "Introduction",
+  "question": "Quels sont les points essentiels de la leçon : Introduction ?",
+  "points_attendus": [],
+  "n": 500,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA COREE DU SUD : UNE PUISSANCE ECONOMIQUE EMERGENTE",
+  "question": "Explique-moi la leçon : La coree du sud : une puissance economique emergente",
+  "points_attendus": [],
+  "n": 501,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA COREE DU SUD : UNE PUISSANCE ECONOMIQUE EMERGENTE",
+  "question": "Quels sont les points essentiels de la leçon : La coree du sud : une puissance economique emergente ?",
+  "points_attendus": [],
+  "n": 502,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA CEDEAO : UNE ORGANISATION REGIONALE A CARACTERE",
+  "question": "Explique-moi la leçon : La cedeao : une organisation regionale a caractere",
+  "points_attendus": [],
+  "n": 503,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA CEDEAO : UNE ORGANISATION REGIONALE A CARACTERE",
+  "question": "Quels sont les points essentiels de la leçon : La cedeao : une organisation regionale a caractere ?",
+  "points_attendus": [],
+  "n": 504,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES FONDEMENTS DU DEVELOPPEMENT ECONOMIQUE DE LA CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : Les fondements du developpement economique de la côte d’ivoire",
+  "points_attendus": [],
+  "n": 505,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES FONDEMENTS DU DEVELOPPEMENT ECONOMIQUE DE LA CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : Les fondements du developpement economique de la côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 506,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES SECTEURS D’ACTIVITES ECONOMIQUES DE LA CÔTE D’IVOIRE",
+  "question": "Explique-moi la leçon : Les secteurs d’activites economiques de la côte d’ivoire",
+  "points_attendus": [],
+  "n": 507,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES SECTEURS D’ACTIVITES ECONOMIQUES DE LA CÔTE D’IVOIRE",
+  "question": "Quels sont les points essentiels de la leçon : Les secteurs d’activites economiques de la côte d’ivoire ?",
+  "points_attendus": [],
+  "n": 508,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LES FONDEMENTS DE L’ECONOMIE DE LA France",
+  "question": "Explique-moi la leçon : Les fondements de l’economie de la france",
+  "points_attendus": [],
+  "n": 509,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LES FONDEMENTS DE L’ECONOMIE DE LA France",
+  "question": "Quels sont les points essentiels de la leçon : Les fondements de l’economie de la france ?",
+  "points_attendus": [],
+  "n": 510,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "titre",
+  "lecon": "LA FRANCE : UNE ECONOMIE DOMINÉE PAR LE TERTIAIRE",
+  "question": "Explique-moi la leçon : La france : une economie dominée par le tertiaire",
+  "points_attendus": [],
+  "n": 511,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "essentiel",
+  "lecon": "LA FRANCE : UNE ECONOMIE DOMINÉE PAR LE TERTIAIRE",
+  "question": "Quels sont les points essentiels de la leçon : La france : une economie dominée par le tertiaire ?",
+  "points_attendus": [],
+  "n": 512,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’ORGANISATION DES NATIONS UNIES (ONU)",
+  "question": "Qu'est-ce que le secrétariat général Le secrétariat général ?",
+  "points_attendus": [
+   "l’organe administratif de l’ONU"
+  ],
+  "n": 513,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’ORGANISATION DES NATIONS UNIES (ONU)",
+  "question": "Qu'est-ce que la conséquence la plus remarquable en ?",
+  "points_attendus": [
+   "l'abandon de « la politique des veto » pratiquée par les cinq grands qui a longtemps paralysé l'organisation"
+  ],
+  "n": 514,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’ERE DE LA BIPOLARISATION DE 1947 A 1991",
+  "question": "Qu'est-ce que la perestroïka ?",
+  "points_attendus": [
+   "une politique de restructuration économique"
+  ],
+  "n": 515,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA MONTÉE DES NATIONALISMES EN AFRIQUE",
+  "question": "Qu'est-ce que la montée des nationalismes en Afrique ?",
+  "points_attendus": [
+   "la révolte des africains contre l’occupation étrangère"
+  ],
+  "n": 516,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA MONTÉE DES NATIONALISMES EN AFRIQUE",
+  "question": "Qu'est-ce que la seconde guerre mondiale ?",
+  "points_attendus": [
+   "le véritable facteur de l’éveil nationaliste en Afrique"
+  ],
+  "n": 517,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "L’UNION AFRICAINE (U.A.)",
+  "question": "Qu'est-ce que l’actuel Président de la Commission ?",
+  "points_attendus": [
+   "le tchadien Moussa Faki MAHAMAD"
+  ],
+  "n": 518,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "CROYANCES ET VALEURS DOMINANTES DANS LE MONDE",
+  "question": "Qu'est-ce que l'égalité entre les citoyens ?",
+  "points_attendus": [
+   "l'un des droits fondamentaux"
+  ],
+  "n": 519,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES MUTATIONS CONTEMPORAINES DE LA CIVILISATION NEGRO-AFRICAINE",
+  "question": "Qu'est-ce que la chefferie ?",
+  "points_attendus": [
+   "une organisation politique dirigée par un chef aidé dans sa tâche par un conseil des notables"
+  ],
+  "n": 520,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES MUTATIONS CONTEMPORAINES DE LA CIVILISATION NEGRO-AFRICAINE",
+  "question": "Qu'est-ce que le troc ?",
+  "points_attendus": [
+   "la forme d’échange la plus courante"
+  ],
+  "n": 521,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES MUTATIONS CONTEMPORAINES",
+  "question": "Qu'est-ce que le lignage ?",
+  "points_attendus": [
+   "un ensemble de personnes qui se reconnaissent dans le même ancêtre"
+  ],
+  "n": 522,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES MUTATIONS CONTEMPORAINES",
+  "question": "Qu'est-ce que la tribu ou clan ?",
+  "points_attendus": [
+   "un groupement de familles vivant sur un territoire déterminé doté d’une langue, d’une culture et d’une organisation sociale spécifiques"
+  ],
+  "n": 523,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES MUTATIONS CONTEMPORAINES",
+  "question": "Qu'est-ce que le village ?",
+  "points_attendus": [
+   "une agglomération rurale formée de plusieurs familles ayant des traits communs"
+  ],
+  "n": 524,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA CEDEAO : UNE ORGANISATION REGIONALE ACARACTERE",
+  "question": "Qu'est-ce que l’agriculture ?",
+  "points_attendus": [
+   "le moteur économique des États de l’Afrique de l’ouest, car elle emploie 75% de la population rurale et contribue énormément aux Produits Intérieurs Bruts (PIB)"
+  ],
+  "n": 525,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LA CEDEAO : UNE ORGANISATION REGIONALE ACARACTERE",
+  "question": "Qu'est-ce que l’objectif principal ?",
+  "points_attendus": [
+   "la construction d’un marché ouest africain et la réalisation de l’Union monétaire"
+  ],
+  "n": 526,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "ORGANES de l'UA",
+  "question": "Qu'est-ce que l’actuel président ?",
+  "points_attendus": [
+   "le président Sénégalais Macky Sall"
+  ],
+  "n": 527,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES SECTEURS D’ACTIVITES ECONOMIQUES DE LA CÔTE D’IVOIRE",
+  "question": "Qu'est-ce que la pêche industrielle ?",
+  "points_attendus": [
+   "une pêche qui est pratiquée traditionnellement en haute mer"
+  ],
+  "n": 528,
+  "origine": "auto"
+ },
+ {
+  "niveau": "Terminale",
+  "matiere": "Histoire-Géographie",
+  "type": "definition",
+  "lecon": "LES FONDEMENTS DE L’ECONOMIE DE LA France",
+  "question": "Qu'est-ce que le ur passage à la retraite ?",
+  "points_attendus": [
+   "un choc massif pour l'équilibre des systèmes sociaux"
+  ],
+  "n": 529,
+  "origine": "auto"
+ }
+]

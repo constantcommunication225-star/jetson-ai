@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jetson AI – Tableau de bord</title>
+<style>
+:root{--o:#f08a00;--o2:#ffb347;--g:#1f9d55;--d:#0e2a1c;--bg:#eef5f0;--c:#fff;--bd:#d6e5dc;--mu:#5d7466;--in:#f5faf7}
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:var(--bg);color:var(--d)}
+.top{background:linear-gradient(135deg,#0e2a1c,#14412b);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.top img{width:38px;height:38px;border-radius:10px;background:#fff1}.top b{font-size:1.15rem}.top b i{color:var(--o2);font-style:normal}.top small{display:block;opacity:.7;font-size:.78rem}.top .sp{flex:1}
+.top button{background:#ffffff1f;color:#fff;border:1px solid #ffffff40;padding:7px 14px}
+main{max-width:1040px;margin:0 auto;padding:18px}
+.login{max-width:400px;margin:9vh auto 0;background:var(--c);border:1px solid var(--bd);border-radius:20px;padding:28px;text-align:center;box-shadow:0 10px 40px rgba(14,42,28,.12)}
+.login img{width:84px;height:84px}.login h1{margin:.4em 0 .1em;font-size:1.5rem}.login h1 i{color:var(--o);font-style:normal}.login p{margin:.2em 0 1.2em;color:var(--mu);font-size:.92rem}
+.login input{width:100%;margin-bottom:10px;text-align:center;font-size:1.05rem}.login button{width:100%;padding:12px}
+input,select,button{font:inherit;padding:10px 13px;border-radius:12px;border:1px solid #b5cdbd;background:#fff;color:var(--d);max-width:100%}
+input:focus,select:focus{outline:3px solid #f08a0055;border-color:var(--o)}
+button{background:linear-gradient(135deg,var(--o),var(--o2));color:#fff;border:0;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.06)}
+button.s{background:#fff;color:#b3261e;border:1px solid #e8b9b5;padding:6px 12px;font-weight:600}
+.er{color:#b3261e;min-height:1.3em;font-size:.9rem;margin-top:8px;display:block}.mu{color:var(--mu)}
+nav.tb{display:flex;gap:6px;margin:4px 0 16px;overflow-x:auto;padding-bottom:4px}nav.tb button{background:#fff;color:var(--d);border:1px solid var(--bd);white-space:nowrap;box-shadow:none}nav.tb button.on{background:var(--d);color:#fff;border-color:var(--d)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kp div{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:14px 14px 12px;position:relative;overflow:hidden}
+.kp div::after{content:"";position:absolute;right:-18px;top:-18px;width:60px;height:60px;border-radius:50%;background:#f08a0018}
+.kp span{font-size:1.25rem}.kp b{display:block;font-size:1.9rem;line-height:1.1;margin-top:4px}.kp small{color:var(--mu)}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-top:14px}
+.card h2{margin:0 0 4px;font-size:1.05rem}.card>p{margin:.2em 0 .9em;font-size:.9rem}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.g2 .card{margin-top:14px}
+.br{display:flex;gap:5px;align-items:flex-end;height:150px;padding:18px 0 22px}
+.br div{flex:1;background:linear-gradient(180deg,var(--o),var(--o2));border-radius:6px 6px 0 0;min-height:3px;position:relative}
+.br div em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:.68rem;font-style:normal;color:var(--mu)}
+.br small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:.66rem;color:var(--mu)}
+.hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:10px;align-items:center;padding:5px 0;font-size:.92rem}
+.hb i{display:block;height:11px;border-radius:99px;background:var(--in);border:1px solid var(--bd);overflow:hidden}.hb i u{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--g));text-decoration:none}.hb b{text-align:right}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}table{width:100%;border-collapse:collapse;background:#fff;font-size:.92rem}td,th{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd)}tr:last-child td{border-bottom:0}th{background:var(--in);color:var(--mu);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;background:#fff4e0;padding:2px 8px;border-radius:8px;color:#9a5600}
+#ro{background:#e7f6ec;color:#146c3a;padding:6px 12px;border-radius:10px}#ro:empty{display:none}
+.pn{display:none}.pn.on{display:block}
+@media(max-width:560px){main{padding:12px}.top{padding:10px 12px}.hb{grid-template-columns:90px 1fr 36px}}
+</style></head><body>
+<div class="top"><img src="/logo-anime.svg" alt=""><div><b>Jetson <i>AI</i></b><small>Tableau de bord · chiffres anonymes</small></div><span class="sp"></span><button id="qt" type="button" style="display:none">Quitter</button></div>
+<main>
+<div id="lg" class="login"><img src="/logo-anime.svg" alt=""><h1>Jetson <i>AI</i></h1><p>Espace administrateur. Entre ton code d'accès pour voir les chiffres. Aucun nom d'élève, aucune conversation n'est affiché.</p><input id="cd" type="password" placeholder="Code d'accès" aria-label="Code d'accès" autocomplete="current-password"><button id="ok" type="button">Voir le tableau de bord</button><span id="er" class="er"></span></div>
+<div id="ct"></div></main>
+<script>
+function E(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(i){return document.getElementById(i)}
+function tab(c,r){return'<div class="tw"><table><tr>'+c.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>'+(r.length?r.map(function(l){return'<tr>'+l.map(function(x){return'<td>'+E(x)+'</td>'}).join('')+'</tr>'}).join(''):'<tr><td colspan="'+c.length+'" class="mu">Pas encore de données.</td></tr>')+'</table></div>'}
+function barres(L){var m=Math.max.apply(null,L.map(function(a){return a[1]}).concat([1]));return L.length?L.map(function(a){return'<div class="hb"><span>'+E(a[0])+'</span><i><u style="width:'+Math.max(2,Math.round(100*a[1]/m))+'%"></u></i><b>'+a[1]+'</b></div>'}).join(''):'<p class="mu">Pas encore de données.</p>'}
+var CODEV='';
+function go(){fetch('/api/admin/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('cd').value})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+if(!x.ok){$('er').textContent=x.j.error||'Erreur';return}var j=x.j,m=Math.max.apply(null,j.jours.map(function(d){return d.n}).concat([1]));$('lg').style.display='none';$('qt').style.display='';
+var K=[['🎓',j.eleves,'élèves inscrits'],['👨‍👩‍👧',j.parents,'parents'],['🧑‍🏫',j.enseignants,'enseignants'],['👋',j.visiteurs,'visiteurs'],['💬',j.questions_total,'questions posées'],['🔥',j.actifs_7j,'élèves actifs (7 jours)'],['🚩',j.signalements,'signalements d\'erreur']];
+var h='<nav class="tb" role="tablist"><button type="button" class="on" data-p="p1">Vue d\'ensemble</button><button type="button" data-p="p2">Enseignants</button><button type="button" data-p="p3">Comptes</button><button type="button" data-p="p4">Sécurité</button></nav>';
+h+='<section class="pn on" id="p1"><div class="kp">'+K.map(function(k){return'<div><span>'+k[0]+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>'}).join('')+'</div>';
+h+='<div class="card"><h2>Questions par jour</h2><p class="mu">14 derniers jours</p><div class="br">'+j.jours.map(function(d){return'<div title="'+E(d.jour)+' : '+d.n+'" style="height:'+Math.round(6+d.n/m*100)+'%"><em>'+(d.n||'')+'</em><small>'+E(d.jour.slice(8))+'</small></div>'}).join('')+'</div></div>';
+h+='<div class="g2"><div class="card"><h2>Matières les plus demandées</h2>'+barres(j.matieres)+'</div><div class="card"><h2>Notions où les élèves bloquent le plus</h2>'+barres(j.bloquees)+'</div><div class="card"><h2>Élèves par niveau</h2>'+barres(j.niveaux)+'</div><div class="card"><h2>Élèves par ville</h2>'+barres(j.villes)+'</div></div></section>';
+h+='<section class="pn" id="p2"><div class="card"><h2>Codes de validation enseignant</h2><p class="mu">Seul un enseignant qui a un code valide peut s\'inscrire. Donne un code par personne (1 utilisation) ou un code pour un groupe.</p><div class="row"><input id="cn" placeholder="Note (ex. séminaire Hôtel Ivoire)" style="flex:1;min-width:200px"><select id="cm"><option value="1">1 utilisation</option><option value="5">5 utilisations</option><option value="20">20 utilisations</option><option value="100">100 utilisations</option><option value="0">illimité</option></select><select id="ch"><option value="0">sans date limite</option><option value="24">valable 24 h</option><option value="72">valable 72 h</option><option value="168">valable 7 jours</option></select><button id="cb" type="button">Créer un code</button></div><div id="cl"></div></div></section>';
+h+='<section class="pn" id="p3"><div class="card"><h2>Remettre à zéro le code secret d\'un compte</h2><p class="mu">Pour un élève qui a oublié son code. Tu donnes le code temporaire à la personne, qui le change ensuite dans « Changer mon code secret ».</p><div class="row"><select id="rr"><option value="eleve">élève (matricule)</option><option value="parent">parent (téléphone)</option><option value="enseignant">enseignant (téléphone)</option><option value="visiteur">visiteur (téléphone)</option></select><input id="rc" placeholder="Matricule ou téléphone" style="flex:1;min-width:180px"><button id="rb" type="button">Remettre à zéro</button></div><b id="ro"></b></div></section>';
+h+='<section class="pn" id="p4"><div class="card"><h2>Dernières alertes de sécurité</h2><p class="mu">Tentatives suspectes, connexions bloquées, codes refusés.</p>'+tab(['Date','Événement','Adresse'],j.journal)+'</div></section>';
+$('ct').innerHTML=h;CODEV=$('cd').value;cp('liste');
+[].forEach.call(document.querySelectorAll('nav.tb button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('nav.tb button'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('.pn'),function(p){p.classList.toggle('on',p.id===b.dataset.p)})}});
+$('cb').onclick=function(){cp('creer',{note:$('cn').value,max:$('cm').value,heures:$('ch').value}).then(function(){$('cn').value=''})};
+$('rb').onclick=function(){fetch('/api/admin/reinit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('cd').value,role:$('rr').value,cle:$('rc').value})}).then(function(r){return r.json()}).then(function(j){$('ro').textContent=j.pin_temporaire?'Code temporaire : '+j.pin_temporaire:(j.error||'Erreur')})}
+}).catch(function(){$('er').textContent='Connexion impossible.'})}
+function cp(act,extra){var b={code:CODEV,action:act};for(var k in extra)b[k]=extra[k];return fetch('/api/admin/codes-prof',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){var L=j.codes||[];$('cl').innerHTML=tab(['Code','Note','Utilisé','Valable jusqu\'à',''],L.map(function(c){return[c.code,c.note,c.used+(c.max?' / '+c.max:' (illimité)'),c.exp?new Date(c.exp*1000).toLocaleString('fr-FR'):'sans limite','']}));var tr=document.querySelectorAll('#cl tr');for(var i=1;i<tr.length&&i<=L.length;i++){(function(c,t){var cd=t.firstChild;cd.innerHTML='<span class="code">'+E(c.code)+'</span>';var td=t.lastChild;td.innerHTML='<button type="button" class="s">Supprimer</button>';td.firstChild.onclick=function(){cp('supprimer',{code:c.code})}})(L[i-1],tr[i])}})}
+$('ok').onclick=go;$('cd').onkeydown=function(e){if(e.key==='Enter')go()};$('qt').onclick=function(){location.reload()};
+</script></body></html>

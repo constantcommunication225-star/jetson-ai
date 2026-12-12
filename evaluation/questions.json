@@ -1,0 +1,556 @@
+[
+ {
+  "n": 1,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE DANS LE MONDE",
+  "question": "Quelles mesures sont suggérées pour limiter les naissances face au risque de famine et de misère ?",
+  "points_attendus": [
+   "espacement des naissances",
+   "recul de l'âge de mariage",
+   "abstinence sexuelle"
+  ]
+ },
+ {
+  "n": 2,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE DANS LE MONDE",
+  "question": "Quelle forme souple de politique anti-nataliste existe ?",
+  "points_attendus": [
+   "sensibiliser",
+   "planning familial",
+   "scolarisation"
+  ]
+ },
+ {
+  "n": 3,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "Les facteurs de la mondialisation",
+  "question": "Quelle est la caractéristique essentielle d'une économie mondialisée ?",
+  "points_attendus": [
+   "répercussion immédiate des décisions ou des faits d'une région sur les autres"
+  ]
+ },
+ {
+  "n": 4,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "Les facteurs de la mondialisation",
+  "question": "Quel exemple illustre la répercussion immédiate des décisions dans une économie mondialisée ?",
+  "points_attendus": [
+   "paysan africain",
+   "cours du café"
+  ]
+ },
+ {
+  "n": 5,
+  "niveau": "1ère",
+  "matiere": "Histoire",
+  "lecon": "LES REVOLUTIONS INDUSTRIELLES",
+  "question": "Quelle découverte a permis de remplacer le charbon de bois comme source d'énergie lors de la révolution industrielle ?",
+  "points_attendus": [
+   "coke",
+   "Angleterre",
+   "houille"
+  ]
+ },
+ {
+  "n": 6,
+  "niveau": "1ère",
+  "matiere": "Histoire",
+  "lecon": "LES REVOLUTIONS INDUSTRIELLES",
+  "question": "Qui a découvert le courant électrique selon le cours sur les révolutions industrielles ?",
+  "points_attendus": [
+   "André-Marie Ampère"
+  ]
+ },
+ {
+  "n": 7,
+  "niveau": "1ère",
+  "matiere": "Histoire",
+  "lecon": "LA DEUXIEME GUERRE MONDIALE : CAUSES ET CONSEQUENCES",
+  "question": "Cite des conséquences de la Deuxième Guerre mondiale.",
+  "points_attendus": [
+   "création de l'ONU",
+   "nouvelles puissances",
+   "effondrement des régimes fascistes"
+  ]
+ },
+ {
+  "n": 8,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "La planète terre",
+  "question": "Que se passe-t-il aux équinoxes ?",
+  "points_attendus": [
+   "durée du jour égale à celle de la nuit (12 heures)",
+   "21 mars et 21 septembre",
+   "soleil à l'équateur"
+  ]
+ },
+ {
+  "n": 9,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "La planète terre",
+  "question": "Pourquoi la chaleur est-elle inégalement répartie sur la Terre ?",
+  "points_attendus": [
+   "inclinaison des rayons du soleil"
+  ]
+ },
+ {
+  "n": 10,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "LE MILIEU TROPICAL IVOIRIEN",
+  "question": "Quels types d'élevage pratique-t-on dans le milieu tropical ivoirien et pourquoi ?",
+  "points_attendus": [
+   "bovins, ovins, caprins, volailles",
+   "climat peu pluvieux",
+   "abondance d'herbes"
+  ]
+ },
+ {
+  "n": 11,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "LE MILIEU TROPICAL IVOIRIEN",
+  "question": "À quelles cultures la zone tropicale est-elle très adaptée ?",
+  "points_attendus": [
+   "cultures céréalières"
+  ]
+ },
+ {
+  "n": 12,
+  "niveau": "2nde",
+  "matiere": "Histoire",
+  "lecon": "LA CIVILISATION DE L’EGYPTE ANCIENNE",
+  "question": "Comment l'Égypte ancienne est-elle divisée et quelles sont les capitales ?",
+  "points_attendus": [
+   "Basse Égypte au nord (Memphis)",
+   "Haute Égypte au sud (Thèbes)"
+  ]
+ },
+ {
+  "n": 13,
+  "niveau": "2nde",
+  "matiere": "Histoire",
+  "lecon": "LA CIVILISATION DE L’EGYPTE ANCIENNE",
+  "question": "Sur quelle période s'étend la civilisation de l'Égypte ancienne ?",
+  "points_attendus": [
+   "de 3300 ans à 30 ans avant Jésus-Christ"
+  ]
+ },
+ {
+  "n": 14,
+  "niveau": "2nde",
+  "matiere": "Histoire",
+  "lecon": "LES TRAITES DES NOIRS",
+  "question": "Dans quel thème et quelle leçon de seconde étudie-t-on les traites des Noirs ?",
+  "points_attendus": [
+   "thème 2",
+   "leçon 5"
+  ]
+ },
+ {
+  "n": 15,
+  "niveau": "3e",
+  "matiere": "Géographie",
+  "lecon": "La place de l’Afrique dans la mondialisation",
+  "question": "Quels obstacles freinent la place de l'Afrique dans la mondialisation ?",
+  "points_attendus": [
+   "pauvreté et misère",
+   "non-compétitivité de produits africains",
+   "instabilité politique et conflits",
+   "retard technologique"
+  ]
+ },
+ {
+  "n": 16,
+  "niveau": "3e",
+  "matiere": "Géographie",
+  "lecon": "La place de l’Afrique dans la mondialisation",
+  "question": "Quelle organisation créée en 1995 a favorisé la libération des échanges ?",
+  "points_attendus": [
+   "OMC",
+   "réduction des droits de douane"
+  ]
+ },
+ {
+  "n": 17,
+  "niveau": "3e",
+  "matiere": "Géographie",
+  "lecon": "LES PROBLÈMES DE DÉVELOPPEMENT ÉCONOMIQUE DE LA CÔTE",
+  "question": "Qu'appelle-t-on « miracle économique ivoirien » et que se passe-t-il à partir de 1980 ?",
+  "points_attendus": [
+   "période de forte croissance",
+   "à partir de 1980 de nombreuses difficultés"
+  ]
+ },
+ {
+  "n": 18,
+  "niveau": "3e",
+  "matiere": "Géographie",
+  "lecon": "LES PROBLÈMES DE DÉVELOPPEMENT ÉCONOMIQUE DE LA CÔTE",
+  "question": "Quels types de problèmes freinent le développement de la Côte d'Ivoire ?",
+  "points_attendus": [
+   "économiques",
+   "sociopolitiques",
+   "environnementaux"
+  ]
+ },
+ {
+  "n": 19,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "L’ACCESSION DE LA CÔTE D’IVOIRE A L’INDEPENDANCE.",
+  "question": "Quelles réformes la nouvelle constitution a-t-elle permis d'obtenir pour les colonies ?",
+  "points_attendus": [
+   "citoyenneté française à tous les Africains",
+   "suppression du code de l'indigénat"
+  ]
+ },
+ {
+  "n": 20,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "L’ACCESSION DE LA CÔTE D’IVOIRE A L’INDEPENDANCE.",
+  "question": "Quelle loi a supprimé le code de l'indigénat ?",
+  "points_attendus": [
+   "loi Lamine Gueye"
+  ]
+ },
+ {
+  "n": 21,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "LES CAUSES, CARACTERES ET CONSEQUENCES DE LA DEUXIEME",
+  "question": "Quelle cause lointaine de la Seconde Guerre mondiale est liée au traité de Versailles ?",
+  "points_attendus": [
+   "refus des clauses par l'Allemagne",
+   "Allemagne humiliée, tenue pour responsable"
+  ]
+ },
+ {
+  "n": 22,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "LES CAUSES, CARACTERES ET CONSEQUENCES DE LA DEUXIEME",
+  "question": "À quelle date a été signé le traité de Versailles ?",
+  "points_attendus": [
+   "28 juin 1919"
+  ]
+ },
+ {
+  "n": 23,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "L’UNION AFRICAINE (U.A)",
+  "question": "Quand la charte de l'Union africaine a-t-elle été signée et qui fut le premier président ?",
+  "points_attendus": [
+   "9 juillet 2002",
+   "Durban",
+   "Thabo Mbeki"
+  ]
+ },
+ {
+  "n": 24,
+  "niveau": "3e",
+  "matiere": "Histoire",
+  "lecon": "L’UNION AFRICAINE (U.A)",
+  "question": "Combien de pays compte l'Union africaine et où est son siège ?",
+  "points_attendus": [
+   "55 pays",
+   "Addis-Abeba (Éthiopie)"
+  ]
+ },
+ {
+  "n": 25,
+  "niveau": "4e",
+  "matiere": "Géographie",
+  "lecon": "L’UNION EUROPEENNE (UE) : UN EXEMPLE D’INTEGRATION REGIONALE",
+  "question": "Quels sont des principes de l'Union européenne ?",
+  "points_attendus": [
+   "communauté de valeurs",
+   "supranationalité",
+   "communauté de droit",
+   "subsidiarité"
+  ]
+ },
+ {
+  "n": 26,
+  "niveau": "4e",
+  "matiere": "Géographie",
+  "lecon": "LA DECONCENTRATION ADMINISTRATIVE EN CÔTE D’IVOIRE.",
+  "question": "Comment sont organisés les services extérieurs de l'État en Côte d'Ivoire ?",
+  "points_attendus": [
+   "directions régionales",
+   "directions départementales",
+   "inspections ou circonscriptions"
+  ]
+ },
+ {
+  "n": 27,
+  "niveau": "4e",
+  "matiere": "Géographie",
+  "lecon": "LES INSUFFISANCES DE L’ORGANISATION ADMINISTRATIVE DANS LE DEVELOPPEMENT",
+  "question": "Quelles insuffisances économiques touchent l'organisation administrative ?",
+  "points_attendus": [
+   "insuffisance des budgets de l'État",
+   "faible mobilisation des ressources locales",
+   "retard des subventions",
+   "fraudes et corruption"
+  ]
+ },
+ {
+  "n": 28,
+  "niveau": "4e",
+  "matiere": "Histoire",
+  "lecon": "LA REVOLUTION INDUSTRIELLE AUX XVIIIème ET XIXème SIECLES EN EUROPE",
+  "question": "Quelles conséquences de la révolution industrielle dans l'industrie et les transports ?",
+  "points_attendus": [
+   "productions abondantes",
+   "métallurgie et sidérurgie",
+   "textile",
+   "Europe première puissance industrielle",
+   "réduction des distances et des coûts de transport"
+  ]
+ },
+ {
+  "n": 29,
+  "niveau": "4e",
+  "matiere": "Histoire",
+  "lecon": "L’ORGANISATION SOCIO – POLITIQUE DES PEUPLES DE CÔTE D’IVOIRE.",
+  "question": "Que dit le cours sur la société sénoufo ?",
+  "points_attendus": [
+   "cérémonie d'initiation",
+   "société hiérarchisée"
+  ]
+ },
+ {
+  "n": 30,
+  "niveau": "5e",
+  "matiere": "Géographie",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE EN CÔTE D’IVOIRE",
+  "question": "Quel était le taux de natalité de la Côte d'Ivoire en 2020 et quelle est la formule ?",
+  "points_attendus": [
+   "28 pour mille",
+   "TN = naissances × 1000 / population totale"
+  ]
+ },
+ {
+  "n": 31,
+  "niveau": "5e",
+  "matiere": "Géographie",
+  "lecon": "LA CROISSANCE DEMOGRAPHIQUE EN CÔTE D’IVOIRE",
+  "question": "Pourquoi la natalité est-elle forte en Côte d'Ivoire ?",
+  "points_attendus": [
+   "amélioration des conditions de vie, d'hygiène et de santé",
+   "mariages forcés, polygamie",
+   "non pratique du planning familial"
+  ]
+ },
+ {
+  "n": 32,
+  "niveau": "5e",
+  "matiere": "Histoire",
+  "lecon": "LES PREMIERS MOUVEMENTS MIGRATOIRES EN CÔTE D’IVOIRE",
+  "question": "Qu'est-ce qu'une migration ?",
+  "points_attendus": [
+   "déplacement massif d'un peuple vers une nouvelle zone",
+   "pour s'y établir définitivement"
+  ]
+ },
+ {
+  "n": 33,
+  "niveau": "5e",
+  "matiere": "Géographie",
+  "lecon": "PRESENTATION",
+  "question": "Combien de groupes ethniques compte la Côte d'Ivoire ?",
+  "points_attendus": [
+   "4 groupes ethniques"
+  ]
+ },
+ {
+  "n": 34,
+  "niveau": "6e",
+  "matiere": "Histoire",
+  "lecon": "LES SOURCES DE L’HISTOIRE",
+  "question": "Définis la source orale et la source archéologique.",
+  "points_attendus": [
+   "orale : témoignage verbal transmis d'une génération à l'autre",
+   "archéologique : vestige matériel du passé révélé par fouille"
+  ]
+ },
+ {
+  "n": 35,
+  "niveau": "6e",
+  "matiere": "Histoire",
+  "lecon": "LES SOURCES DE L’HISTOIRE",
+  "question": "Quelles difficultés présentent les sources écrites ?",
+  "points_attendus": [
+   "moins nombreuses",
+   "très coûteuses"
+  ]
+ },
+ {
+  "n": 36,
+  "niveau": "6e",
+  "matiere": "Histoire",
+  "lecon": "LA NOTION DE CHRONOLOGIE",
+  "question": "Combien d'années comptent un siècle et un millénaire ?",
+  "points_attendus": [
+   "siècle : 100 ans",
+   "millénaire : 1000 ans"
+  ]
+ },
+ {
+  "n": 37,
+  "niveau": "6e",
+  "matiere": "Géographie",
+  "lecon": "L’HOMME ET LE CYCLE DE L’EAU",
+  "question": "Quelle part de la surface de la Terre l'eau occupe-t-elle ?",
+  "points_attendus": [
+   "70 %"
+  ]
+ },
+ {
+  "n": 38,
+  "niveau": "6e",
+  "matiere": "Géographie",
+  "lecon": "L’HOMME ET LE CYCLE DE L’EAU",
+  "question": "Quelle est l'importance de l'eau ?",
+  "points_attendus": [
+   "ressource essentielle de la vie sur Terre"
+  ]
+ },
+ {
+  "n": 39,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES SECTEURS D’ACTIVITES ECONOMIQUES DE LA CÔTE D’IVOIRE",
+  "question": "Quelle est la part du secteur tertiaire dans le PIB ivoirien et celle du primaire ?",
+  "points_attendus": [
+   "tertiaire : 55,5 %",
+   "primaire : 20 %"
+  ]
+ },
+ {
+  "n": 40,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES SECTEURS D’ACTIVITES ECONOMIQUES DE LA CÔTE D’IVOIRE",
+  "question": "Quel pourcentage de la population active le secteur primaire emploie-t-il ?",
+  "points_attendus": [
+   "plus de 50 %"
+  ]
+ },
+ {
+  "n": 41,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES RELATIONS UE/ACP : UN EXEMPLE",
+  "question": "Quand le groupe ACP a-t-il été institué et par quel accord ?",
+  "points_attendus": [
+   "1975",
+   "accord de Georgetown (Guyana)"
+  ]
+ },
+ {
+  "n": 42,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES RELATIONS UE/ACP : UN EXEMPLE",
+  "question": "Combien d'États regroupe aujourd'hui l'ACP ?",
+  "points_attendus": [
+   "79 États",
+   "48 d'Afrique"
+  ]
+ },
+ {
+  "n": 43,
+  "niveau": "Terminale",
+  "matiere": "Géographie",
+  "lecon": "LES RELATIONS UE/ACP : UN EXEMPLE",
+  "question": "Qui a adhéré aux États associés en 1972 et en 1973 ?",
+  "points_attendus": [
+   "1972 : île Maurice",
+   "1973 : adhésion de la Grande-Bretagne à la CEE"
+  ]
+ },
+ {
+  "n": 44,
+  "niveau": "Terminale",
+  "matiere": "Histoire",
+  "lecon": "L’ERE DE LA BIPOLARISATION DE 1947 A 1991",
+  "question": "Quel événement a fait frôler le pire aux deux Grands pendant la bipolarisation ?",
+  "points_attendus": [
+   "crise des fusées de Cuba"
+  ]
+ },
+ {
+  "n": 45,
+  "niveau": "Terminale",
+  "matiere": "Histoire",
+  "lecon": "L’ERE DE LA BIPOLARISATION DE 1947 A 1991",
+  "question": "Quand Khrouchtchev a-t-il été destitué ?",
+  "points_attendus": [
+   "1964"
+  ]
+ },
+ {
+  "n": 46,
+  "niveau": "Terminale",
+  "matiere": "Histoire",
+  "lecon": "L’ERE DE LA BIPOLARISATION DE 1947 A 1991",
+  "question": "Quelle période de bipolarisation est étudiée dans la leçon et entre quelles dates ?",
+  "points_attendus": [
+   "de 1947 à 1991"
+  ]
+ },
+ {
+  "n": 47,
+  "niveau": "1ère",
+  "matiere": "Géographie",
+  "lecon": "DYNAMISME DEMOGRAPHIQUE ET QUALITE DE VIE EN COTE D’IVOIRE",
+  "question": "Quelles sont les deux phases de la croissance démographique de la Côte d'Ivoire ?",
+  "points_attendus": [
+   "1920-1960 : croissance lente",
+   "1960-2014 : croissance rapide"
+  ]
+ },
+ {
+  "n": 48,
+  "niveau": "1ère",
+  "matiere": "Histoire",
+  "lecon": "L’ESSOR DU CAPITALISME ET SES CONSEQUENCES",
+  "question": "Qu'est-ce que le profit pour le capitaliste ?",
+  "points_attendus": [
+   "bénéfice",
+   "différence entre la valeur de la production vendue et son coût"
+  ]
+ },
+ {
+  "n": 49,
+  "niveau": "2nde",
+  "matiere": "Géographie",
+  "lecon": "LA GEOGRAPHIE : OBJET, INTERET ET DEMARCHE",
+  "question": "Que étudie la géographie humaine ?",
+  "points_attendus": [
+   "la population et son cadre de vie (habitat)",
+   "composition, structure, répartition, mobilité"
+  ]
+ },
+ {
+  "n": 50,
+  "niveau": "2nde",
+  "matiere": "Histoire",
+  "lecon": "L’HISTOIRE ET LA FORMATION DU CITOYEN",
+  "question": "Quel est l'objet de la science historique ?",
+  "points_attendus": [
+   "étude des faits et événements qui ont marqué la vie des sociétés humaines"
+  ]
+ }
+]

@@ -1,0 +1,419 @@
+ATTENTION - TA CLÉ ANTHROPIC (CLAUDE) EST DÉJÀ DANS LE FICHIER cle-anthropic.txt
+- Ne partage JAMAIS ce dossier tel quel (ni au jury, ni au ministère, ni sur GitHub) : vide d'abord cle-anthropic.txt.
+- Cette clé a été écrite dans une conversation : remplace-la dès que possible par une nouvelle dans la console développeur
+  d'Anthropic (section "API keys"), puis colle la nouvelle dans cle-anthropic.txt.
+- Fixe une limite de dépense dans la facturation ("Billing" / "Limits") de ton compte Anthropic.
+- En ligne, la clé se met dans la variable ANTHROPIC_API_KEY de l'hébergeur, jamais dans un fichier envoyé sur GitHub.
+- Si le chat affiche "clé refusée", vérifie que c'est bien une clé API créée dans la console développeur (et non un abonnement
+  à l'application Claude, qui ne donne pas de clé API).
+
+QUELLE IA JETSON AI UTILISE-T-IL ?
+- Si cle-anthropic.txt contient une clé : Claude.
+    * modele-rapide.txt (claude-haiku-5-5) : questions courantes (modes Comprendre, M'entraîner, Examen blanc) -> réponses rapides et peu coûteuses.
+    * modele.txt (claude-sonnet-5-5) : corriger une copie, préparer un cours, réviser un examen -> réponses plus soignées.
+    Tu peux changer ces noms dans les fichiers. Si le modèle rapide n'existe pas pour ton compte, Jetson AI utilise automatiquement l'autre.
+- Sinon, si cle-openai.txt contient une clé : OpenAI (ChatGPT).
+- Les messages vocaux du robot WhatsApp ont besoin d'une clé OpenAI (Anthropic ne transcrit pas la voix).
+
+VITESSE
+- Les réponses s'affichent maintenant mot après mot dès que Claude commence à écrire, au lieu d'attendre la fin de la réponse.
+- Si la réponse met toujours longtemps à démarrer : vérifie ta connexion internet, et essaie le mode "Comprendre" (modèle rapide).
+
+SI LE CHAT AFFICHE "clé refusée" OU UNE AUTRE ERREUR
+- Double-clique sur Tester-la-cle.bat : il teste ta clé avec une toute petite question et t'explique le résultat en français.
+
+JETSON AI - VERSION 2 (comptes, 4 modes, correcteur, photo, voix, sources, test de qualité)
+===========================================================================================
+
+DÉMARRER SUR TON ORDINATEUR
+1. Installe Python (python.org). Pendant l'installation, coche "Add Python to PATH".
+2. Ta clé est déjà dans cle-anthropic.txt. (Pour en changer : ouvre ce fichier avec le Bloc-notes, remplace le texte, enregistre.)
+3. Double-clique sur Lancer-Jetson-AI.bat. Une fenêtre noire s'ouvre et le navigateur affiche Jetson AI.
+   Garde la fenêtre noire ouverte. Inscris-toi, connecte-toi, puis pose tes questions.
+
+CE QUE FAIT JETSON AI
+- 4 modes en haut du chat :
+    Comprendre : explique la leçon simplement.
+    M'entraîner : pose une question à la fois, corrige, puis passe à la suivante.
+    Corriger ma copie : colle ta dissertation (le sujet sur la première ligne) ou photographie-la ; l'IA donne une note indicative
+                        sur 20, les points forts, les points à améliorer et une reformulation.
+    Réviser un examen : s'appuie sur les sujets corrigés (BAC blanc, barèmes) des dossiers de Terminale.
+- Bouton appareil photo : joindre la photo d'un exercice ou d'une copie (il faut un modèle qui lit les images : gpt-4o-mini ou gpt-4o).
+- Bouton micro : dicter sa question (Chrome, Edge, Android). Bouton "Écouter" : lit la réponse à voix haute.
+- Sous chaque réponse : les passages du cours consultés (niveau et leçon).
+
+TESTER LA QUALITÉ (50 questions tirées de tes cours)
+- Gratuit : ouvre un terminal dans ce dossier et tape   python evaluation/evaluer.py recherche
+  (vérifie que la bonne leçon est retrouvée pour chaque question).
+- Complet (utilise ta clé, coûte quelques appels) :   python evaluation/evaluer.py complet
+  Il pose les 50 questions, note chaque réponse selon les points attendus et écrit evaluation/rapport.json.
+  Fais relire questions.json par un enseignant avant de présenter le score.
+
+ROBOT WHATSAPP
+Voir le fichier LIRE-MOI-WHATSAPP.txt (nécessite la version en ligne).
+
+METTRE EN LIGNE (app web)
+1. Crée un dépôt GitHub PRIVÉ (le fichier corpus.jsonl contient les cours du ministère) et envoie-y tous les fichiers,
+   SAUF cle-openai.txt.
+2. Sur un hébergeur (Render, Railway, Fly.io) : crée un service web à partir du dépôt, environnement Docker (Dockerfile prêt).
+3. Variables d'environnement : OPENAI_API_KEY (ta clé), OPENAI_MODEL (facultatif), DAILY_LIMIT (facultatif ; 0 ou absent = aucune limite).
+4. Ajoute un disque persistant monté sur /data, sinon les comptes sont effacés à chaque redémarrage (en général payant : vérifie).
+5. Fixe une limite de dépense dans ton compte OpenAI.
+
+AVANT D'OUVRIR AUX ÉLÈVES
+- La connexion Google n'est pas encore active. La connexion par matricule ou téléphone seul est peu sécurisée.
+- Élèves mineurs : politique de confidentialité et règles de l'ARTCI.
+- Les photos envoyées sont transmises au fournisseur de l'IA : à indiquer dans la politique de confidentialité.
+
+AJOUTER D'AUTRES MATIÈRES
+Mets les cours dans cours\NomDeLaMatière\<niveau>, lance "pip install pypdf" puis "python build_corpus.py", relance Jetson AI.
+
+
+NOUVEAUTÉS DE LA VERSION 4
+- Révisions espacées : en mode M'entraîner, Jetson AI note les notions réussies ou ratées et les repose plus tard
+  (1, 3, 7, 14 puis 30 jours). Bouton "Mes révisions" dans le menu de gauche.
+- Examen blanc chronométré : mode "Examen blanc" (BEPC ou BAC, matière, durée). Le sujet arrive avec un chronomètre,
+  puis l'élève écrit ou photographie sa copie et reçoit la correction.
+- Défi du jour : une leçon de ton niveau choisie chaque jour, en mode quiz. Série de jours, nombre de questions,
+  titre (Débutant, Apprenti, Studieux, Expert) et badges affichés dans le menu de gauche.
+- Conversation vocale : bouton "ondes sonores" à côté du micro. Tu parles, Jetson AI répond à voix haute, puis t'écoute à nouveau.
+  (Chrome, Edge, Android.)
+- Carte mentale : bouton "Carte mentale" dans le menu. Tape un sujet : la carte est dessinée et téléchargeable en image PNG.
+- Français simple : bouton en haut. Phrases courtes, mots faciles, exemples de la vie quotidienne.
+- Outils enseignant (pour les comptes enseignants) : fiche de préparation, série d'exercices avec corrigé, sujet de devoir.
+  Chaque réponse peut être téléchargée au format Word (.doc).
+
+
+NOUVEAUTÉS DE LA VERSION 7
+- Réponses mieux mises en forme : titres, listes, tableaux, citations, mots-clés en gras, et formules de mathématiques et de physique
+  bien écrites (fractions, racines, puissances, vecteurs, sommes, limites). L'IA écrit ses formules en LaTeX ($...$) et le site les affiche.
+  Le texte reçu de l'IA est toujours "nettoyé" (aucune balise HTML n'est exécutée).
+- Page d'accueil de présentation : accroche, exemple de réponse mise en forme, fonctionnalités, trois étapes, choix des profils,
+  questions fréquentes. Elle s'adapte au téléphone et au mode sombre.
+- Le robot WhatsApp reçoit des réponses adaptées (pas de tableau ni de LaTeX, formules en texte simple).
+
+
+NOUVEAUTÉS DE CETTE VERSION
+- Leçons de 6ème ajoutées : Anglais, Arts plastiques, EDHC, Français, Mathématiques, Musique, Physique-Chimie, SVT, EPS, Informatique-TIC
+  (en plus de l'Histoire-Géographie qui y était déjà). Elles sont dans corpus.jsonl et dans la liste des matières du chat.
+- Images des cours : quand l'élève demande une image, un schéma, une carte, une courbe, une photo ou un diagramme (ex. « montre-moi le schéma du
+  thermomètre »), Jetson AI joint la figure du cours qui correspond, avec sa légende ; un clic l'agrandit. S'il n'y en a pas, il le dit.
+  Sans demande de l'élève, aucune image n'est envoyée. Les images sont dans le dossier images/ (index : images.jsonl).
+- Pour ajouter plus tard les images de nouveaux cours : mets les PDF dans le dossier cours/ (cours/<Matière>/<niveau>/...), puis dans un terminal
+  tape   pip install pypdf pillow   puis   python build_images.py
+  (et python build_corpus.py pour le texte des leçons).
+- Limite connue : seules les images insérées dans les PDF sont récupérées ; les figures dessinées directement en vectoriel dans le PDF ne le sont pas.
+
+
+NOUVEAUTÉS POUR LES ÉLÈVES (version 9)
+- Fiche de révision : l'élève dit la leçon, l'IA crée une fiche d'une page (l'essentiel, mots à connaître, règles, exemple, pièges, 5 questions). Bouton « Télécharger (Word) » pour l'imprimer.
+- Quiz : quiz complet sur toute la leçon (10 questions par défaut, l'élève peut en demander 20, 30… sans limite), puis correction, note sur 20 et notions à revoir (elles alimentent « Mes révisions »).
+- Plan de révision : l'élève donne son examen, la date, ses matières et son temps libre ; l'IA fait un planning jour par jour à partir des vraies leçons du programme.
+- Signaler une erreur : bouton sous chaque réponse de l'IA. Pour relire les signalements, tape dans le terminal :  python voir_signalements.py
+
+=== v10 : niveaux d'effort (Faible / Moyen / Élevé) ===
+Un menu « Effort » apparaît dans la barre du chat (choix retenu sur l'appareil, par défaut : Moyen).
+- Faible : modèle rapide, réponse courte et directe (idéal pour une question simple).
+- Moyen : comportement habituel (rapide pour les questions courantes, modèle puissant pour corriger, fiche, quiz, plan, examen).
+- Élevé : modèle puissant + réflexion approfondie avant de répondre, réponse complète et détaillée (plus lent et plus coûteux).
+Si ton compte n'accepte pas la réflexion étendue, Jetson répond quand même avec le modèle puissant. WhatsApp reste en Moyen.
+
+=== v11 : espace enseignant ===
+L'IA ne répond plus à un enseignant comme à un élève : ton de collègue, corrigé et barème donnés tout de suite, conseils didactiques (erreurs fréquentes, activités sans matériel, classe nombreuse), démarche par compétences. Effort « Élevé » par défaut pour l'enseignant.
+Modes enseignant : Assistant pédagogique, Cours prêt à donner (fiche de préparation + plan du tableau + exercice + évaluation + remédiation), Sujet en 2 minutes (en-tête, barème /20, corrigé, versions A/B/C), Corriger des copies (1 à 4 photos par copie), Appréciations bulletin, Progression annuelle.
+« Mes classes » : l'enseignant crée une classe (niveau + matière) et reçoit un code à 6 caractères. L'élève le saisit dans « Ma classe (code) ».
+- Bilan : élèves actifs, notions les moins maîtrisées (en %), élèves à suivre. L'enseignant ne voit jamais les conversations. Bouton « plan d'action » : l'IA connaît alors le vrai niveau de la classe.
+- Avancement : leçons du programme à cocher, alerte de retard, cahier de textes téléchargeable (Word). Année scolaire supposée : 14 septembre → 10 juin.
+- Rattrapage : l'IA prépare une fiche par notion ratée et l'envoie dans l'espace des élèves concernés (bouton « Exercices de mon prof »). Copie possible pour WhatsApp. Le corrigé n'est pas montré à l'élève.
+- « Mon établissement » : écrit une fois, il apparaît dans l'en-tête des sujets.
+Les photos multiples (jusqu'à 4) sont aussi possibles côté élève. Les réponses longues (quiz, plan, fiches, documents enseignant) ont une limite de longueur plus grande.
+
+=== v12 : FIGURES DESSINÉES (maths) ===
+Quand une explication gagne à être vue, l'IA insère une figure dessinée par l'application elle-même, à l'échelle exacte
+(un angle de 50° mesure vraiment 50°, un triangle 3-4-5 est vraiment rectangle) :
+angles (aigu, droit, obtus, plat), triangles (côtés, angles, codage, angle droit), droites parallèles/perpendiculaires/sécantes,
+segment / demi-droite / droite, cercle (rayon, diamètre, corde), rectangle, carré, parallélogramme, losange, trapèze,
+droite graduée, fractions (disque ou barre), repère avec courbes de fonctions et points, polygones dans le repère,
+diagrammes en barres / courbe / circulaire, pavé droit, cylindre.
+- Visible en mode clair comme sombre (cartes blanches), avec légende.
+- Pas sur WhatsApp (les balises sont retirées) ni dans le Quiz.
+- « Télécharger (Word) » : les figures sont intégrées sous forme d'images (fichier de type MHTML ouvert par Word).
+
+=== v13 : ATELIER D'EXPOSÉ (espace Visiteur) ===
+Dans l'espace Visiteur, le bouton « Atelier d'exposé » ouvre un atelier pour préparer un exposé :
+- Page de garde : thème, établissement, niveau, classe/groupe, matière, professeur, année scolaire, membres du groupe.
+- Plan : « Proposer un plan (IA) », ou parties ajoutées à la main (monter, descendre, supprimer).
+- Texte de chaque partie : écrit par les élèves, ou « Rédiger avec l'IA » (à relire et reformuler).
+- Images : recherche dans les images des cours (748 pour l'instant) ou import d'images de l'élève (réduites automatiquement).
+  Chaque image a une légende modifiable et sa source est notée.
+- Aperçu, puis « Télécharger (Word) » : page de garde, sommaire, parties numérotées, figures numérotées avec légende
+  et source, liste des sources (images intégrées au fichier).
+- Enregistrement automatique ; chaque visiteur retrouve ses exposés (50 maximum) et personne d'autre ne peut les lire.
+Pour ajouter tes 10 000 images : même méthode que les images de cours (build_images.py), avec une légende par image
+(sans légende, la recherche ne les trouvera pas bien).
+
+=== v14 : MODÈLES D'EXPOSÉ (espace Visiteur) ===
+L'atelier reprend la mise en page de tes exposés modèles :
+- Page de garde : cadre, logo de l'école (importé par le visiteur), année scolaire, armoiries et « République de Côte d'Ivoire »,
+  « EXPOSÉ DE <MATIÈRE> », « THÈME : … » en bleu souligné, grande illustration (images du cours ou importée),
+  GROUPE / Classe, membres avec ✔ sur deux colonnes, PROFESSEUR dans un cadre.
+- Sommaire, puis INTRODUCTION / I- PARTIES / 1- sous-parties / CONCLUSION en Times New Roman (26 / 18 / 16 / 12 pt), avec figures légendées.
+- 4 modèles de plan : classique, SVT (démarche scientifique), français (étude de texte), English presentation.
+- « Tout générer (IA) » : plan + introduction en 3 paragraphes (contexte, problématique, annonce du plan) + textes + conclusion,
+  à partir des leçons du cours, en s'inspirant de 44 plans d'exposés réussis (fichier modeles_expose.json).
+- Chaque partie peut aussi être réécrite, modifiée ou complétée à la main.
+
+Si la page reste blanche : ouvre http://127.0.0.1:8000 (et non « localhost »), garde la fenêtre noire ouverte,
+et ferme toute ancienne fenêtre noire de Jetson AI avant d'en relancer une. Si la page affiche un message d'erreur,
+envoie-en une capture.
+
+=== v15 : page d'accueil animée ===
+- Le titre « Réussis à l'école avec une IA qui connaît ton programme » se tape lettre par lettre.
+- Dessous, des phrases se tapent et s'effacent : « Jetson AI t'explique tes leçons / corrige tes copies / te fait réviser / répond à toutes tes questions / te prépare à l'examen / t'aide à faire tes exposés ».
+- La fenêtre de démonstration devient une vraie conversation en direct : la question se tape, on appuie sur envoi, l'IA répond mot à mot (maths, histoire, exposé), puis ça recommence.
+- Animations de design : symboles flottants (π, √, H₂O…), titre qui brille, bouton qui scintille, cartes qui apparaissent en défilant et se soulèvent au survol.
+- Pour les personnes qui désactivent les animations sur leur appareil, la page reste fixe et lisible.
+
+=== v16 : vidéo en arrière-plan de la page d'accueil ===
+- La vidéo (drapeau de la Côte d'Ivoire) est le fichier "fond.mp4" dans le dossier du projet. Elle joue sans son, en boucle, derrière la page d'accueil seulement.
+- Pour la changer : remplace "fond.mp4" par une autre vidéo MP4 (10 à 20 secondes, moins de 8 Mo, sans son de préférence) et "fond.jpg" par une image tirée de cette vidéo (affichée pendant le chargement).
+- Si la vidéo ne charge pas, l'image fixe puis le fond animé s'affichent. Si l'appareil a désactivé les animations, la vidéo n'est pas affichée.
+
+(v16, mise à jour) Le voile sur la vidéo d'arrière-plan a été renforcé pour que tous les textes de la page d'accueil restent lisibles.
+
+=== v17 : atelier d'exposé amélioré ===
+- 4 styles de page de garde, d'après les modèles envoyés : Classique, Orange, Noir, Bleu (couleur du titre, des cadres et de la case du professeur). Le logo de l'élève est placé en haut à gauche s'il l'a déposé ; l'emblème de la Côte d'Ivoire, l'année scolaire et toutes les informations sont toujours insérés. En mode anglais, la page de garde est en anglais (ACADEMIC YEAR, PARTICIPANTS, TEACHER'S NAME).
+- Texte encadré : chaque partie est dans un cadre (fin ou double, au choix, ou sans cadre).
+- Images dans les parties : champ « Demande à l'IA » et boutons rapides. Exemples : « insère des images, l'image à gauche et le texte à droite », « texte à gauche et l'image à droite », « deux images en galerie sous le texte », « images au-dessus du texte », « retire toutes les images », « page de garde orange », « cadre double ». On peut viser une partie en citant son titre.
+- Chaque partie a aussi son choix de disposition : au-dessus, sous le texte, image à gauche, image à droite, galerie.
+- Les images viennent des cours du programme (bibliothèque d'images de Jetson AI), classées par rapport au thème et au titre de la partie. Si aucune image ne correspond, l'élève peut importer les siennes.
+- Correction : taper la matière puis cliquer sur le champ « Professeur » ne fait plus perdre la saisie.
+
+=== Banque de questions de cours + contrôle de la recherche (gratuit) ===
+Commande : python evaluation/controle_recherche.py
+- Elle fabrique des questions centrées sur le cours : « Explique-moi la leçon : … », « Quels sont les points essentiels de la leçon : … ? » et des questions de définition (« Qu'est-ce que … ? ») avec le point attendu tiré du cours.
+- Les questions inutiles (mots-clés, phrases coupées, consignes d'exercices, titres vides comme « Unité 1 leçon 1 ») sont écartées.
+- Résultats : evaluation/questions_cours.json (les 50 questions de départ + les nouvelles, sans doublon) et evaluation/rapport_recherche.md (la bonne leçon est-elle retrouvée ?).
+- Sans IA, sans clé, sans coût. À relancer après chaque ajout de cours.
+
+
+=== v19 : espace parents ===
+- Le parent clique sur « Mes enfants », écrit le matricule et le nom de famille de son enfant : une demande est envoyée.
+- L'enfant clique sur « Mes parents » et accepte ou refuse. Sans son accord, le parent ne voit rien. L'enfant peut retirer un parent à tout moment.
+- Le parent voit un RÉSUMÉ de la semaine (jours de travail sur 7, questions, jours de suite, matières, notions à revoir, rattrapages, conseil), jamais les conversations de l'enfant.
+- « Aide-moi à aider mon enfant » : le parent écrit la leçon ; l'IA explique simplement, donne 3 questions à poser avec les réponses et des conseils d'encouragement.
+- Les matières travaillées sont comptées à partir de cette version (les anciennes questions n'ont pas de matière).
+- Testé uniquement avec une IA simulée (aucune clé utilisée).
+
+
+=== v20 : espace professeur — cours particuliers (Jetson Profs, version de départ) ===
+- Professeur (profil « enseignant ») : bouton « Mes cours particuliers » → un profil (matières, niveaux, ville, tarif indicatif, en ligne / à domicile, disponibilités, présentation) et un tableau des demandes de rendez-vous avec Accepter / Refuser (+ lien du cours en ligne).
+- Élèves, parents, visiteurs : bouton « Trouver un professeur » → recherche (matière, niveau, ville), demande de rendez-vous (date, heure, message), tableau « Mes demandes » avec annulation.
+- Protection : le numéro du professeur n'est montré qu'après acceptation ; le numéro d'un élève n'est jamais donné au professeur (le contact passe par un parent) ; 5 demandes en attente maximum par personne ; dates passées refusées.
+- Pas de paiement dans l'application (réglé entre les deux). Pas encore de vérification des diplômes : à prévoir avant un vrai lancement.
+- Testé uniquement avec l'IA simulée.
+
+
+=== v21 : corrigés, vidéos, tableau de bord, application installable, hors connexion, mode léger ===
+1) Sujets/corrigés (BEPC, BAC) : l'IA peut reformuler mais garde le même contenu ; calculs, graphes et tableaux recopiés fidèlement ; elle cite l'examen, l'année et l'exercice.
+2) Vidéos des professeurs : remplis le fichier videos.json (liste : niveau, matiere, lecon, titre, prof, url — YouTube ou .mp4), puis relance. Quand la question de l'élève correspond à une leçon, une carte vidéo apparaît sous la réponse ; le bouton « Vidéos des professeurs » donne la liste complète. Demande l'accord écrit de chaque professeur.
+3) Tableau de bord anonyme : écris un code d au moins 12 caractères dans cle-admin.txt, relance, puis ouvre http://127.0.0.1:8000/admin (jamais partager ce code).
+4) Application installable (une fois hébergée en ligne) : icône sur l'écran d'accueil, ouverture sans réseau. Hors connexion, la question est gardée et part dès que le réseau revient. Les cours téléchargeables ne sont pas encore faits.
+5) Mode léger : bouton dans le menu, cache les images du cours (économie de données).
+Testé uniquement avec une IA simulée ; la lecture réelle des vidéos YouTube n'a pas pu être testée ici.
+
+
+=== v22 : sécurité (le nom reste Jetson AI) ===
+- Code secret (PIN, 4 à 6 chiffres) à l'inscription et à la connexion pour tous les profils. 5 erreurs = compte bloqué 10 minutes. Les comptes déjà créés : le premier code saisi à la connexion devient leur code secret (fais-le toi-même pour tes comptes de test).
+- « Changer mon code secret » dans le menu. Code oublié : ouvre /admin avec ton code, section « Remettre à zéro » : tu donnes le code temporaire à la personne.
+- Matricule des élèves : stocké sous forme d'empreinte (illisible) dans la base ; seule une version masquée (ex. 2345••••A) est visible. Il n'est jamais montré aux parents, professeurs, ni envoyé à l'IA. La clé qui sert à fabriquer l'empreinte est dans data/secret.key : sauvegarde-la avec data/jetson.db, ne la partage pas, ne la perds pas (sans elle, les élèves ne peuvent plus se connecter avec leur matricule).
+- Parents : l'élève crée un code d'invitation (valable 72 h) dans « Mes parents » ; le parent l'écrit dans « Mes enfants ». Le matricule ne circule plus.
+- Limite d'essais corrigée (l'adresse IP ne peut plus être falsifiée). En hébergement derrière un proxy de confiance, définir TRUST_PROXY=1.
+- /admin : code d'au moins 12 caractères dans cle-admin.txt ; blocage après échecs ; journal des alertes. Option : ADMIN_PATH=/mon-adresse-secrete pour changer l'adresse.
+- En-têtes de sécurité (CSP, anti-affichage dans un autre site, etc.). Correction : le chat des enseignants plantait depuis la v20 (nom de fonction en double).
+- Si tu dézippes sur un ancien dossier, garde ton dossier data (comptes existants).
+- Testé uniquement avec une IA simulée. Pas d'audit externe : à prévoir.
+
+
+=== v23 : sujets du BEPC 2013-2019 intégrés ===
+- 227 sujets officiels du BEPC (3 zones, 2013 à 2019, toutes matières) lus automatiquement (OCR) et ajoutés à la base : 624 extraits, niveau 3e. Les pages scannées de maths, physique-chimie, SVT et histoire-géographie (149 pages) peuvent être montrées à l'élève s'il demande l'image du sujet.
+- Aucun corrigé officiel (la plateforme les annonce « dans quelques jours ») : l'IA le dit, et présente sa propre solution comme « proposition de Jetson AI, non officielle ». Quand tu auras les corrigés, envoie-les : la règle de reformulation fidèle s'applique.
+- Le texte lu par OCR peut contenir des erreurs (formules, nombres, tableaux) : l'IA est prévenue et renvoie à l'image de la page en cas de doute.
+- Fichier inventaire du classement : INVENTAIRE.txt dans BEPC-sujets-ordonnes.zip (manques : voir la liste).
+- Testé uniquement avec une IA simulée.
+
+
+=== v24 : Graphiques construits par l'IA ===
+- Courbes d'évolution (plusieurs séries, valeurs négatives), diagrammes en barres (plusieurs séries), diagrammes circulaires (pourcentages ET angles calculés par l'application), histogrammes.
+- L'élève colle un tableau ou envoie une photo de tableau : l'IA recopie les données, choisit le graphique, ajoute un tableau récapitulatif et une interprétation.
+- Le dessin est calculé par l'application (pas par l'IA) : les valeurs sont exactes. Export Word compris.
+- Formules / schémas : le mot « formule » déclenche aussi la recherche d'images et de figures du cours.
+
+=== v25 : Fiches de leçon officielles (professeurs) ===
+- 121 fiches du modèle ivoirien (Mathématiques 6e, 13 leçons : séances, TD, informations générales) ajoutées au corpus (type "fiche_lecon").
+- Réservées aux professeurs : en mode « Cours prêt à donner », l'IA suit exactement le format officiel (page de garde, informations générales, habiletés, répartition, puis par séance : bandeau, plan, situation d'apprentissage, tableau Moments/Stratégies/Enseignant/Apprenants/Trace écrite, évaluation, renforcement) et reprend la séance du modèle si elle existe.
+- Les élèves ne voient jamais ces fiches (elles contiennent les réponses attendues).
+- Outil : tools/build_fiches.py (ajouter d'autres niveaux : envoyer le PDF, même procédure).
+
+=== v26 : Fiches 4e + format pour toutes les classes ===
+- Ajout des 128 fiches de Mathématiques 4e (manuel PYRAMIDE, 11 leçons). Total : 273 fiches (6e + 4e).
+- Exposants et indices (10^n, m²) corrigés à l'extraction.
+- Pour toute autre classe ou discipline (5e, 3e, 2nde, 1ère, Tle, SVT, Français…), l'IA applique le même format avec une fiche modèle de structure ; le contenu vient du programme de la bonne classe.
+- Si la classe a ses propres fiches (6e, 4e maths), elle reprend la séance demandée.
+
+VERSION 27 - MATHÉMATIQUES 6e ET 4e COMPLÈTES
+- Corpus : les fiches de Mathématiques sont remplacées par la dernière version (6e : 13 leçons, 134 fiches ; 4e : 11 leçons, 139 fiches), avec séances, résumés du cours,
+  exercices et corrigés tirés des manuels Sésamath 6e et Pyramide 4e, TD et devoirs. Chaque fiche existe aussi en version « cours » pour que les élèves la trouvent en mode Comprendre.
+- Progression annuelle 2026-2027 de Mathématiques (6e à Terminale, DPFC) ajoutée au corpus : l'IA peut répondre aux questions de planning.
+- Nouvelle consigne Mathématiques dans jetson_server.py (REGLE_MATHS) : étapes de calcul, programme de construction, corrigés fidèles aux fiches.
+- Outils : tools/ajouter_maths.py (ajoute fiches + progression au corpus) ; evaluation/controle_maths.py (test gratuit, 16 questions).
+- Les figures dessinées des fiches ne sont pas encore dans l'application (seul le texte l'est) : étape suivante possible.
+- À faire relire par un enseignant : points marqués « à vérifier » dans les fiches (figures illisibles du manuel).
+
+VERSION 28 - MANUELS DE MATHÉMATIQUES AJOUTÉS
+- Les deux manuels scannés (Sésamath 6e, 99 planches ; Pyramide 4e, 194 pages) ont été lus page par page (reconnaissance de texte) et ajoutés au corpus :
+  242 extraits classés par leçon (6e : 13 leçons ; 4e : 11 leçons), avec les activités, le cours, les exercices et la situation d'apprentissage.
+- La lecture automatique peut mal lire des chiffres, des tableaux ou des figures : chaque extrait le signale, et les fiches (corrigées) restent la source principale.
+- Outil : tools/ajouter_manuels.py dossier_ocr (à relancer si l'on ajoute un autre manuel).
+
+VERSION 29 - FIGURES DES MANUELS
+- 372 pages des manuels (6e : 190 demi-pages de planche ; 4e : toutes les pages de leçon) sont ajoutées au catalogue d'images (dossier images/, images.jsonl), classées par leçon.
+  Elles contiennent toutes les figures, diagrammes, tableaux et schémas des manuels. Quand l'élève demande une figure, Jetson AI choisit la page du manuel qui correspond.
+- Les pages vides ou blanches sont écartées. Outil : tools/ajouter_figures_manuels.py dossier_ocr dossier_manuels.
+- Le dossier images/ pèse maintenant environ 70 Mo.
+
+VERSION 30 - RÉPARATION APRÈS LA FUSION v27-v29
+- Les fiches de Mathématiques 4e avaient perdu leurs exposants à l'extraction (« 10n » au lieu de 10^n, « 7,003792×1010 » au lieu de 7,003792×10^10) : l'IA aurait enseigné des résultats faux. Les exposants sont remis dans les fiches 4e (1 068 exposants, 34 documents) ; tools/restaurer_exposants.py.
+- Ce qui a été gardé de v27-v29 : fiches 6e/4e « version complète », manuels, progression annuelle, figures des manuels, consigne REGLE_MATHS.
+- Ce qui est gardé de ma version : format officiel de fiche pour toutes les classes (REGLE_FICHE), graphiques (courbes, barres, circulaires, histogrammes), règle des sujets BEPC, sécurité (PIN, /admin, journal).
+- Le dossier data/ n'est plus dans le zip : tes comptes et secret.key ne sont plus écrasés. Les fichiers cle-anthropic.txt et cle-admin.txt sont inclus ; vide-les avant de partager le zip.
+
+VERSION 31 - AUDIT COMPLET ET CORRECTIONS
+- Serveur : une requête mal formée (liste au lieu d'objet, texte au lieu de liste de messages, profil sous forme d'objet…) faisait planter le traitement sans réponse (le téléphone attendait dans le vide). Désormais : erreur 400 claire, et toute erreur imprévue renvoie un message propre (500) au lieu de bloquer. Test de 16 charges malformées sur toutes les routes, pour élèves et professeurs : 0 plantage.
+- Anti-abus des questions (pas une limite journalière) : 20 questions par minute et par compte, 200 par minute par adresse (une école entière derrière le même wifi passe sans problème). Protège ta facture API contre un script.
+- Téléphone : l'en-tête (modes, effort, matière) mangeait plus de la moitié de l'écran et la zone de saisie était écrasée. Maintenant : les modes défilent sur une ligne, les choix tiennent sur deux lignes, la question s'écrit sur toute la largeur. Panneaux Mes enfants / Mes parents, Cours particuliers, Vidéos, Sécurité vérifiés à 375 px : aucun débordement.
+- Maths : les numéros de leçon différaient selon la source (cours, fiches, manuel : « Leçon 8 Triangles » / « Leçon 9 Triangles » / « Leçon 10 Triangles »). La rubrique « Cours consulté » affiche le titre seul, sans doublon, et l'IA ne cite plus de numéro de leçon.
+- Correction d'une erreur de calcul dans un cours de 6e (aire latérale du cylindre : 2×3×2,1×4,2 = 52,92 et non 52,95 ; aire totale 79,38 et non 66,18).
+- Docker : le Dockerfile copiait tout, clés comprises, dans l'image. Ajout de .dockerignore, utilisateur non-root, clé et code admin par variables d'environnement. .gitignore complété.
+- Contrôles réussis : recherche maths 6e/4e (16 questions sur 16), pages et fichiers sensibles inaccessibles (base, clés, code, corpus, outils), en-têtes de sécurité, verrouillage du code secret, chaîne complète parent/élève et cours particuliers.
+
+VERSION 32 - PAGE BLANCHE
+- Cause probable : une expression du rendu des textes (italique) utilisait une syntaxe que les navigateurs anciens ne comprennent pas (iPhone/Safari avant 16.4, anciens Android). Le navigateur refusait alors de lire TOUT le script : page blanche, sans message. Réécrite sans cette syntaxe (résultat identique).
+- Filet de sécurité : si l'application ne s'affiche pas en 2,5 secondes, un message s'affiche avec la liste des erreurs et le nom du navigateur, au lieu d'une page blanche. Envoie-m'en une capture.
+- Vérifié : le serveur démarre aussi avec la console Windows (cp1252).
+
+VERSION 33 - TEST AVEC LA VRAIE IA (11 appels)
+- Résultats : maths 6e et 4e justes, étapes détaillées, formules bien affichées (fractions empilées, exposants) ; histoire-géographie et français corrects avec le cours cité ; graphiques (courbe et diagramme circulaire avec angles) construits à partir du tableau, calculs et totaux exacts ; fiche de leçon professeur 6e (séance 4) et 2nde SVT au format officiel complet, avec les hypothèses signalées (« à aligner sur votre progression »).
+- Défauts vus et corrigés : (1) sur une simple question de cours (loi d'Ohm), l'IA parlait d'un sujet de BEPC et de la qualité du scan : elle n'en parle plus que si l'élève demande un sujet ; (2) l'IA disait « la figure F1 du cours ne correspond pas… » : elle ne mentionne plus ces références internes.
+- Une fiche de leçon prend 30 à 45 secondes (c'est long : le texte arrive en direct dans l'application, mais un test sans affichage progressif expire).
+
+== v34 : réponse plus rapide ==
+- Les consignes fixes (règles, figures, mode) sont maintenant mises en cache par Anthropic (cache_control) : la 2e question et les suivantes démarrent plus vite et coûtent moins cher.
+- Pendant l'attente, un message s'affiche à côté des points : "Je cherche dans ton cours…" puis "Je prépare ta réponse…".
+- v34 (suite) : 7 extraits de cours (9 pour quiz/fiche/examen/prof) au lieu de 12, chacun limité à 3500 caractères : la question envoyée à l'IA passe d'environ 16 000 à 9 000 tokens (plus rapide, 40 % moins cher). Test réel : 1er mot en 2,3 s.
+- Variable JETSON_DEBUG_USAGE=1 : affiche dans la console le nombre de tokens de chaque question.
+
+== v35 : logo animé ==
+- Nouveau logo (réseau + tête, orange/blanc/vert) animé : le contour de la tête se dessine, des impulsions voyagent du centre vers les nœuds, des anneaux pulsent. Fichier logo-anime.svg, affiché en en-tête, dans le menu de gauche, sur la page d'accueil. Icônes icon-192/512.png et favicon mis à jour.
+- Les enseignants démarrent maintenant en effort « Moyen » (plus rapide) au lieu de « Élevé ».
+- v36 : logo animé AVEC texte (logo-anime-texte.svg) sur la page d'accueil : l'emblème s'anime, « Jetson AI » apparaît lettre par lettre, puis « Apprendre. Comprendre. Réussir. » en orange, blanc, vert, et la bande tricolore se déploie.
+- v37 : le texte du logo est « saisi » lettre par lettre avec un curseur orange (Jetson AI, puis Apprendre. Comprendre. Réussir.) en fondu doux ; l'animation de l'emblème reste celle d'origine.
+- v38 : logo animé avec texte aussi sur l'écran de connexion/inscription et sur l'accueil du chat (en plus de la page d'accueil).
+
+== v39 : sujets du BAC (Terminale) ==
+- 214 sujets officiels du BAC 2006-2019 (séries A1, A2, C, D ; maths, physique-chimie, SVT, philo, français, histoire-géo, langues) lus automatiquement à partir des scans (OCR) et ajoutés (442 extraits). Pas de corrigés officiels.
+- La recherche tient compte de l'année et de la série demandées (« sujet de maths BAC série C 2015 »).
+
+== v40 : sujets présentés comme à l'examen ==
+- Quand un élève demande un sujet (Réviser un examen, Examen blanc, « donne-moi un sujet… ») ou un enseignant un sujet en 2 minutes : en-tête officiel avec le logo de Jetson AI à gauche, examen/série, session, coefficient, durée, matière, mention « Sujet composé par Jetson AI » (balise [[ENTETE {...}]], aussi dans l'export Word).
+- Le sujet est composé jusqu'à la leçon où l'élève est arrivé (l'IA le demande), en imitant la structure, les consignes et le barème des sujets officiels BEPC/BAC. Examen blanc complet : tout le programme.
+- Le niveau d'effort (Faible / Moyen / Élevé) est maintenant sous la zone de saisie.
+
+=== v41 ===
+- CORRECTION IMPORTANTE : Claude Sonnet 5.5 « réfléchissait » tout seul et épuisait la réponse (texte coupé, 20 s d'attente sur les sujets). La réflexion est maintenant coupée pour faible/moyen ("between_tools" pour Sonnet, "disabled" pour Haiku) et activée seulement au niveau « Élevé » (réflexion adaptative, effort élevé).
+- Niveaux d'effort vérifiés avec la vraie IA : faible = Haiku, réponse courte (~3 s) ; moyen = Haiku/Sonnet selon le mode ; élevé = Sonnet + réflexion + réponse plus complète.
+- Sujet : l'en-tête [[ENTETE]] est toujours la 1re ligne.
+- Variable JETSON_DEBUG_USAGE=1 : journal technique (modèle, effort, jetons).
+
+=== v42 ===
+- TABLEAUX (fiches de leçon, sujets, corrigés) : les « <br> » deviennent de vrais sauts de ligne ; les mots ne sont plus coupés en deux (« Compéten/ce ») ; largeur des colonnes adaptée au contenu et tableau sur toute la largeur de l'écran ; la ligne d'en-tête vide en haut disparaît ; en-têtes vert foncé, lignes de titre (PRÉSENTATION, DÉVELOPPEMENT…) en bandeau orange, première colonne des tableaux « Rubrique | Contenu » en couleur. Même style dans l'export Word (bordures, largeurs, couleurs).
+- DIAGRAMME SEMI-CIRCULAIRE : « demi » dans la figure « secteurs » (angles sur 180°, pourcentages, légende ; anneau possible). L'IA l'utilise quand on demande un demi-cercle (vérifié avec la vraie IA). Les classes de statistiques « [0 ; 5[ » s'affichent correctement dans les légendes.
+- TÉLÉCHARGEMENT : réservé aux ENSEIGNANTS, en Word ET en PDF (le PDF s'ouvre dans une page prête à imprimer : choisir « Enregistrer au format PDF »). Aucun bouton de téléchargement côté élève. Fiches de rattrapage : Word + PDF.
+- Formules chimiques avec flèche de réaction (\xrightarrow) affichées correctement.
+- Pas de bouton « télécharger un cours » : l'IA se sert des cours uniquement pour répondre.
+
+=== v43 ===
+- Atelier d'exposé (espace visiteur) : nouvelles pages de garde façon mise en page Word (double cadre, bandeaux, bandes tricolores, logo/armoiries, encadrés groupe et professeur) : Côte d'Ivoire (par défaut), Bordeaux, Royal, Nature, Moderne, Violet + les 4 anciens styles. Sommaire et titres aux couleurs du thème. Aperçu en feuille A4 ; export Word en page A4 avec marges.
+- Boutons Google masqués (variable GOOGLE=false dans jetson-ai.html ; passer à true quand la connexion Google sera configurée).
+- Textes : tutoiement partout (connexion, hors-ligne), FAQ matières et confidentialité mises à jour.
+- Mobile : bouton « Quitter » plus grand.
+- Rappel : supprimer cle-anthropic.txt avant la mise en ligne et mettre la clé dans ANTHROPIC_API_KEY (.env du serveur).
+
+=== v44 ===
+- Inscription enseignant protégée : il faut un code de validation. Tu crées les codes dans le tableau de bord (adresse /admin, section « Codes de validation enseignant ») : note, nombre d'utilisations (1, 5, 20, 100, illimité), durée (sans limite, 24 h, 72 h, 7 jours). Tu peux supprimer un code à tout moment. Sans code valide, l'inscription est refusée.
+  (Le dépôt du diplôme et du CV viendra plus tard, dans le rapport.)
+- Côté parent : « Mes enfants en un coup d'œil » (plusieurs enfants), alerte si l'enfant n'a pas travaillé depuis 3 jours, boutons « Ou choisis » (notions à revoir, matières) pour « Comment aider mon enfant ce soir », encadré de confidentialité.
+- Côté enseignant : « Ma bibliothèque » (bouton « Enregistrer dans ma bibliothèque » sous chaque réponse ; retrouver, rouvrir, télécharger en Word ou PDF, supprimer). Déjà présents : tableau de bord de classe, correction de copies, appréciations du bulletin, exercices de rattrapage.
+- Correction d'un défaut de la v43 : les messages d'erreur de l'inscription (code invalide, compte déjà existant…) ne s'affichaient plus. Corrigé.
+
+=== v45 : cours de 5ème ===
+- 9 disciplines de 5ème ajoutées au corpus et aux images : Anglais (19 leçons), Arts plastiques (10), EDHC (14), EPS (12), Informatique-TIC (6 séquences), Mathématiques (12), Musique (12), Physique-Chimie (12), SVT (8). L'Histoire-Géographie de 5ème et la progression annuelle étaient déjà là et n'ont pas été touchées.
+- Rangement : fichiers mal classés remis à leur place (ex. « Leçon 1 Nombres premiers » était rangé sous le nom « EPS Leçon 9 » dans MATH ; EDHC « SSSS.pdf » = Leçon 3), doublons écartés (S.pdf, SSSS... dans MATH, Musique L5 (1), EPS L6 (1), PC L1 à la racine).
+- Formules : lecture spéciale des PDF de Mathématiques et de Physique-Chimie (exposants cm^2, fractions (a)/(b), lettres mathématiques normalisées) : tools/lire_formules.py.
+- Manques constatés : Français 5ème (dossier vide), EPS leçon 8, Physique-Chimie leçon 12, Anglais Unit 4 leçons 1 et 3 (et peut-être la fin de l'Unit 8).
+- Outil : tools/ajouter_5e.py <dossier> <sortie> --corpus  (relançable sans danger ; ne lance jamais build_corpus.py).
+
+=== v46 : cours de Première (séries A, C, D) ===
+- Cours ajoutés : Mathématiques (A 5 leçons, C 16, D 13), Physique-Chimie (C et D), SVT (C 8, D 12), Philosophie, Arts plastiques, Musique, EPS.
+- Chaque cours de Première porte sa série. Philosophie, Arts plastiques, Musique et EPS valent pour A, C et D. La Physique-Chimie présente en C et en D vaut pour les deux séries.
+- Quand l'élève écrit « 1ère C », « première D » ou « série A » dans sa question, les cours de cette série passent devant. Le titre de la leçon montre la série, par exemple « Barycentre (1ère C) ».
+- Les dossiers « FR » de A et de D contenaient des cours de 6ème en Français (pas de la Première) : ils sont rangés en 6ème. Un fichier de 3ème EDHC, un de 4ème EPS et une leçon de Terminale C (nombres complexes) trouvés dans les dossiers ont été rangés à leur vrai niveau.
+- Outil : python tools/ajouter_1ere.py <dossier> <sortie_rangée> --corpus (relançable sans danger ; ne lance jamais build_corpus.py).
+- Pas de cours de Première en Histoire-Géographie, Anglais ni EDHC dans ce lot (Histoire-Géographie de Première était déjà dans l'IA).
+
+=== v47 : limites, mots répétés, matière choisie ===
+- Les limites sont écrites « lim_(x→a) f(x) » (avant : lettres mélangées « xli→m2 » ou « limf(x) »). Les signes de la police Symbol (∞, ≥, →, α, puces…) étaient restés en caractères illisibles : ils sont remplacés par les vrais signes. Dans les sujets du BAC (lus par OCR), « + co » devient « +∞ ».
+- Mots répétés de suite (« Leçon Leçon 1 », « Thème Thème 1 ») supprimés dans tous les cours de Mathématiques.
+- Matière choisie : si l'élève a choisi une matière (ex. Mathématiques) et pose une question d'une autre matière, l'IA répond que la question ne fait pas partie de cette matière et invite à changer de matière ou à choisir « Toutes les matières ». « Toutes les matières » = n'importe quelle question.
+- Outil : python tools/nettoyer_maths.py (relançable sans danger).
+
+=== v48 : liste des conversations ===
+- Chaque conversation affiche son titre (2 lignes) et dessous « Matière · Mode » (ex. « Mathématiques · Comprendre »). Bouton ✎ pour la renommer.
+- Sur téléphone, le bouton « ☰ » s'appelle maintenant « ☰ Conversations » et le titre de la conversation en cours s'affiche à côté.
+- Les conversations restent en mémoire tant que la page est ouverte (elles ne sont pas encore enregistrées sur le serveur).
+
+=== v49 : analyse complète, matières, accueil, « Trouver un professeur » ===
+- Changer de matière dans le sélecteur ouvre une nouvelle conversation vide dans cette matière ; la liste ne montre que les conversations de la matière choisie (« Toutes les matières » les montre toutes). Rien n'est supprimé.
+- Suggestions du chat : plusieurs dizaines de propositions selon le niveau (6e-5e, 4e-3e, lycée) et le mode ; 4 sont affichées, elles changent toutes les 7 secondes avec un fondu, et la zone de saisie écrit elle-même des questions puis les efface.
+- Page d'accueil : 8 démonstrations de niveaux et matières différents (fractions, équations, Berlin, past simple/present perfect, digestion, exposé, Thalès, limites), dans un ordre différent à chaque visite.
+- « Trouver un professeur » : la recherche par niveau ne trouvait pas un professeur ayant écrit « 6e à 3e » quand l'élève cherchait « 5e ». Corrigé (plages, « collège », « lycée », « tous niveaux »). Après l'envoi d'une demande, un message de confirmation s'affiche. Rappel : le professeur doit cocher « Je veux apparaître dans la liste » puis « Enregistrer mon profil ».
+
+=== v50 : atelier d'exposé automatique ===
+- À l'ouverture d'un nouvel exposé, l'élève (ou visiteur) voit une seule zone : « Dis-moi ce qu'il te faut, je fais tout ». Il écrit ses informations librement (thème, matière, classe, école, professeur, groupe, noms), peut ajouter le logo et une image, puis clique sur « Créer mon exposé ». L'IA lit les informations (action serveur « extraire », avec une lecture de secours sans IA), remplit la page de garde, propose le plan, rédige chaque partie, puis ouvre l'aperçu.
+- « Je préfère tout remplir moi-même » ouvre l'ancien formulaire complet. Rien n'a été retiré.
+- Coût : une demande de lecture + un plan + une rédaction par partie (environ 10 à 14 appels par exposé).
+
+=== v51 : écran « Mon profil » ===
+- On clique sur son nom (en bas à gauche, ou dans le menu ☰ sur téléphone) : un écran Mon profil s'ouvre.
+- Contenu : nom, rôle, niveau, matricule masqué, rang ; série de jours, questions posées, questions de la semaine ;
+  barre de progression vers le rang suivant ; graphique des 7 derniers jours ; matières travaillées ;
+  tous les badges (obtenus ou verrouillés) ; notions à revoir et maîtrisées (élèves) ; choix de la couleur de l'avatar ;
+  raccourcis Mes révisions, Défi du jour, Changer mon code secret, Quitter.
+- Serveur : nouvelle route GET /api/profil (lecture seule, aucune nouvelle table).
+
+=== v52 : demandes de sujets officiels ===
+- Quand un élève demande « envoie-moi les sujets (BEPC/BAC), de telle année à telle année, toutes les zones, type argumentatif/administratif… »,
+  Jetson AI ne refuse plus : il reçoit la liste exacte des épreuves qu'il possède, les années absentes et les extraits des sujets,
+  et répond avec ce qui existe en disant clairement ce qui manque (ex. 2008 à 2012 absents, aucun sujet administratif).
+- Les demandes de composition d'un sujet (« compose-moi un sujet ») ne changent pas.
+
+=== v53 : nouveau design de la page admin ===
+- Page /admin refaite aux couleurs de Jetson AI : écran de connexion avec logo, bandeau vert, quatre onglets
+  (Vue d'ensemble, Enseignants, Comptes, Sécurité), cartes de chiffres, graphique des 14 jours, barres par matière/niveau/ville,
+  tableaux arrondis, adaptée au téléphone. Les fonctions sont les mêmes (codes enseignant, remise à zéro d'un code secret).
+
+=== v54 : exposé par messages + audit des sujets ===
+- Atelier d'exposé : plus aucun champ à remplir. Un seul bas d'écran « message » : l'élève écrit tout (thème, matière, classe, école, professeur, groupe), joint le logo ou des images avec 📎, et l'IA fait la page de garde, le plan et le texte. Les changements se demandent aussi par message
+  (« raccourcis l'introduction », « ajoute une partie sur … », « change le professeur », « insère des images », « page de garde orange »). L'aperçu du document reste affiché en permanence ; « Télécharger (Word) » reste disponible.
+- L'atelier est ouvert aux élèves et aux visiteurs.
+- Audit des sujets : 227/227 sujets du BEPC et 211/211 sujets distincts du BAC (2006-2019) sont dans l'IA. Cours : tous les fichiers de cours reçus (5e, 6e, Première, cours en ligne) sont dans l'IA.

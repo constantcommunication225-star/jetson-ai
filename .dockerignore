@@ -1,0 +1,10 @@
+cle-*.txt
+data/
+__pycache__/
+*.bak
+*.pyc
+evaluation/
+tools/
+.git
+.env
+secret.key
