@@ -1017,7 +1017,7 @@ def preparer(corps, uid=None, etudes="", profil=None):
     if mode in ("plan", "cours", "sujet", "progression", "examen"):
         deja, lecons = set(), []
         for d in DOCS:
-            if d["type"] in ("sujet", "fiche_lecon"): continue
+            if d["type"] in ("sujet", "fiche_lecon", "complement"): continue
             if niveau and d["niveau"] != niveau: continue
             if matiere and "toutes" not in fold(matiere) and fold(matiere).split("-")[0][:4] not in fold(d["matiere"]): continue
             k = (d["matiere"], d["lecon"])

@@ -417,3 +417,16 @@ VERSION 33 - TEST AVEC LA VRAIE IA (11 appels)
   (« raccourcis l'introduction », « ajoute une partie sur … », « change le professeur », « insère des images », « page de garde orange »). L'aperçu du document reste affiché en permanence ; « Télécharger (Word) » reste disponible.
 - L'atelier est ouvert aux élèves et aux visiteurs.
 - Audit des sujets : 227/227 sujets du BEPC et 211/211 sujets distincts du BAC (2006-2019) sont dans l'IA. Cours : tous les fichiers de cours reçus (5e, 6e, Première, cours en ligne) sont dans l'IA.
+
+v55 - ECRAN D'ACCUEIL ANIME
+Au lancement de l'application (telephone ou ordinateur), le logo anime de Jetson AI s'affiche en plein ecran :
+logo, "Jetson AI", puis "Apprendre. Comprendre. Reussir." ecrit lettre par lettre, avec la bande aux couleurs de la Cote d'Ivoire.
+Il dure environ 6 secondes, une seule fois par ouverture ; le bouton "Passer" (en haut a droite) ou un appui sur l'ecran le ferme.
+Fichier modifie : jetson-ai.html uniquement.
+
+v56 – Histoire-Géographie : 73 fiches de complément (47 sujets) ajoutées au corpus (type "complement", marquées « à faire relire par un enseignant »)
+  Elles comblent les points demandés au BEPC/BAC mais absents des leçons (Biafra, Rwanda, UEMOA, Japon, Brésil, panafricanisme, Mali/Soundiata, Samory, etc.) et donnent les méthodes (Exercice II du BEPC, graphiques, commentaire, dissertation).
+  Fichiers modifiés : corpus.jsonl, jetson_server.py (une ligne : les compléments n'apparaissent pas dans la liste des leçons du programme).
+  Outils : tools/complements_hg.py (le texte des fiches), tools/ajouter_complements_hg.py (idempotent). evaluation/hg/couverture.py : contrôle gratuit des 600 questions.
+
+v57 – Mathématiques : 48 fiches de complément (3e : 15, 2nde : 13, Terminale : 20) ajoutées au corpus (type "complement", source « Complément rédigé MATHS (à faire relire par un enseignant) »). Outil : tools/ajouter_complements_maths.py (idempotent, ne lance jamais build_corpus.py). Banque de 600 questions de test : evaluation/maths (non utilisée par l'application). Corpus : 7878 extraits. Seul corpus.jsonl change.
