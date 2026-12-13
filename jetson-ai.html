@@ -169,8 +169,19 @@ header .hn{display:flex;gap:6px}header .hn .lnk{color:var(--tx);text-decoration:
 .lgs{width:170px;height:170px;border-radius:22px;margin-bottom:auto;box-shadow:0 10px 28px rgba(0,0,0,.35)}.lge{width:150px;height:150px;border-radius:22px;display:block;margin:0 auto 14px;box-shadow:0 8px 22px rgba(12,52,34,.25)}@media(max-width:600px){.lgs{width:120px;height:120px}.lge{width:120px;height:120px}}
 .efr{display:flex;justify-content:flex-end;align-items:center;gap:8px;max-width:900px;margin:2px auto 0;padding:0 12px;font-size:.8rem;color:#4F6A5C}.efr select{font-size:.85rem;padding:5px 8px;border-radius:10px;min-height:0}
 </style>
+<style id="splash-css">
+#spl{position:fixed;inset:0;z-index:99999;background:linear-gradient(to bottom,#08240f calc(50% - min(100vw,92vh,680px)/2),#103a26 calc(50% + min(100vw,92vh,680px)/2));display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:1;transition:opacity .7s ease}
+#spl.off{opacity:0;pointer-events:none}
+#spl img{width:min(100vw,92vh,680px);height:auto;display:block}
+#spl button{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:.5rem 1.2rem;font:inherit;font-size:.9rem;cursor:pointer;opacity:.8}
+</style>
 </head>
 <body>
+<div id="spl" role="presentation"><img src="/logo-anime-texte.svg" alt="Jetson AI : Apprendre. Comprendre. Réussir."><button type="button" id="spb">Passer</button></div>
+<script>(function(){var e=document.getElementById('spl');if(!e)return;var d=false;function f(){if(d)return;d=true;e.classList.add('off');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},800)}
+try{if(sessionStorage.getItem('jetson_splash')==='1'){e.parentNode.removeChild(e);return}sessionStorage.setItem('jetson_splash','1')}catch(x){}
+document.getElementById('spb').onclick=f;e.onclick=f;setTimeout(f,6200)})();</script>
+
 <script>/*FILET*/(function(){var E=[];window.addEventListener('error',function(e){E.push((e&&e.message)||'erreur')});window.addEventListener('unhandledrejection',function(e){E.push(String(e&&e.reason))});
 function check(){var a=document.getElementById('app');if(a&&a.children.length)return;var d=document.createElement('div');d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#fff;color:#111;padding:24px;font:16px/1.5 sans-serif;overflow:auto');
 d.innerHTML='<h2>Jetson AI ne s\u2019est pas affichée</h2><p>Essaie : recharger la page (Ctrl+F5), ou ouvrir <b>http://127.0.0.1:8000</b> dans Chrome ou Edge à jour. Si le problème continue, envoie une capture de cet écran.</p><pre style="white-space:pre-wrap;font-size:12px;background:#f3f3f3;padding:10px">'+(E.join('\n')||'Aucune erreur détectée (chargement lent ?)').replace(/</g,'&lt;')+'\nNavigateur : '+navigator.userAgent.replace(/</g,'&lt;')+'</pre>';document.body.appendChild(d)}
