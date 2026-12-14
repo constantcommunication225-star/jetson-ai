@@ -1,6 +1,7 @@
 FROM python:3.12-slim
 WORKDIR /app
 COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
 RUN useradd -m jetson && mkdir -p /data && chown jetson /data
 USER jetson
 # La clé API et le code admin se donnent en variables d'environnement (jamais dans l'image) :

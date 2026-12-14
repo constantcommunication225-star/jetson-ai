@@ -1,0 +1,97 @@
+V1 – 2026-12-13 – Inscription avec région et ville (31 régions, 375 localités + Abidjan, Yamoussoukro, Autre localité) ; carte « Élèves par région » dans le tableau de bord.
+Base : mises à jour déjà en ligne (Histoire-Géographie, Mathématiques).
+
+V2 – 2026-12-13 – Écran de départ : même fond vert (#0c3422) que celui d'Android (manifeste) et logo placé au même endroit, l'animation démarre tout de suite ; fondu en deux temps (le logo disparaît, puis le fond) : plus de superposition avec la page d'accueil. Nouveau fichier : logo-anime-splash.svg. Fichiers modifiés : jetson-ai.html, jetson_server.py. Après mise à jour, désinstaller puis réinstaller l'application sur le téléphone.
+
+V3 - Nouvelle administration (13/12/2026)
+- Administration en pages séparées avec menu : Accueil, En ligne, Utilisateurs, Régions, Enseignants, Signalements, Sécurité, Coûts.
+- En ligne : nombre et liste des personnes actives (5 dernières minutes), heures de pointe.
+- Fiche utilisateur : questions de vérification, réinitialisation du code secret (code temporaire), modification classe/région/ville/nom, blocage/déblocage, suppression avec confirmation du nom.
+- Journal des actions de l'administrateur (Sécurité).
+- Inscription élève : date de naissance ajoutée.
+- Limite anti-piratage de l'admin : seuls les MAUVAIS codes sont comptés.
+
+V4 - Page "Nouveautés" pour les utilisateurs (13/12/2026)
+- Bouton "Nouveautés" dans le menu (point orange tant que la dernière nouveauté n'est pas lue).
+- Pour ajouter une nouveauté : ajouter une ligne en haut de la liste NOUV dans jetson-ai.html (id plus grand que le précédent).
+
+V5 - Cours en direct (Google Meet) (13/12/2026)
+- Enseignant : bouton "Lancer un cours en direct" (colle un lien Google Meet, choisit la classe), "Terminer le cours".
+- Élève : bouton "Rejoindre le cours" visible seulement si un cours est ouvert dans une classe qu'il a rejointe.
+- Seuls les liens https://meet.google.com/... sont acceptés. Un cours non terminé expire après 6 h.
+- Administration : page "Cours en direct" (liste des cours lancés).
+- Nouveautés : entrée V5 ajoutée.
+
+V6 - Cours programmés, présence et annonces de classe (13/12/2026)
+- Enseignant : programmer un cours en direct (date et heure), voir qui a ouvert le lien, historique des cours passés.
+- Élève : voit les cours à venir ; le bouton "Rejoindre" apparaît 15 minutes avant.
+- Annonces / devoirs : l'enseignant publie, l'élève lit (point orange), suppression par l'enseignant.
+- Administration : "Cours en direct" affiche présents / inscrits et "à venir".
+
+V7/V8 - Vidéos des nouveautés, une par ouverture (13/12/2026)
+- 4 vidéos courtes (10 à 14 s, sans voix, 70 à 120 Ko chacune) : nv-cours, nv-programme, nv-annonces, nv-page.
+- À chaque ouverture après connexion, l'utilisateur voit la première vidéo qu'il n'a pas encore vue (texte à côté, bouton "Compris"), puis la suivante à l'ouverture d'après, jusqu'à les avoir toutes vues.
+- Nouveautés : boutons pour revoir chaque vidéo.
+- Pour ajouter une vidéo : déposer nv-<nom>.mp4 et nv-<nom>.jpg, puis ajouter une ligne dans VIDS (jetson-ai.html).
+
+V9 - Fiches de leçon avec les schémas des cours (13/12/2026)
+- Mode "Cours prêt à donner" (enseignant) : l'IA reçoit les figures des vrais cours (jusqu'à 6) et place jusqu'à 4 figures qui correspondent à la leçon, à l'endroit voulu dans la fiche.
+- Les figures apparaissent dans la fiche, dans le PDF et dans le Word téléchargé.
+- Correction : l'adresse /api/img/<n> ne marchait pas pour les pages de manuels (man_4e_022.jpg...) : corrigé.
+
+V10 - Schémas dessinés par l'IA (13/12/2026)
+- Jetson AI dessine lui-même des schémas simples (circuit, cycle, chaîne alimentaire, frise, processus) quand aucune figure du cours ne convient.
+- Dessin sécurisé (liste d'éléments autorisés, rien d'exécutable), visible dans le chat, le PDF et le Word.
+- Un dessin incomplet est retiré automatiquement ; absent des réponses WhatsApp.
+- Nouveautés : entrée n°9.
+
+V11 - Vrais schémas des sujets du BEPC (SVT) dans les sujets composés (13/12/2026)
+- 14 schémas découpés dans les sujets officiels BEPC de SVT (2014-2019) : cœur, appareil digestif, sang, tubes de coagulation, dent, racines, contraception, groupage sanguin, circulation. Fichiers images/bepc_svt_*.jpg, enregistrés dans images.jsonl (type figure_sujet).
+- Quand l'IA compose un sujet (mode Sujet enseignant, Réviser un examen, examen blanc, demande de sujet/devoir/composition), elle reçoit les schémas qui correspondent au thème et les place dans l'énoncé à la place d'un dessin ; questions appuyées sur les chiffres visibles ; corrigé prudent.
+- Ces schémas ne servent pas dans les réponses ordinaires ni dans les fiches de cours.
+- Nouveautés : entrée n°10.
+
+V12 - Notifications sur le téléphone (13/12/2026)
+- Élèves et parents reçoivent une notification (même application fermée) quand l'enseignant : publie une annonce, lance un cours en direct, programme un cours, envoie des exercices de rattrapage. Les parents reçoivent celles de la classe de leur enfant lié.
+- Bandeau « Activer » (élèves et parents) ; « Plus tard » le cache 7 jours. Déconnexion = ce téléphone ne reçoit plus les notifications de ce compte.
+- Technique : Web Push (chiffrement + clés VAPID générées automatiquement dans le disque /data, fichier vapid.pem). Nécessite la bibliothèque « cryptography » : ajoutée à requirements.txt, et le Dockerfile l'installe. Si elle manque, tout marche sauf les notifications.
+- Sur iPhone : les notifications ne marchent que si Jetson AI est ajoutée à l'écran d'accueil.
+- Nouveautés : entrée n°11.
+
+V13 - Notifications pour tous, sans bouton « Activer » (13/12/2026)
+- Tous les rôles (élèves, enseignants, parents, visiteurs) : la fenêtre d'autorisation du téléphone s'ouvre d'elle-même au premier toucher de l'écran, à chaque ouverture tant qu'elle n'a pas reçu de réponse (plus de bandeau).
+- Nouvelles notifications : demande de rendez-vous (vers l'enseignant), réponse à un rendez-vous (vers le demandeur), et NOUVEAUTÉS : à chaque mise à jour, si le fichier nouveaute.json a un nouvel « id », tout le monde reçoit le message, une seule fois.
+- Admin : page « Notifications » (abonnés par groupe + envoi d'un message à tous ou à un groupe).
+- Limite : aucun site ne peut forcer l'autorisation (le téléphone décide). Si la personne refuse, il faut réactiver dans les réglages du navigateur.
+
+V14 - Indice quand la question n'est pas de la matière choisie (13/12/2026)
+- Avant : l'IA refusait de répondre hors de la matière choisie. Maintenant (modes Comprendre, M'entraîner, Quiz, Réviser un examen) : elle répond quand même, puis une ligne en italique « Cette question relève plutôt de la matière X » et un bouton « Passer en X et reposer ma question » (nouvelle conversation dans la bonne matière, avec les extraits du cours).
+- La détection se fait par un petit appel rapide en parallèle (modèle rapide, coût très faible), prudent : pas d'indice pour une question mixte, une salutation ou un doute.
+- Les questions sans aucun rapport avec l'école (recette, divertissement…) restent refusées poliment, avec invitation à choisir « Toutes les matières ».
+- Pas d'indice en mode « Toutes les matières », ni côté enseignant, ni sur WhatsApp.
+- Nouveautés : entrée n°12.
+
+V15 - La cloche de notifications + audit complet (14/12/2026)
+- Nouvelle cloche en haut du chat (élèves, enseignants, parents, visiteurs) avec un point rouge = nombre de messages non lus. Elle garde les annonces, cours en direct/programmés, rendez-vous, exercices de rattrapage, nouveautés et messages de l'administration (texte complet, même pour les parents). Toucher une ligne ouvre l'écran concerné. Historique de 90 jours, supprimé avec le compte.
+- Les messages de l'administration (page Notifications) et les nouveautés apparaissent dans la cloche de tout le monde, même sans notification téléphone.
+- Conseils dans la cloche : notifications bloquées, et iPhone (ajouter à l'écran d'accueil).
+- Sécurité : les envois de notifications ne suivent plus aucune redirection.
+- Nouveautés : entrée n°13.
+- Audit : inscription/connexion des 4 profils, classes, annonces, cours directs et programmés, administration (13 opérations), cloche, page admin : aucun défaut trouvé.
+
+V16 - Devoirs en PDF (14/12/2026)
+- Nouveau bouton « Devoirs » dans le menu (enseignant, élève, parent).
+- Enseignant : choisit la classe, écrit un titre, met une date limite (facultatif) et dépose le sujet en PDF (4 Mo au maximum). Il peut supprimer un devoir.
+- Élève et parents : voient la liste des devoirs de la classe et touchent « Ouvrir le devoir » : le PDF s'ouvre pour lire, imprimer ou composer. Point orange quand il y a un nouveau devoir.
+- Notification (cloche + téléphone) envoyée à la classe et aux parents à chaque nouveau devoir.
+- Sécurité : seul un vrai PDF est accepté ; seuls l'enseignant de la classe, ses élèves et leurs parents peuvent ouvrir le fichier ; 10 devoirs par jour et par classe au maximum.
+- Les PDF sont rangés dans le dossier de données (data/devoirs) : garder le disque /data. Effacés avec le devoir ou la classe.
+- Nouveautés : entrée n°14.
+
+V17 - Message quand l'IA ne répond pas (14/12/2026)
+- Si l'IA renvoie une réponse vide (question refusée), l'élève voit maintenant : « Je ne peux pas t'aider sur ce sujet. Pose-moi une question sur tes cours. » au lieu d'une bulle vide.
+- Vérification complète avant essai par des amis : 43 contrôles (4 profils, classes, annonces, cours directs/programmés, devoirs PDF, administration, cloche) sans erreur.
+
+V18 - Formation en vidéo dans l'application (14/12/2026)
+- Nouveau bouton « Formation en vidéo » dans le menu : la formation complète (16 min) et 46 courtes vidéos classées (élève, parent, enseignant, nouveautés), sous-titrées, lisibles dans l'application.
+- Les vidéos sont dans le dossier « formation/ » (16 Mo). Nouveautés : entrée n°15 ; notification à tous.

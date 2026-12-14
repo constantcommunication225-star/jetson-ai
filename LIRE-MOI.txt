@@ -430,3 +430,16 @@ v56 – Histoire-Géographie : 73 fiches de complément (47 sujets) ajoutées au
   Outils : tools/complements_hg.py (le texte des fiches), tools/ajouter_complements_hg.py (idempotent). evaluation/hg/couverture.py : contrôle gratuit des 600 questions.
 
 v57 – Mathématiques : 48 fiches de complément (3e : 15, 2nde : 13, Terminale : 20) ajoutées au corpus (type "complement", source « Complément rédigé MATHS (à faire relire par un enseignant) »). Outil : tools/ajouter_complements_maths.py (idempotent, ne lance jamais build_corpus.py). Banque de 600 questions de test : evaluation/maths (non utilisée par l'application). Corpus : 7878 extraits. Seul corpus.jsonl change.
+
+v58 – Inscription : région puis ville (31 régions, 375 localités du PDF + District d'Abidjan et District de Yamoussoukro ajoutés + « Autre localité »). Tableau de bord : « Élèves par région ». Fichiers modifiés : jetson-ai.html, jetson_server.py, admin.html.
+
+Versions : V1 = région et ville (voir VERSION.txt). Les suivantes seront V2, V3...
+
+V2 = écran de départ sans superposition (voir VERSION.txt).
+
+V3 : nouvelle administration (voir VERSION.txt). Les anciens comptes n'ont pas de date de naissance ni de région : ils apparaissent "non renseignée".
+
+V10 à V15 (résumé)
+- V10 schémas libres (SVG) dans les réponses ; V11 vraies figures du BEPC de SVT dans les sujets composés ; V12-V13 notifications téléphone (Web Push) pour tous les profils ; V14 indice quand la question n'est pas de la matière choisie ; V15 cloche de notifications.
+- Notifications téléphone : le paquet Python « cryptography » est dans requirements.txt (le Dockerfile l'installe). Les clés VAPID sont créées seules dans le dossier de données (data/vapid.pem) : garder le disque /data. Variable facultative VAPID_SUB (ex. mailto:contact@exemple.ci).
+- Pour annoncer une nouveauté à tout le monde : modifier nouveaute.json (changer l'« id »), puis redémarrer ; ou utiliser la page Notifications de l'administration.

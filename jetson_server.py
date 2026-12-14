@@ -1,6 +1,6 @@
 # Jetson AI : serveur local. Sert la page web, cherche dans les cours, puis demande à l'IA (API OpenAI) de répondre.
 # Aucune installation nécessaire en dehors de Python.
-import json, math, os, re, sys, unicodedata, urllib.request, urllib.error, webbrowser, sqlite3, secrets, time, threading, hmac, hashlib, urllib.parse, base64
+import json, math, os, re, sys, unicodedata, urllib.request, urllib.error, webbrowser, sqlite3, secrets, time, threading, hmac, hashlib, urllib.parse, base64, datetime
 from collections import Counter, defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -48,6 +48,7 @@ create table if not exists wa_msgs(id integer primary key, phone text, role text
 create table if not exists wa_seen(mid text primary key, cree real);
 create table if not exists signalements(id integer primary key, uid integer, cree text default current_timestamp, mode text, matiere text, niveau text, question text, reponse text);""")
 DB.executescript("""create table if not exists classes(id integer primary key, prof integer, nom text, niveau text, matiere text, code text unique, cree text default current_timestamp);
+create table if not exists cours_direct(id integer primary key, cid integer, t real, lien text, titre text, fin real default 0);
 create table if not exists classe_eleves(cid integer, uid integer, cree text default current_timestamp, primary key(cid, uid));
 create table if not exists rattrapages(id integer primary key, cid integer, uid integer, notion text, contenu text, cree text default current_timestamp, vu integer default 0);
 create table if not exists avancement(cid integer, lecon text, jour text, note text, primary key(cid, lecon));
@@ -60,13 +61,23 @@ create table if not exists invites(code text primary key, enfant integer, exp re
 create table if not exists docs_prof(id integer primary key, uid integer, titre text, md text, cree text default current_timestamp);
 create table if not exists codes_prof(code text primary key, note text, exp real, max integer, used integer default 0, cree real);
 create table if not exists activite(uid integer, jour text, matiere text, n integer, primary key(uid, jour, matiere));""")
+DB.executescript("""create table if not exists presence(jour text, heure integer, uid integer, primary key(jour, heure, uid));
+create table if not exists actions_admin(id integer primary key, t real, action text, cible text, detail text, ip text);""")
 LIMITE = int(os.environ.get("DAILY_LIMIT", "0"))  # 0 = aucune limite de questions
 CHAMP_CLE = {"eleve": "matricule", "enseignant": "tel", "parent": "tel", "visiteur": "tel"}
 TENTATIVES = {}
 TRUST_PROXY = os.environ.get("TRUST_PROXY", "") == "1"
-for _c in ("pin text", "pin_essais integer default 0", "pin_bloque real default 0"):
+for _c in ("pin text", "pin_essais integer default 0", "pin_bloque real default 0", "vu real default 0", "bloque integer default 0", "notif_vu real default 0"):
     try: DB.execute("alter table users add column " + _c); DB.commit()
     except sqlite3.OperationalError: pass
+try: DB.execute("alter table cours_direct add column rappel real default 0"); DB.commit()
+except Exception: pass
+try: DB.execute("alter table cours_direct add column prevu real default 0"); DB.commit()
+except sqlite3.OperationalError: pass
+DB.executescript("""create table if not exists presence_cours(did integer, uid integer, t real, primary key(did, uid));
+create table if not exists annonces(id integer primary key, cid integer, t real, texte text, limite text default '');
+create table if not exists devoirs(id integer primary key, cid integer, t real, titre text, limite text default '', taille integer default 0);""")
+(DATA / "devoirs").mkdir(exist_ok=True)
 _sk = DATA / "secret.key"
 if not _sk.exists(): _sk.write_text(secrets.token_hex(32))
 SECRET = _sk.read_text().strip().encode()
@@ -128,6 +139,7 @@ def inscrire(c, ip):
         cp = sql("select max, used, exp from codes_prof where code=?", (code_prof,)).fetchone()
         if not cp or (cp[2] and cp[2] < time.time()) or (cp[0] and cp[1] >= cp[0]):
             jrn(ip, "code-prof-refuse"); return 403, {"error": "Code de validation invalide, expiré ou déjà utilisé."}
+    if d.get("naissance") and not re.fullmatch(r"(19|20)[0-9]{2}-[0-9]{2}-[0-9]{2}", str(d.get("naissance"))): return 400, {"error": "Date de naissance invalide."}
     donnees = {k: str(v)[:120] for k, v in d.items() if k not in ("pin", "pin2", "code_prof")}
     if role == "eleve": donnees.pop("matricule", None); donnees["mat_masque"] = masque(cle)
     try:
@@ -145,6 +157,12 @@ def utilisateur(u):
         except Exception: pass
     return d
 
+def marquer_vu(uid):
+    try:
+        n = datetime.datetime.utcnow(); sql("update users set vu=? where id=?", (time.time(), uid))
+        sql("insert or ignore into presence(jour, heure, uid) values(?,?,?)", (n.date().isoformat(), n.hour, uid))
+    except Exception: pass
+
 def connecter(c, ip):
     role = c.get("role"); cle = str(c.get("cle", "")).strip(); pin = str(c.get("pin", "")).strip()
     if not isinstance(role, str) or role not in CHAMP_CLE: return 400, {"error": "Profil invalide."}, None
@@ -154,6 +172,7 @@ def connecter(c, ip):
     KO = "Identifiant ou code secret incorrect."
     if not u:
         hpin(pin); jrn(ip, "connexion-echec", role); return 401, {"error": KO}, None
+    if len(u) > 13 and u[13]: return 403, {"error": "Ce compte est bloqué. Contacte l'équipe Jetson AI."}, None
     if (u[11] or 0) > time.time(): return 429, {"error": "Compte bloqué quelques minutes après plusieurs erreurs. Réessaie plus tard."}, None
     stock = u[9]
     if not stock:
@@ -453,7 +472,7 @@ def vignette(im):
         f = ICI / "images" / im["fichier"]
         try:
             from PIL import Image
-            p = Image.open(f).convert("RGB"); p.thumbnail((640 if im["source"].startswith("Manuels/") else 420, 640 if im["source"].startswith("Manuels/") else 420)); b = io.BytesIO(); p.save(b, "JPEG", quality=72); data = b.getvalue()
+            p = Image.open(f).convert("RGB"); _g = 640 if (im["source"].startswith("Manuels/") or im.get("type") == "figure_sujet") else 420; p.thumbnail((_g, _g)); b = io.BytesIO(); p.save(b, "JPEG", quality=72); data = b.getvalue()
         except Exception:
             data = f.read_bytes()
         _VIGN[im["id"]] = "data:image/jpeg;base64," + base64.b64encode(data).decode()
@@ -466,13 +485,15 @@ def veut_images(hist):
         return bool(re.search(r"image|schema|carte|courbe|diagramme|figure|illustr", fold(hist[-2]["content"][-300:])))
     return False
 
-def chercher_images(question, extraits, niveau="", matiere="", k=4):
+def chercher_images(question, extraits, niveau="", matiere="", k=4, seulement=None):
     q = jetons(question)
     s1 = serie_demandee(question)
     lecons = {(d["niveau"], d["lecon"]) for d in extraits[:3]}
     scores = []
     for i, c in enumerate(TFI):
         im = IMGS[i]
+        if seulement and im.get("type") != seulement: continue
+        if im.get("type") == "figure_sujet" and seulement != "figure_sujet": continue
         if im.get("type") == "sujet" and (im["niveau"], im["lecon"]) not in lecons: continue
         if matiere and "toutes" not in fold(matiere) and fold(matiere).split("-")[0][:4] not in fold(im["matiere"]): continue
         s = 0.0
@@ -490,6 +511,7 @@ def chercher_images(question, extraits, niveau="", matiere="", k=4):
     if not scores: return []
     return [IMGS[i] for s, i in scores[:k] if s >= scores[0][0] * 0.4]
 N_I = len(IMGS)
+IMG_PAR_ID = {i["id"]: i for i in IMGS}
 
 # ---------- Consignes de l'IA ----------
 # ---------- Demande de sujets officiels (BEPC / BAC) : toujours répondre avec ce qui existe ----------
@@ -590,6 +612,20 @@ def matiere_imposee(m):
 REGLE_MATIERE = """
 MATIÈRE CHOISIE PAR L'ÉLÈVE : %s. Réponds seulement aux questions qui relèvent de cette matière. Si la question de l'élève porte sur une autre matière (ou sur un sujet qui n'a aucun rapport avec elle), ne la traite pas : dis-lui en une ou deux phrases, avec bienveillance, que sa question ne fait pas partie de la matière « %s » qu'il a sélectionnée, et invite-le à choisir la bonne matière, ou « Toutes les matières » pour poser n'importe quelle question. Ne donne aucun début de réponse à cette question. Les salutations, les remerciements et les demandes sur la méthode de travail ou sur cette conversation restent permis. En cas de doute (question proche de la matière ou d'un cours qui s'y rattache), réponds normalement.
 """
+REGLE_MATIERE_SOUPLE = """
+MATIÈRE CHOISIE PAR L'ÉLÈVE : « %s ». Classe d'abord sa dernière question dans UN des trois cas :
+CAS 1 — elle relève de la matière choisie, ou elle est mixte, ou tu hésites (calcul qui sert la matière, lecture de document, salutation, remerciement, méthode de travail, question sur l'application ou sur cette conversation) : réponds normalement, sans marqueur.
+CAS 2 — elle relève CLAIREMENT d'une AUTRE matière scolaire de cette liste : %s. Réponds-lui alors normalement et complètement, sans rien dire sur la matière choisie : l'application ajoute elle-même un petit indice pour l'élève.
+CAS 3 — elle n'a aucun rapport avec l'école (cuisine, divertissement, vie privée, etc.) : ne la traite pas. Dis en une ou deux phrases, avec bienveillance, que cela ne fait pas partie de la matière « %s » ni de ses études, et invite-le à choisir « Toutes les matières » pour poser une question plus libre. Aucun marqueur.
+"""
+def classer_matiere(question, choisie):
+    """Petit appel rapide et peu coûteux, en parallèle de la réponse : la question relève-t-elle CLAIREMENT d'une autre matière ?"""
+    try:
+        msg = [{"role": "system", "content": "Tu classes des questions d'élèves ivoiriens dans la matière scolaire qui leur correspond. Matières : " + ", ".join(MATIERES) + ". Réponds UNIQUEMENT par un nom exact de cette liste, ou par AUCUNE (salutation, question sur l'application, sujet sans rapport avec l'école). La matière choisie par l'élève est « " + choisie + " » : en cas de doute, ou si la question peut raisonnablement s'y rattacher (par exemple un calcul dans un problème de physique, un texte à lire en cours de français), réponds « " + choisie + " »."},
+               {"role": "user", "content": str(question)[:600]}]
+        r = (appeler_ia(msg, MODELE_RAPIDE, "faible", False) or "").strip().strip("«»\".* ")
+        return next((m for m in MATIERES if fold(m) == fold(r)), "")
+    except Exception: return ""
 REGLE_MATHS = """
 MATHÉMATIQUES : les extraits viennent des fiches de leçon (manuels Sésamath 6e et Pyramide 4e) et de la progression officielle 2026-2027. Appuie-toi sur le résumé du cours (trace écrite) et sur les exercices corrigés des extraits ; ne change pas leurs résultats. Montre chaque étape de calcul, avec les unités, et vérifie le résultat final. Pour une construction géométrique, donne un programme de construction numéroté (outils : règle graduée, équerre, compas, rapporteur) et la justification avec la propriété du cours. Si un exercice demande une figure, décris-la précisément ; si une figure du cours est disponible, utilise le marqueur d'image. Si l'énoncé d'un extrait est incomplet ou illisible, dis-le et ne l'invente pas. Pour un élève, guide d'abord sans donner tout de suite le résultat final quand il s'entraîne ; pour un enseignant, donne le corrigé complet. Ne cite jamais de numéro de leçon (les numéros diffèrent selon le cours, la fiche et le manuel) : cite le titre de la leçon. Pour une question de planification (progression, volume horaire, nombre de séances), utilise le tableau de la progression annuelle des extraits.
 """
@@ -667,6 +703,18 @@ GRAPHIQUES À PARTIR DE DONNÉES (statistiques, SVT, géographie, physique, éco
 Quand l'élève donne ou colle un tableau de données, ou envoie une photo de tableau, ou demande un graphique : 1) lis le tableau avec soin (pour une photo, recopie d'abord les données en tableau et vérifie-les) ; 2) choisis toi-même le bon graphique sans attendre : évolution dans le temps = courbe ; comparaison de catégories = barres ; répartition d'un tout = secteurs ; données en classes = histogramme (plusieurs graphiques si utile) ; 3) recopie les valeurs EXACTES, sans les arrondir ni changer l'unité : le dessin est calculé par l'application ; 4) ajoute sous la figure un petit tableau récapitulatif (pour un circulaire : valeur, pourcentage, angle ; pour des statistiques : effectifs, effectifs cumulés ou fréquences si c'est utile), puis 2 ou 3 phrases d'interprétation ; 5) si la consigne demande de construire le graphique à la main, montre la figure ET explique la construction (échelle, angle = valeur ÷ total × 360, ou × 180 pour un diagramme semi-circulaire). Vérifie que les totaux sont justes. Au-delà de 24 points ou 5 séries, dis-le et regroupe les données.
 Formules, schémas et diagrammes : quand l'élève demande une formule, un schéma, un diagramme ou une figure d'un cours ou d'un sujet, montre-les (figure dessinée ou image jointe) et recopie les formules à l'identique, sans les reformuler ni les changer.
 [[FIG {"t":"pave","L":5,"l":3,"h":2,"u":"cm"}]] et [[FIG {"t":"cylindre","r":2,"h":5,"u":"cm"}]]
+
+SCHÉMAS LIBRES (physique, chimie, SVT, géographie, histoire, français, sciences en général) : quand l'explication gagne à être VUE et qu'aucune figure [[FIG]] ci-dessus ne convient (circuit électrique, chaîne alimentaire, cycle, schéma d'une plante, d'un organe, d'une expérience, atome, carte très simplifiée, frise chronologique, schéma narratif…), dessine le schéma toi-même en SVG avec ce format exact (le marqueur commence par [[SCHEMA et se termine par ]] ; la ligne qui suit SCHEMA est la légende) :
+[[SCHEMA Circuit simple : pile, interrupteur fermé et lampe en série
+<svg viewBox="0 0 400 250"><g stroke="#0e2a1c" stroke-width="3" fill="none"><line x1="80" y1="50" x2="320" y2="50"/><line x1="320" y1="50" x2="320" y2="98"/><line x1="320" y1="142" x2="320" y2="200"/><line x1="320" y1="200" x2="80" y2="200"/><line x1="80" y1="200" x2="80" y2="132"/><line x1="80" y1="50" x2="80" y2="108"/><line x1="58" y1="108" x2="102" y2="108"/><line x1="68" y1="132" x2="92" y2="132"/><circle cx="320" cy="120" r="22" fill="#fff3c4" stroke="#f08a00"/><line x1="305" y1="105" x2="335" y2="135"/><line x1="335" y1="105" x2="305" y2="135"/></g><polygon points="150,42 168,50 150,58" fill="#c0392b"/><text x="40" y="98" font-size="16">+</text><text x="40" y="150" font-size="16">−</text><text x="40" y="123" font-size="14" text-anchor="end">Pile</text><text x="250" y="35" font-size="14" text-anchor="middle">Interrupteur fermé</text><text x="320" y="235" font-size="14" text-anchor="middle">Lampe</text><text x="160" y="30" font-size="13" text-anchor="middle" fill="#c0392b">Sens du courant</text></svg>
+]]
+Pour un circuit : les composants sont SUR les fils (le fil passe par eux, la boucle est fermée) ; la pile se dessine avec un long trait (borne +) et un court trait (borne −) ; le courant conventionnel sort de la borne + et revient par la borne − (la flèche rouge le montre). Pour un cycle, une chaîne ou un processus : dessine des BOÎTES reliées par des flèches, dans le BON ordre, chaque flèche allant de la cause vers l'effet (ex. eau des océans → vapeur d'eau (évaporation, flèche vers le HAUT) → nuages (condensation) → pluie (précipitations, flèche vers le BAS) → rivières → océans) ; vérifie le sens de chaque flèche avant d'écrire. Exemple de PROCESSUS (modèle à suivre pour un cycle : 4 boîtes aux 4 coins, 4 flèches qui relient les boîtes, chaque flèche étiquetée) :
+[[SCHEMA Cycle simple en 4 étapes
+<svg viewBox="0 0 400 260"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#0e2a1c"/></marker></defs><g fill="#e8f4fb" stroke="#1f78b4" stroke-width="2"><rect x="20" y="20" width="120" height="44" rx="8"/><rect x="260" y="20" width="120" height="44" rx="8"/><rect x="260" y="196" width="120" height="44" rx="8"/><rect x="20" y="196" width="120" height="44" rx="8"/></g><g stroke="#0e2a1c" stroke-width="2" marker-end="url(#a)"><line x1="140" y1="42" x2="256" y2="42"/><line x1="320" y1="64" x2="320" y2="192"/><line x1="260" y1="218" x2="144" y2="218"/><line x1="80" y1="196" x2="80" y2="68"/></g><g font-size="14" text-anchor="middle"><text x="80" y="47">Étape 1</text><text x="320" y="47">Étape 2</text><text x="320" y="223">Étape 3</text><text x="80" y="223">Étape 4</text></g><g font-size="12" fill="#555" text-anchor="middle"><text x="198" y="34">action A</text><text x="352" y="132">action B</text><text x="200" y="236">action C</text><text x="48" y="132">action D</text></g></svg>
+]]
+Termine TOUJOURS le dessin : toutes les boîtes, toutes les flèches, toutes les étiquettes demandées par l'élève. Un schéma incomplet est interdit : si tu ne peux pas le finir proprement, n'en fais pas et explique avec des mots. Place les étiquettes de façon qu'elles ne se chevauchent pas.
+Évite les dessins réalistes ou détaillés (organes, cellules, paysages) : préfère un schéma à blocs, une frise ou un schéma annoté très simple.
+Règles du SVG : viewBox de 400 de large et de 300 de haut au plus ; uniquement les éléments svg, g, line, path, circle, ellipse, rect, polygon, polyline, text, tspan, defs, marker ; aucune image, aucun script, aucun style, aucun lien ; textes en français, courts, taille 13 à 16, sans chevauchement ; peu de couleurs (#0e2a1c vert foncé, #f08a00 orange, #1f78b4 bleu, #555 gris) ; flèches = une ligne plus un petit polygone triangle au bout ; tout le contenu scientifique doit être EXACT (sens du courant, ordre des étapes, noms corrects) : si tu n'es pas sûr, ne dessine pas et explique par le texte. Au plus 2 schémas par réponse, simples (moins de 2 500 caractères chacun). N'en dessine pas quand une figure [[FIG]] ou une image du cours convient mieux. Le marqueur ne contient rien d'autre que la légende et le SVG : écris tes explications avant ou après le marqueur, jamais à l'intérieur. Ne parle pas du format SVG à l'élève.
 """
 WA_FORMAT = "\nCANAL WHATSAPP : n'utilise ni tableau, ni titre avec #, ni LaTeX. Écris les formules en texte simple (a/b, √9, x², 3 × 4). Utilise des tirets pour les listes et *mot* pour le gras. Réponds de façon courte, car WhatsApp se lit sur un petit écran."
 SIMPLE = "\nFRANÇAIS TRÈS SIMPLE : écris avec des phrases courtes et des mots faciles, donne des exemples de la vie quotidienne en Côte d'Ivoire, explique chaque mot difficile entre parenthèses, et vérifie souvent que l'élève a compris."
@@ -834,6 +882,137 @@ def creer_classe(u, c):
     else: return 500, {"error": "Réessaie."}
     return 200, {"classe": classe_json(sql("select id,prof,nom,niveau,matiere,code from classes where id=?", (cur.lastrowid,)).fetchone())}
 
+RE_MEET = re.compile(r"^https://meet\.google\.com/(?:[a-z]{3}-[a-z]{4}-[a-z]{3}|lookup/[A-Za-z0-9_-]{6,40})(?:\?[A-Za-z0-9=&_%-]{0,80})?$")
+
+def lancer_cours(u, c):
+    if u[1] != "enseignant": return 403, {"error": "Réservé aux enseignants."}
+    r = classe_de(u, c.get("cid"))
+    if not r: return 404, {"error": "Classe introuvable."}
+    lien = str(c.get("lien", "")).strip()
+    if not RE_MEET.match(lien): return 400, {"error": "Ce lien n'est pas un lien Google Meet. Il doit ressembler à : https://meet.google.com/abc-defg-hij"}
+    titre = str(c.get("titre", "")).strip()[:80]
+    now = time.time()
+    try: prevu = float(c.get("prevu") or 0)
+    except Exception: prevu = 0
+    if prevu and not (now - 3600 <= prevu <= now + 90 * 86400): return 400, {"error": "La date et l'heure du cours ne sont pas valides."}
+    if prevu <= now + 600: prevu = 0
+    if not prevu: sql("update cours_direct set fin=? where cid=? and fin=0 and (prevu=0 or prevu<=?)", (now, r[0], now + 900))
+    sql("insert into cours_direct(cid,t,lien,titre,prevu) values(?,?,?,?,?)", (r[0], now, lien, titre, prevu))
+    if prevu:
+        d = datetime.datetime.utcfromtimestamp(prevu)  # l'heure de Côte d'Ivoire = heure UTC
+        notifier(cibles_classe(r[0]), "Cours programmé : " + (r[2] or ""), (titre + " – " if titre else "") + "le %02d/%02d à %02dh%02d" % (d.day, d.month, d.hour, d.minute), genre="cours")
+    else: notifier(cibles_classe(r[0]), "Cours en direct : " + (r[2] or ""), (titre + " – " if titre else "") + "Ouvre Jetson AI pour rejoindre le cours.", genre="cours")
+    return 200, {"ok": True}
+
+def terminer_cours(u, c):
+    r = classe_de(u, c.get("cid"))
+    if not r: return 404, {"error": "Classe introuvable."}
+    if c.get("id"): sql("update cours_direct set fin=? where id=? and cid=? and fin=0", (time.time(), ent(c.get("id")), r[0]))
+    else: sql("update cours_direct set fin=? where cid=? and fin=0", (time.time(), r[0]))
+    return 200, {"ok": True}
+
+def _noms_presents(did):
+    return [(a[1] + " " + a[0]).strip() for a in sql("select u.nom,u.prenoms from presence_cours p join users u on u.id=p.uid where p.did=? order by p.t", (did,)).fetchall()]
+
+def cours_en_cours(u):
+    now = time.time(); mini = now - 6 * 3600
+    base = "select d.id,d.cid,c.nom,d.titre,d.lien,d.t,d.prevu from cours_direct d join classes c on c.id=d.cid "
+    cond = " and d.fin=0 and (case when d.prevu>0 then d.prevu else d.t end)>? order by (case when d.prevu>0 then d.prevu else d.t end)"
+    if u[1] == "enseignant": L = sql(base + "where c.prof=?" + cond, (u[0], mini)).fetchall()
+    elif u[1] == "eleve": L = sql(base + "join classe_eleves e on e.cid=c.id where e.uid=?" + cond, (u[0], mini)).fetchall()
+    else: L = []
+    out = []
+    for r in L:
+        p = sql("select nom,prenoms from users where id=(select prof from classes where id=?)", (r[1],)).fetchone()
+        ouvert = (not r[6]) or now >= r[6] - 900
+        d = {"id": r[0], "cid": r[1], "classe": r[2], "titre": r[3], "t": r[5], "prevu": r[6] or 0, "ouvert": ouvert, "prof": ((p[1] + " " + p[0]).strip() if p else ""),
+             "lien": r[4] if (ouvert or u[1] == "enseignant") else ""}
+        if u[1] == "enseignant": d["presents"] = _noms_presents(r[0])
+        out.append(d)
+    res = {"cours": out}
+    if u[1] == "enseignant":
+        passes = []
+        for r in sql("select d.id,d.cid,c.nom,d.titre,d.t,d.prevu,(select count(*) from classe_eleves e where e.cid=c.id),(select count(*) from presence_cours p where p.did=d.id),d.prevu from cours_direct d join classes c on c.id=d.cid where c.prof=? and (d.fin>0 or (case when d.prevu>0 then d.prevu else d.t end)<=?) order by d.id desc limit 15", (u[0], mini)).fetchall():
+            noms = _noms_presents(r[0])
+            passes.append({"classe": r[2], "titre": r[3], "t": r[5] or r[4], "inscrits": r[6], "presents": noms})
+        res["passes"] = passes
+    return res
+
+def rejoint_cours(u, c):
+    if u[1] != "eleve": return 200, {"ok": True}
+    r = sql("select d.id from cours_direct d join classe_eleves e on e.cid=d.cid where d.id=? and e.uid=? and d.fin=0", (ent(c.get("id")), u[0])).fetchone()
+    if not r: return 404, {"error": "Cours introuvable."}
+    sql("insert or ignore into presence_cours(did,uid,t) values(?,?,?)", (r[0], u[0], time.time()))
+    return 200, {"ok": True}
+
+def annonces_de(u):
+    mini = time.time() - 60 * 86400
+    if u[1] == "enseignant":
+        L = sql("select a.id,a.cid,c.nom,a.t,a.texte,a.limite from annonces a join classes c on c.id=a.cid where c.prof=? and a.t>? order by a.id desc limit 40", (u[0], mini)).fetchall()
+    elif u[1] == "eleve":
+        L = sql("select a.id,a.cid,c.nom,a.t,a.texte,a.limite from annonces a join classes c on c.id=a.cid join classe_eleves e on e.cid=c.id where e.uid=? and a.t>? order by a.id desc limit 40", (u[0], mini)).fetchall()
+    else: L = []
+    return {"annonces": [{"id": r[0], "cid": r[1], "classe": r[2], "t": r[3], "texte": r[4], "limite": r[5]} for r in L]}
+
+def creer_annonce(u, c):
+    r = classe_de(u, c.get("cid"))
+    if not r: return 404, {"error": "Classe introuvable."}
+    texte = str(c.get("texte", "")).strip()[:600]
+    if len(texte) < 3: return 400, {"error": "Écris ton message."}
+    lim = str(c.get("limite", "")).strip()
+    if lim and not re.fullmatch(r"20[0-9]{2}-[0-9]{2}-[0-9]{2}", lim): lim = ""
+    if sql("select count(*) from annonces where cid=? and t>?", (r[0], time.time() - 86400)).fetchone()[0] >= 10: return 429, {"error": "Déjà 10 annonces aujourd'hui pour cette classe."}
+    sql("insert into annonces(cid,t,texte,limite) values(?,?,?,?)", (r[0], time.time(), texte, lim))
+    notifier(cibles_classe(r[0]), "Annonce de la classe " + (r[2] or ""), texte, genre="annonce")
+    return 200, {"ok": True}
+
+# ---------- Devoirs en PDF : l'enseignant dépose un sujet, les élèves (et leurs parents) l'ouvrent ----------
+def classes_devoirs(u):
+    if u[1] == "enseignant": return [r[0] for r in sql("select id from classes where prof=?", (u[0],)).fetchall()]
+    if u[1] == "eleve": return [r[0] for r in sql("select cid from classe_eleves where uid=?", (u[0],)).fetchall()]
+    if u[1] == "parent":
+        return [r[0] for r in sql("select distinct cid from classe_eleves where uid in (select enfant from liens where parent=? and statut='accepte')", (u[0],)).fetchall()]
+    return []
+
+def devoirs_de(u):
+    cl = classes_devoirs(u)
+    if not cl: return {"devoirs": []}
+    L = sql("select d.id,d.cid,c.nom,d.t,d.titre,d.limite,d.taille from devoirs d join classes c on c.id=d.cid where d.cid in (%s) and d.t>? order by d.id desc limit 60" % ",".join("?" * len(cl)), cl + [time.time() - 120 * 86400]).fetchall()
+    return {"devoirs": [{"id": r[0], "cid": r[1], "classe": r[2], "t": r[3], "titre": r[4], "limite": r[5], "taille": r[6]} for r in L]}
+
+def creer_devoir(u, c):
+    r = classe_de(u, c.get("cid"))
+    if not r: return 404, {"error": "Classe introuvable."}
+    titre = str(c.get("titre", "")).strip()[:120]
+    if len(titre) < 3: return 400, {"error": "Donne un titre au devoir (par exemple : Devoir de maths n°2)."}
+    lim = str(c.get("limite", "")).strip()
+    if lim and not re.fullmatch(r"20[0-9]{2}-[0-9]{2}-[0-9]{2}", lim): lim = ""
+    try: b = base64.b64decode(str(c.get("pdf", "")).split(",")[-1], validate=False)
+    except Exception: return 400, {"error": "Le fichier n'a pas pu être lu."}
+    if not b.startswith(b"%PDF-"): return 400, {"error": "Choisis un fichier PDF."}
+    if len(b) > 4200000: return 413, {"error": "Le PDF est trop lourd (4 Mo au maximum). Réduis-le puis réessaie."}
+    if sql("select count(*) from devoirs where cid=? and t>?", (r[0], time.time() - 86400)).fetchone()[0] >= 10: return 429, {"error": "Déjà 10 devoirs aujourd'hui pour cette classe."}
+    with VERROU:
+        cur = DB.execute("insert into devoirs(cid,t,titre,limite,taille) values(?,?,?,?,?)", (r[0], time.time(), titre, lim, len(b))); DB.commit(); did = cur.lastrowid
+    (DATA / "devoirs" / ("%d.pdf" % did)).write_bytes(b)
+    quand = (" À rendre avant le %s." % "/".join(lim.split("-")[::-1])) if lim else ""
+    notifier(cibles_classe(r[0]), "Nouveau devoir – " + (r[2] or ""), titre + "." + quand + " Ouvre « Devoirs » dans le menu.", genre="devoir")
+    return 200, {"ok": True, "id": did}
+
+def supprimer_devoir(u, did):
+    r = sql("select d.id from devoirs d join classes c on c.id=d.cid where d.id=? and c.prof=?", (did, u[0])).fetchone()
+    if not r: return 404, {"error": "Devoir introuvable."}
+    sql("delete from devoirs where id=?", (did,))
+    try: (DATA / "devoirs" / ("%d.pdf" % did)).unlink()
+    except Exception: pass
+    return 200, {"ok": True}
+
+def pdf_devoir(u, did):
+    r = sql("select cid,titre from devoirs where id=?", (did,)).fetchone()
+    if not r or r[0] not in classes_devoirs(u): return None
+    try: return r[1], (DATA / "devoirs" / ("%d.pdf" % did)).read_bytes()
+    except Exception: return None
+
 def mes_classes(u):
     if u[1] == "enseignant":
         return {"classes": [classe_json(r) for r in sql("select id,prof,nom,niveau,matiere,code from classes where prof=? order by id", (u[0],)).fetchall()]}
@@ -954,6 +1133,11 @@ def preparer_rattrapage(u, c, ip):
             sql("insert into rattrapages(cid,uid,notion,contenu) values(?,?,?,?)", (r[0], uid, n, txt))
         fiches.append({"notion": n, "eleves": len(cibles[n]), "contenu": txt})
     if not fiches: return 502, {"error": "Je n'ai pas réussi à préparer les fiches. Réessaie."}
+    _el = sorted({uid for n, txt in res if txt for uid in cibles[n]})
+    if _el:
+        notifier(_el, "Exercices de rattrapage", "Ton enseignant t'a envoyé des exercices pour revoir tes notions.", genre="exercices")
+        _ps = [x[0] for x in sql("select parent from liens where statut='accepte' and enfant in (%s)" % ",".join("?" * len(_el)), _el).fetchall()]
+        notifier(_ps, "Exercices de rattrapage", "L'enseignant a envoyé des exercices de rattrapage à votre enfant.", genre="exercices")
     return 200, {"fiches": fiches}
 
 def profil_prof(u, c):
@@ -1004,7 +1188,7 @@ def preparer(corps, uid=None, etudes="", profil=None):
     ctx = "\n\n".join("[Extrait %d – %s – %s – leçon : %s]\n%s" % (n + 1, d["niveau"], d["discipline"], d["lecon"], d["texte"][:3500]) for n, d in enumerate(extraits)) or "(aucun extrait trouvé)"
     sys_msg = (CONSIGNES_PROF if prof else CONSIGNES) + (FIGURES if corps.get("canal") != "whatsapp" and mode not in ("quiz", "expose", "parent") else "") + "\n" + MODES[mode] + CACHE_FIN + (SIMPLE if corps.get("simple") else "") + CONSIGNE_EFFORT[effort] + (("\nNiveau de la classe : " if prof else "\nNiveau de l'élève : ") + niveau + "." if niveau else "") + "\n\nEXTRAITS DE COURS :\n" + ctx
     if fold(matiere).startswith("math") or (not matiere and any(d.get("matiere") == "Mathématiques" for d in extraits[:3])): sys_msg += REGLE_MATHS
-    if matiere_imposee(matiere) and not prof and mode != "parent": sys_msg += REGLE_MATIERE % (matiere, matiere)
+    if matiere_imposee(matiere) and not prof and mode != "parent": sys_msg += ((REGLE_MATIERE_SOUPLE % (matiere, ", ".join(MATIERES), matiere)) if (mode in ("comprendre", "entrainer", "quiz", "examen") and corps.get("canal") != "whatsapp") else (REGLE_MATIERE % (matiere, matiere)))
     if mode == "examen" or any(d.get("type") == "sujet_corrige" for d in extraits): sys_msg += REGLE_CORRIGES
     if any(d.get("type") == "sujet" for d in extraits): sys_msg += REGLE_SUJETS
     if cat: sys_msg += cat["regle"]
@@ -1024,11 +1208,25 @@ def preparer(corps, uid=None, etudes="", profil=None):
             if k not in deja and d["lecon"]: deja.add(k); lecons.append("- %s : %s" % (d["matiere"], d["lecon"][:90]))
         sys_msg += "\n\nDate du jour : " + time.strftime("%d/%m/%Y") + ".\n\nLEÇONS DU PROGRAMME (%s) :\n" % (niveau or "tous niveaux") + "\n".join(sorted(lecons, key=lambda l: (l.split(" : ")[0], int((re.search(r"Le[cç]on\s*(\d+)", l) or [0, 999])[1]) if re.search(r"Le[cç]on\s*(\d+)", l) else 999, l))[:150])
     figures = []
-    if IMGS and corps.get("canal") != "whatsapp" and mode not in ("plan", "quiz", "fiche", "expose") + PROF_MODES and veut_images(hist):
-        figures = chercher_images(recherche, extraits, niveau, matiere)
-        if figures:
+    fiche_cours = mode == "cours"
+    sujet_fig = bool(IMGS) and corps.get("canal") != "whatsapp" and (mode in ("sujet", "examen") or (mode in ("comprendre", "entrainer", "quiz") and re.search(r"sujet|examen blanc|composition|devoir|évaluation|evaluation", dernier, re.I)))
+    if IMGS and corps.get("canal") != "whatsapp" and (fiche_cours or (mode not in ("plan", "quiz", "fiche", "expose") + PROF_MODES and veut_images(hist))):
+        figures = chercher_images(recherche, extraits, niveau, matiere, 6 if fiche_cours else 4)
+        if figures and fiche_cours:
+            sys_msg += "\n\nFIGURES DU COURS DISPONIBLES POUR LA FICHE (schémas, figures géométriques, cartes, tableaux tirés des vrais cours) :\n" + "\n".join(
+                "F%d – %s – %s (%s) : %s" % (k + 1, f["legende"] or f["lecon"] or f["matiere"], f["matiere"], f["niveau"], f["contexte"][:160]) for k, f in enumerate(figures)) + "\nLes figures sont jointes en images à la demande : regarde-les. Dans la fiche, place jusqu'à 4 figures qui correspondent VRAIMENT à la leçon demandée (même notion, même niveau), chacune avec [[IMG:F1]] (avec le bon numéro) seul sur sa ligne, à l'endroit exact où elle sert (par exemple sous la définition d'un angle, dans la trace écrite ou dans l'activité), suivie d'une légende d'une ligne. Ne place pas une figure qui ne correspond pas : mieux vaut aucune figure qu'une figure hors sujet. N'écris jamais F1, F2 dans le texte lui-même."
+        elif figures:
             sys_msg += "\n\nFIGURES DES COURS DISPONIBLES (l'élève semble demander une image, un schéma, une carte ou une courbe) :\n" + "\n".join(
                 "F%d – %s – %s (%s)%s" % (n + 1, f["legende"] or f["lecon"] or f["matiere"], f["matiere"], f["niveau"], (" : " + f["contexte"][:140]) if not f["legende"] else "") for n, f in enumerate(figures)) + "\nLes figures sont jointes en images au dernier message de l'élève : regarde-les. Ne mentionne JAMAIS à l'élève ces références (F1, F2…) ni le fait que tu as reçu une liste de figures : si aucune ne convient, n'en parle pas. Si une de ces figures correspond vraiment à ce que l'élève demande, écris [[IMG:F1]] (avec le bon numéro) seul sur une ligne à l'endroit où l'image doit apparaître, 3 figures au maximum, et commente-la brièvement. N'utilise que ces numéros. Si aucune ne convient, n'écris aucun marqueur et dis simplement que tu n'as pas d'image du cours pour cela. Ne parle jamais de ces numéros F1, F2… à l'élève."
+    cls_res = None
+    if matiere_imposee(matiere) and not prof and mode in ("comprendre", "entrainer", "quiz", "examen") and corps.get("canal") != "whatsapp" and len(dernier) > 12:
+        cls_res = {}
+        def _cl(q=dernier, m=matiere, r=cls_res): r["m"] = classer_matiere(q, m)
+        cls_t = threading.Thread(target=_cl, daemon=True); cls_t.start(); cls_res["t"] = cls_t
+    if sujet_fig and not figures:
+        figures = chercher_images(recherche, extraits, niveau, matiere, 4, "figure_sujet")
+        if figures:
+            sys_msg += "\n\nSCHÉMAS OFFICIELS DE SUJETS DU BEPC (SVT) À RÉUTILISER DANS LE SUJET :\n" + "\n".join("F%d – %s : %s" % (k + 1, f["legende"], f["contexte"][:150]) for k, f in enumerate(figures)) + "\nCes figures sont de vrais schémas de sujets officiels, jointes en images à la demande : regarde-les. Si le sujet que tu composes porte sur une notion qui correspond VRAIMENT à l'une d'elles (même organe, même notion), utilise-la au lieu d'en dessiner une : écris [[IMG:F1]] (avec le bon numéro) seul sur sa ligne dans l'énoncé, juste avant les questions qui s'y rapportent, suivi d'une légende neutre d'une ligne (par exemple « Document 1 » : ne donne pas dans la légende le nom de l'organe si l'élève doit le trouver). Appuie les questions sur les chiffres ou les lettres réellement visibles sur la figure (annoter, identifier le 3, le 5…) et n'invente jamais un numéro qui n'est pas sur la figure. Ne pose une question d'annotation que sur les numéros dont tu es SÛR de ce qu'ils désignent ; pour les parties ambiguës, ne demande rien. Le corrigé doit rester propre et net : pas de note, pas d'hésitation écrite dans le texte du corrigé. Dans le CORRIGÉ, ne nomme que ce que tu identifies avec certitude sur la figure ; sinon écris « à vérifier par le professeur ». 3 figures au maximum, une même figure peut servir dans plusieurs versions A/B/C. Si aucune ne correspond, n'en mets pas ; ne parle jamais de ces numéros F1, F2… ni de cette liste à l'utilisateur."
     if corps.get("canal") == "whatsapp": sys_msg += WA_FORMAT
     if images:
         hist[-1] = {"role": "user", "content": [{"type": "text", "text": hist[-1]["content"]}] + [{"type": "image_url", "image_url": {"url": x}} for x in images]}
@@ -1038,15 +1236,46 @@ def preparer(corps, uid=None, etudes="", profil=None):
         for n, f in enumerate(figures):
             blocs.append({"type": "text", "text": "Figure F%d du cours :" % (n + 1)}); blocs.append({"type": "image_url", "image_url": {"url": vignette(f)}})
         hist[-1] = {"role": "user", "content": blocs}
-    return None, {"messages": [{"role": "system", "content": sys_msg}] + hist, "extraits": extraits, "figures": figures, "uid": uid, "jour": jour, "niveau": niveau, "matiere": matiere, "videos": (videos_pour(recherche, niveau, matiere) if mode in ("comprendre", "entrainer", "fiche", "examen") else []), "mode": mode, "effort": effort, "wa": corps.get("canal") == "whatsapp"}
+    return None, {"messages": [{"role": "system", "content": sys_msg}] + hist, "extraits": extraits, "figures": figures, "uid": uid, "jour": jour, "niveau": niveau, "matiere": matiere, "videos": (videos_pour(recherche, niveau, matiere) if mode in ("comprendre", "entrainer", "fiche", "examen") else []), "mode": mode, "effort": effort, "wa": corps.get("canal") == "whatsapp", "fig_inline": bool(sujet_fig and figures), "cls": cls_res}
 
 def terminer(rep, ctx):
+    texte, sources = _terminer(rep, ctx)
+    if not (texte or "").strip(): texte = "Je ne peux pas t'aider sur ce sujet. Pose-moi une question sur tes cours."
+    return texte, sources
+
+def _terminer(rep, ctx):
     uid, extraits = ctx["uid"], ctx["extraits"]
     ids = []
     for x in re.findall(r"\[\[\s*IMG\s*:\s*F?(\d+)\s*\]\]", rep, re.I):
         if 1 <= int(x) <= len(ctx.get("figures", [])) and int(x) not in ids: ids.append(int(x))
+    if (ctx.get("mode") == "cours" or ctx.get("fig_inline")) and ids:
+        def _ph(m):
+            k = int(m.group(1))
+            if k in ids[:4] and 1 <= k <= len(ctx["figures"]):
+                f = ctx["figures"][k - 1]
+                leg = re.sub(r"[|\[\]\n]", " ", (f["legende"] or f["lecon"] or "Figure du cours"))[:100].strip()
+                if leg.startswith("Page du manuel"): leg = "Page du manuel (%s)" % f["niveau"]
+                if f.get("type") == "figure_sujet": leg = ""
+                return "[[PHOTO %d|%s]]" % (f["id"], leg)
+            return ""
+        rep = re.sub(r"\[\[\s*IMG\s*:\s*F?(\d+)\s*\]\]", _ph, rep)
+        ids = []
     rep = re.sub(r"\[\[\s*IMG\s*:[^\]]*\]\][ \t]*", "", rep)
-    if ctx.get("wa"): rep = re.sub(r"[ \t]*\[\[\s*FIG\b[^\n]*(\n|$)", "", rep).strip()
+    _mm = re.findall(r"\[\[\s*MAT\s*:\s*([^\]\n]+?)\s*\]\]", rep)
+    rep = re.sub(r"[ \t]*\[\[\s*MAT\s*:[^\]\n]*(\]\]|$)", "", rep).rstrip()
+    ctx["mat_sug"] = ""
+    _c = ctx.get("cls")
+    if _c:
+        try: _c["t"].join(4)
+        except Exception: pass
+        if _c.get("m"): _mm = [_c["m"]]
+        else: _mm = []
+    for _x in _mm[:1]:
+        _ok = next((m for m in MATIERES if fold(m) == fold(_x)), "")
+        if _ok and fold(_ok) != fold(ctx.get("matiere") or "") and not ctx.get("wa") and ctx.get("mode") in ("comprendre", "entrainer", "quiz", "examen"):
+            ctx["mat_sug"] = _ok
+    
+    if ctx.get("wa"): rep = re.sub(r"\[\[\s*SCHEMA[\s\S]*?\]\]", "", rep).strip()
     ctx["images"] = [{"url": "/api/img/%d" % ctx["figures"][i - 1]["id"], "legende": (ctx["figures"][i - 1]["legende"] or ctx["figures"][i - 1]["lecon"] or "Image du cours")[:120]} for i in ids[:3]]
     if uid is not None:
         sql("insert into usage values(?,?,1) on conflict(uid,jour) do update set n=n+1", (uid, ctx["jour"]))
@@ -1071,6 +1300,7 @@ def terminer(rep, ctx):
             lec = lec[:1].upper() + lec[1:]
         k = (d["niveau"], fold(lec))
         if k not in vus: vus.add(k); sources.append({"niveau": d["niveau"], "lecon": lec[:90]})
+    if ctx.get("mat_sug"): rep += "\n\n*💡 Cette question relève plutôt de la matière « %s ». Choisis « %s » en haut pour une réponse appuyée sur ton cours.*" % (ctx["mat_sug"], ctx["mat_sug"])
     return rep, sources[:4]
 
 def erreur_http(e):
@@ -1088,7 +1318,7 @@ def repondre(corps, uid=None, etudes="", profil=None):
     try:
         rep = appeler_ia(ctx["messages"], modele_pour(ctx["mode"], ctx["effort"]), ctx["effort"], ctx["mode"] in LONGS)
         texte, sources = terminer(rep, ctx)
-        return 200, {"reply": texte, "sources": sources, "images": ctx.get("images", []), "videos": ctx.get("videos", [])}
+        return 200, {"reply": texte, "sources": sources, "images": ctx.get("images", []), "videos": ctx.get("videos", []), "matiere_suggeree": ctx.get("mat_sug", "")}
     except urllib.error.HTTPError as e:
         return erreur_http(e)
     except Exception:
@@ -1403,6 +1633,7 @@ def demander_rdv(u, c, ip):
     if not mat: return 400, {"error": "Indique la matière."}
     if sql("select count(*) from rdv where demandeur=? and statut='attente'", (u[0],)).fetchone()[0] >= 5: return 400, {"error": "Tu as déjà 5 demandes en attente."}
     sql("insert into rdv(prof,demandeur,matiere,niveau,jour,heure,message) values(?,?,?,?,?,?,?)", (pid, u[0], mat, _txt(c.get("niveau") or u[6], 20), jour, heure, _txt(c.get("message"), 300).strip()))
+    notifier([pid], "Nouvelle demande de rendez-vous", "%s – %s à %s" % (mat, jour, heure), genre="rdv")
     return 200, {"ok": True, "message": "Demande envoyée. Le professeur va répondre : tu verras sa réponse dans « Mes demandes »."}
 def rdv_du_prof(u):
     L = sql("select r.id, d.nom, d.prenoms, d.role, r.matiere, r.niveau, r.jour, r.heure, r.message, r.statut, r.lien, d.cle from rdv r join users d on d.id=r.demandeur where r.prof=? order by r.jour desc, r.heure desc limit 100", (u[0],)).fetchall()
@@ -1415,6 +1646,8 @@ def repondre_rdv(u, c):
     if act == "accepter": sql("update rdv set statut='accepte', lien=? where id=?", (_txt(c.get("lien"), 200).strip(), rid))
     elif act == "refuser": sql("update rdv set statut='refuse' where id=?", (rid,))
     else: return 400, {"error": "Action inconnue."}
+    _d = sql("select demandeur from rdv where id=?", (rid,)).fetchone()
+    if _d: notifier([_d[0]], "Rendez-vous " + ("accepté" if act == "accepter" else "refusé"), "Le professeur a répondu à ta demande. Ouvre Jetson AI pour voir sa réponse.", genre="rdv")
     return 200, {"ok": True}
 def mes_rdv(u):
     L = sql("select r.id, p.nom, p.prenoms, r.matiere, r.jour, r.heure, r.statut, r.lien, p.cle, pf.mode from rdv r join users p on p.id=r.prof left join profs pf on pf.uid=r.prof where r.demandeur=? order by r.jour desc, r.heure desc limit 50", (u[0],)).fetchall()
@@ -1427,31 +1660,168 @@ _ca = ICI / "cle-admin.txt"
 CODE_ADMIN = os.environ.get("ADMIN_CODE", "") or (_ca.read_text(encoding="utf8").strip().splitlines()[0].strip() if _ca.exists() and _ca.read_text(encoding="utf8").strip() else "")
 ADMIN_PATH = os.environ.get("ADMIN_PATH", "/admin")
 if not ADMIN_PATH.startswith("/"): ADMIN_PATH = "/" + ADMIN_PATH
-def stats_admin(c, ip):
-    import hmac, datetime
+def admin_auth(c, ip):
+    """Vérifie le code administrateur. Seuls les codes FAUX comptent pour le blocage (8 par adresse et 30 au total, par 15 minutes)."""
+    import hmac
     if not CODE_ADMIN or len(CODE_ADMIN) < 12: return 403, {"error": "Tableau de bord désactivé : écris un code d'au moins 12 caractères dans le fichier cle-admin.txt, puis relance."}
-    if trop_de_tentatives(ip, "admin", 8, 900) or trop_de_tentatives("*", "admin", 30, 900): return 429, {"error": "Trop d'essais. Réessaie dans 15 minutes."}
-    if not hmac.compare_digest(str(c.get("code", "")).encode(), CODE_ADMIN.encode()): jrn(ip, "admin-echec"); return 403, {"error": "Code incorrect."}
+    t = time.time()
+    for k, mx in ((ip, 8), ("*", 30)):
+        L = [x for x in TENTATIVES.get((k, "admin-echec"), []) if t - x < 900]; TENTATIVES[(k, "admin-echec")] = L
+        if len(L) >= mx: return 429, {"error": "Trop d'essais. Réessaie dans 15 minutes."}
+    if not hmac.compare_digest(str(c.get("code", "")).encode(), CODE_ADMIN.encode()):
+        for k in (ip, "*"): TENTATIVES.setdefault((k, "admin-echec"), []).append(t)
+        jrn(ip, "admin-echec"); return 403, {"error": "Code incorrect."}
+    return None
+
+def stats_admin(c, ip):
+    import datetime
+    err = admin_auth(c, ip)
+    if err: return err
     n = lambda q, a=(): sql(q, a).fetchone()[0]
     auj = datetime.date.today(); j14 = [(auj - datetime.timedelta(days=i)).isoformat() for i in range(13, -1, -1)]; j7 = (auj - datetime.timedelta(days=6)).isoformat()
     use = dict(sql("select jour, sum(n) from usage where jour>=? group by jour", (j14[0],)).fetchall())
-    villes = {}
+    villes = {}; regions = {}
     for (d,) in sql("select data from users where role='eleve'").fetchall():
         try: v = str(json.loads(d or "{}").get("ville", "")).strip().title()
         except Exception: v = ""
         if v: villes[v] = villes.get(v, 0) + 1
+        try: rg = str(json.loads(d or "{}").get("region", "")).strip()
+        except Exception: rg = ""
+        if rg: regions[rg] = regions.get(rg, 0) + 1
     return 200, {"eleves": n("select count(*) from users where role='eleve'"), "parents": n("select count(*) from users where role='parent'"), "enseignants": n("select count(*) from users where role='enseignant'"),
-                 "visiteurs": n("select count(*) from users where role='visiteur'"), "questions_total": n("select coalesce(sum(n),0) from usage"),
+                 "visiteurs": n("select count(*) from users where role='visiteur'"), "en_ligne": n("select count(*) from users where vu>?", (time.time() - 300,)), "questions_total": n("select coalesce(sum(n),0) from usage"),
                  "actifs_7j": n("select count(distinct uid) from usage u join users x on x.id=u.uid where x.role='eleve' and u.jour>=?", (j7,)), "signalements": n("select count(*) from signalements"),
                  "jours": [{"jour": j, "n": use.get(j, 0)} for j in j14],
                  "matieres": [list(r) for r in sql("select matiere, sum(n) from activite group by matiere order by 2 desc limit 10").fetchall()],
                  "niveaux": [list(r) for r in sql("select coalesce(nullif(etudes,''), niveau, '?'), count(*) from users where role='eleve' group by 1 order by 2 desc").fetchall()],
-                 "villes": sorted(villes.items(), key=lambda x: -x[1])[:10],
+                 "villes": sorted(villes.items(), key=lambda x: -x[1])[:10], "regions": sorted(regions.items(), key=lambda x: -x[1])[:35],
                  "journal": [[r[0], r[1], r[2]] for r in sql("select t, evt, ip from journal order by id desc limit 25").fetchall()],
                  "bloquees": [list(r) for r in sql("select titre, count(distinct uid) from notions where boite<=1 group by titre order by 2 desc limit 10").fetchall()]}
+
+def _d(r):
+    try: return json.loads(r[7] or "{}")
+    except Exception: return {}
+def _ligne(r):
+    d = _d(r)
+    return {"id": r[0], "role": r[1], "nom": r[3] or "", "prenoms": r[4] or "", "niveau": r[5] or "", "etudes": r[6] or "", "region": d.get("region", ""), "ville": d.get("ville", ""),
+            "tel": (d.get("tel", "") if r[1] == "eleve" else r[2]), "cree": r[8], "vu": r[12] or 0, "bloque": r[13] or 0}
+def _log_admin(ip, action, cible="", detail=""):
+    try: sql("insert into actions_admin(t, action, cible, detail, ip) values(?,?,?,?,?)", (time.time(), action[:40], str(cible)[:60], str(detail)[:200], str(ip)[:45]))
+    except Exception: pass
+CHAMPS_MODIFIABLES = ("nom", "prenoms", "niveau", "etudes", "region", "ville", "genre", "hab", "etab", "naissance", "email")
+def supprimer_compte(uid):
+    for q in ("delete from sessions where uid=?", "delete from usage where uid=?", "delete from activite where uid=?", "delete from notions where uid=?", "delete from classe_eleves where uid=?",
+              "delete from liens where parent=? or enfant=?", "delete from profs where uid=?", "delete from exposes where uid=?", "delete from signalements where uid=?", "delete from rattrapages where uid=?", "delete from presence where uid=?", "delete from presence_cours where uid=?", "delete from push_abos where uid=?", "delete from notifs where uid=?"):
+        try: sql(q, (uid, uid) if q.count("?") == 2 else (uid,))
+        except Exception: pass
+    try: sql("delete from docs_prof where uid=?", (uid,))
+    except Exception: pass
+    sql("delete from users where id=?", (uid,))
+def admin_api(c, ip):
+    err = admin_auth(c, ip)
+    if err: return err
+    op = str(c.get("op", "")); now = time.time(); auj = datetime.date.today()
+    def user(): return sql("select * from users where id=?", (ent(c.get("id")),)).fetchone()
+    if op == "notif_etat":
+        par = {r[0]: r[1] for r in sql("select u.role, count(distinct a.uid) from push_abos a join users u on u.id=a.uid group by u.role").fetchall()}
+        tot = {r[0]: r[1] for r in sql("select role, count(*) from users group by role").fetchall()}
+        return 200, {"actif": bool(PUSH_OK), "abonnes": par, "comptes": tot}
+    if op == "notif_envoyer":
+        titre, texte = str(c.get("titre", "")).strip()[:80], str(c.get("texte", "")).strip()[:160]
+        if len(titre) < 2 or len(texte) < 3: return 400, {"error": "Écris un titre et un message."}
+        ids = uids_abonnes(str(c.get("role", "")))
+        diffuser_global(titre, texte, str(c.get("role", "")), "message")
+        try: sql("insert into actions_admin(t,action,cible,detail,ip) values(?,?,?,?,?)", (now, "notification", str(c.get("role", "")) or "tous", titre[:60], str(ip)[:45]))
+        except Exception: pass
+        return 200, {"ok": True, "envoyes": len(ids)}
+    if op == "en_ligne":
+        L = [_ligne(r) for r in sql("select * from users where vu>? order by vu desc limit 200", (now - 300,)).fetchall()]
+        par = {}
+        for x in L: par[x["role"]] = par.get(x["role"], 0) + 1
+        ce_jour = sql("select count(distinct uid) from presence where jour=?", (auj.isoformat(),)).fetchone()[0]
+        j7 = (auj - datetime.timedelta(days=6)).isoformat()
+        heures = dict(sql("select heure, count(*) from presence where jour>=? group by heure", (j7,)).fetchall())
+        return 200, {"en_ligne": L, "par_role": par, "aujourdhui": ce_jour, "heures": [[h, heures.get(h, 0)] for h in range(24)]}
+    if op == "utilisateurs":
+        q = fold(str(c.get("q", "")).strip())[:60]; role = str(c.get("role", "")); reg = str(c.get("region", "")); etu = str(c.get("etudes", ""))
+        cle_mat = hcle("eleve", q) if q else ""
+        out = []
+        for r in sql("select * from users order by id desc limit 5000").fetchall():
+            if role and r[1] != role: continue
+            l = _ligne(r)
+            if reg and l["region"] != reg: continue
+            if etu and l["etudes"] != etu: continue
+            if q and not (q in fold(" ".join((l["nom"], l["prenoms"], l["ville"], l["region"], l["tel"]))) or (r[1] == "eleve" and r[2] == cle_mat)): continue
+            out.append(l)
+        return 200, {"total": len(out), "liste": out[:100]}
+    if op == "fiche":
+        r = user()
+        if not r: return 404, {"error": "Compte introuvable."}
+        d = {k: v for k, v in _d(r).items() if k not in ("pin", "pin2")}
+        jours = [(auj - datetime.timedelta(days=i)).isoformat() for i in range(13, -1, -1)]
+        use = dict(sql("select jour, n from usage where uid=?", (r[0],)).fetchall())
+        extra = {"questions": sql("select coalesce(sum(n),0) from usage where uid=?", (r[0],)).fetchone()[0], "signalements": sql("select count(*) from signalements where uid=?", (r[0],)).fetchone()[0],
+                 "notions": sql("select count(*) from notions where uid=?", (r[0],)).fetchone()[0], "jours": [[j[8:], use.get(j, 0)] for j in jours]}
+        return 200, {"ligne": _ligne(r), "donnees": d, **extra}
+    if op == "modifier":
+        r = user()
+        if not r: return 404, {"error": "Compte introuvable."}
+        ch = c.get("champs") or {}; d = _d(r); chg = []
+        for k in CHAMPS_MODIFIABLES:
+            if k in ch:
+                v = str(ch[k]).strip()[:120]
+                if k == "naissance" and v and not re.fullmatch(r"(19|20)[0-9]{2}-[0-9]{2}-[0-9]{2}", v): return 400, {"error": "Date de naissance invalide."}
+                if str(d.get(k, "")) != v: chg.append(k + ": " + str(d.get(k, r[3] if k == "nom" else ""))[:30] + " -> " + v[:30])
+                d[k] = v
+        if not str(d.get("nom") or ch.get("nom") or r[3]).strip(): return 400, {"error": "Le nom ne peut pas être vide."}
+        d["nom"] = str(d.get("nom") or r[3]); d["prenoms"] = str(d.get("prenoms", r[4] or ""))
+        sql("update users set nom=?, prenoms=?, niveau=?, etudes=?, data=? where id=?", (d["nom"][:60], d["prenoms"][:80], str(d.get("niveau", r[5] or ""))[:30], str(d.get("etudes", r[6] or ""))[:30], json.dumps(d, ensure_ascii=False), r[0]))
+        _log_admin(ip, "modifier", "uid %d" % r[0], "; ".join(chg)); return 200, {"ok": True}
+    if op == "reinit":
+        r = user()
+        if not r: return 404, {"error": "Compte introuvable."}
+        tmp = "".join(secrets.choice("0123456789") for _ in range(6))
+        sql("update users set pin=?, pin_essais=0, pin_bloque=0 where id=?", (hpin(tmp), r[0])); sql("delete from sessions where uid=?", (r[0],))
+        _log_admin(ip, "reinit-code", "uid %d" % r[0]); jrn(ip, "pin-reinitialise", "uid %d" % r[0]); return 200, {"pin_temporaire": tmp}
+    if op == "bloquer":
+        r = user()
+        if not r: return 404, {"error": "Compte introuvable."}
+        v = 1 if c.get("valeur") else 0
+        sql("update users set bloque=? where id=?", (v, r[0]))
+        if v: sql("delete from sessions where uid=?", (r[0],))
+        _log_admin(ip, "bloquer" if v else "debloquer", "uid %d" % r[0]); return 200, {"ok": True, "bloque": v}
+    if op == "supprimer":
+        r = user()
+        if not r: return 404, {"error": "Compte introuvable."}
+        if fold(str(c.get("confirmation", "")).strip()) != fold((r[3] or "").strip()) or not (r[3] or "").strip(): return 400, {"error": "Pour supprimer, retape exactement le nom du compte."}
+        supprimer_compte(r[0]); _log_admin(ip, "supprimer", "uid %d" % r[0], "%s %s" % (r[1], (r[3] or "")[:20])); return 200, {"ok": True}
+    if op == "signalements":
+        if c.get("suppr"): sql("delete from signalements where id=?", (ent(c.get("suppr")),)); _log_admin(ip, "signalement-traite", c.get("suppr"))
+        L = [{"id": x[0], "cree": x[1], "mode": x[2], "matiere": x[3], "niveau": x[4], "question": (x[5] or "")[:500], "reponse": (x[6] or "")[:800]} for x in sql("select id, cree, mode, matiere, niveau, question, reponse from signalements order by id desc limit 60").fetchall()]
+        return 200, {"liste": L}
+    if op == "journal":
+        return 200, {"securite": [[x[0], x[1], x[2]] for x in sql("select t, evt, ip from journal order by id desc limit 60").fetchall()],
+                     "actions": [[time.strftime("%Y-%m-%d %H:%M", time.gmtime(x[0])), x[1], x[2], x[3]] for x in sql("select t, action, cible, detail from actions_admin order by id desc limit 100").fetchall()]}
+    if op == "cours":
+        L = sql("select d.t,d.fin,d.titre,c.nom,u.nom,u.prenoms,(select count(*) from classe_eleves e where e.cid=c.id),(select count(*) from presence_cours p where p.did=d.id),d.prevu from cours_direct d join classes c on c.id=d.cid join users u on u.id=c.prof order by d.t desc limit 200").fetchall()
+        f = lambda t: datetime.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d %H:%M")
+        return 200, {"liste": [[f(r[8] or r[0]), (r[5] + " " + r[4]).strip(), r[3], r[2] or "", "%s / %s" % (r[7], r[6]), "terminé" if r[1] else ("à venir" if r[8] and r[8] > now else ("en cours" if now - (r[8] or r[0]) < 6 * 3600 else "expiré"))] for r in L]}
+    if op == "couts":
+        j30 = [(auj - datetime.timedelta(days=i)).isoformat() for i in range(29, -1, -1)]
+        use = dict(sql("select jour, sum(n) from usage where jour>=? group by jour", (j30[0],)).fetchall())
+        return 200, {"jours": [[j[5:], use.get(j, 0)] for j in j30], "total_30j": sum(use.values()), "total": sql("select coalesce(sum(n),0) from usage").fetchone()[0]}
+    if op == "regions":
+        reg = {}; vil = {}
+        for r in sql("select * from users").fetchall():
+            l = _ligne(r); k = l["region"] or "(non renseignée)"
+            reg.setdefault(k, {"eleves": 0, "parents": 0, "enseignants": 0, "visiteurs": 0})
+            reg[k][{"eleve": "eleves", "parent": "parents", "enseignant": "enseignants", "visiteur": "visiteurs"}[r[1]]] += 1
+            if l["ville"]: vil.setdefault(k, {}); vil[k][l["ville"]] = vil[k].get(l["ville"], 0) + 1
+        return 200, {"regions": sorted(([k, v] for k, v in reg.items()), key=lambda x: -sum(x[1].values())), "villes": {k: sorted(v.items(), key=lambda x: -x[1])[:15] for k, v in vil.items()}}
+    return 400, {"error": "Opération inconnue."}
 def codes_prof_admin(c, ip):
-    code, rep = stats_admin(c, ip)
-    if code != 200: return code, rep
+    err = admin_auth(c, ip)
+    if err: return err
     act = c.get("action", "liste")
     if act == "creer":
         note = str(c.get("note", "")).strip()[:60]
@@ -1482,8 +1852,8 @@ def docs_prof(u, act, c=None, q=None):
     i = sql("insert into docs_prof(uid, titre, md) values(?,?,?)", (u[0], titre, md)).lastrowid
     return 200, {"ok": True, "id": i, "titre": titre}
 def reinit_pin(c, ip):
-    code, rep = stats_admin(c, ip)
-    if code != 200: return code, rep
+    err = admin_auth(c, ip)
+    if err: return err
     role = c.get("role"); cle = str(c.get("cle", "")).strip()
     if not isinstance(role, str) or role not in CHAMP_CLE or not cle: return 400, {"error": "Choisis le profil et écris le matricule ou le téléphone."}
     u = sql("select id from users where role=? and cle=?", (role, hcle(role, cle))).fetchone()
@@ -1497,13 +1867,185 @@ def changer_pin(u, c, ip):
     if not PIN_RE.fullmatch(nv): return 400, {"error": "Le nouveau code doit avoir 4 à 6 chiffres."}
     if not u[9] or not verif_pin(str(c.get("ancien", "")).strip(), u[9]): return 403, {"error": "Ancien code incorrect."}
     sql("update users set pin=?, pin_essais=0 where id=?", (hpin(nv), u[0])); return 200, {"ok": True}
-MANIFEST = {"name": "Jetson AI", "short_name": "Jetson AI", "start_url": "/", "display": "standalone", "background_color": "#0e3828", "theme_color": "#0e3828", "lang": "fr",
+MANIFEST = {"name": "Jetson AI", "short_name": "Jetson AI", "start_url": "/", "display": "standalone", "background_color": "#0c3422", "theme_color": "#0c3422", "lang": "fr",
             "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+# ---------- Notifications push (Web Push : chiffrement RFC 8291 + signature VAPID) ----------
+# Besoin : la bibliothèque « cryptography » (déjà dans requirements.txt). Si elle manque, les notifications sont simplement désactivées.
+DB.executescript("""create table if not exists push_abos(endpoint text primary key, uid integer, p256dh text, auth text, cree real);
+create table if not exists notifs(id integer primary key autoincrement, t real, uid integer default 0, role text default '', type text default 'info', titre text, texte text);
+create index if not exists notifs_uid on notifs(uid, t);""")
+try: DB.execute("delete from notifs where t < ?", (time.time() - 90 * 86400,)); DB.commit()
+except Exception: pass
+try:
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+    PUSH_OK = True
+except Exception: PUSH_OK = False
+def b64u(b): return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+def b64d(x): x = str(x); return base64.urlsafe_b64decode(x + "=" * (-len(x) % 4))
+VAPID_PRIV, VAPID_PUB = None, ""
+VAPID_SUB = os.environ.get("VAPID_SUB", "mailto:contact@jetson-ai.app")
+if PUSH_OK:
+    try:
+        _f = DATA / "vapid.pem"
+        if _f.exists(): VAPID_PRIV = serialization.load_pem_private_key(_f.read_bytes(), None)
+        else:
+            VAPID_PRIV = ec.generate_private_key(ec.SECP256R1())
+            _f.write_bytes(VAPID_PRIV.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+            try: os.chmod(_f, 0o600)
+            except Exception: pass
+        VAPID_PUB = b64u(VAPID_PRIV.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint))
+    except Exception: PUSH_OK = False
+PUSH_HOTES = ("fcm.googleapis.com", "push.services.mozilla.com", "push.apple.com", "notify.windows.com")
+
+def push_hote_ok(url):
+    try: p = urllib.parse.urlparse(url)
+    except Exception: return False
+    h = (p.hostname or "").lower()
+    if p.scheme == "https" and any(h == x or h.endswith("." + x) for x in PUSH_HOTES): return True
+    t = os.environ.get("PUSH_HOTE_TEST", "")  # uniquement pour les tests
+    return bool(t) and h == t
+
+def push_chiffrer(p256dh, auth, data):
+    ua_pub, sec = b64d(p256dh), b64d(auth)
+    ua_key = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), ua_pub)
+    as_priv = ec.generate_private_key(ec.SECP256R1())
+    as_pub = as_priv.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+    ikm = HKDF(hashes.SHA256(), 32, sec, b"WebPush: info\0" + ua_pub + as_pub).derive(as_priv.exchange(ec.ECDH(), ua_key))
+    salt = os.urandom(16)
+    cek = HKDF(hashes.SHA256(), 16, salt, b"Content-Encoding: aes128gcm\0").derive(ikm)
+    nonce = HKDF(hashes.SHA256(), 12, salt, b"Content-Encoding: nonce\0").derive(ikm)
+    return salt + (4096).to_bytes(4, "big") + bytes([len(as_pub)]) + as_pub + AESGCM(cek).encrypt(nonce, data + b"\x02", None)
+
+def push_jwt(endpoint):
+    p = urllib.parse.urlparse(endpoint)
+    h = b64u(json.dumps({"typ": "JWT", "alg": "ES256"}, separators=(",", ":")).encode())
+    c = b64u(json.dumps({"aud": p.scheme + "://" + p.netloc, "exp": int(time.time()) + 12 * 3600, "sub": VAPID_SUB}, separators=(",", ":")).encode())
+    r, s2 = decode_dss_signature(VAPID_PRIV.sign((h + "." + c).encode(), ec.ECDSA(hashes.SHA256())))
+    return h + "." + c + "." + b64u(r.to_bytes(32, "big") + s2.to_bytes(32, "big"))
+
+class _SansRedirection(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k): return None  # jamais de redirection : on n'envoie que vers le service de notification autorisé
+_OUV_PUSH = urllib.request.build_opener(_SansRedirection())
+def _ouvrir_push(req): return _OUV_PUSH.open(req, timeout=10).read()
+
+def push_un(abo, charge):
+    endpoint, p256dh, auth = abo
+    if not push_hote_ok(endpoint): sql("delete from push_abos where endpoint=?", (endpoint,)); return
+    try:
+        req = urllib.request.Request(endpoint, data=push_chiffrer(p256dh, auth, charge), method="POST", headers={"Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", "TTL": "86400", "Urgency": "normal", "Authorization": "vapid t=%s, k=%s" % (push_jwt(endpoint), VAPID_PUB)})
+        _ouvrir_push(req)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403, 404, 410): sql("delete from push_abos where endpoint=?", (endpoint,))  # abonnement périmé ou clé changée
+    except Exception: pass
+
+def push_seul(uids, titre, texte, url="/#chat"):
+    """Notification du téléphone uniquement (en arrière-plan)."""
+    if not PUSH_OK or not uids: return
+    def go():
+        try:
+            ids = list({int(x) for x in uids})[:3000]
+            charge = json.dumps({"t": str(titre)[:80], "b": str(texte)[:160], "u": url}, ensure_ascii=False).encode("utf8")
+            abos = []
+            for i in range(0, len(ids), 400):
+                ch = ids[i:i + 400]
+                abos += sql("select a.endpoint,a.p256dh,a.auth from push_abos a join users u on u.id=a.uid where a.uid in (%s) and coalesce(u.bloque,0)=0" % ",".join("?" * len(ch)), ch).fetchall()
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=8) as ex: list(ex.map(lambda a: push_un(a, charge), abos[:4000]))
+        except Exception: pass
+    threading.Thread(target=go, daemon=True).start()
+
+def notifier(uids, titre, texte, url="/#chat", genre="info"):
+    """Cloche 🔔 (toujours) + notification du téléphone (si autorisée), à ces comptes. Ne bloque jamais l'action de l'enseignant."""
+    try:
+        ids0 = sorted({int(x) for x in uids})[:5000]
+        if ids0:
+            now0 = time.time()
+            with VERROU:
+                DB.executemany("insert into notifs(t,uid,type,titre,texte) values(?,?,?,?,?)", [(now0, i, genre, str(titre)[:120], str(texte)[:700]) for i in ids0]); DB.commit()
+    except Exception: pass
+    push_seul(uids, titre, texte, url)
+
+def notifs_de(u, liste=True):
+    """Cloche : messages personnels + messages pour tous / pour son groupe, depuis l'inscription."""
+    row = sql("select notif_vu, cree from users where id=?", (u[0],)).fetchone()
+    vu = row[0] or 0 if row else 0
+    try: debut = datetime.datetime.strptime(row[1], "%Y-%m-%d %H:%M:%S").replace(tzinfo=datetime.timezone.utc).timestamp() if row and row[1] else 0
+    except Exception: debut = 0
+    cond = "(uid=? or (uid=0 and (role='' or role=?))) and t>=?"
+    par = (u[0], u[1], debut)
+    n = sql("select count(*) from notifs where " + cond + " and t>?", par + (vu,)).fetchone()[0]
+    if not liste: return n, []
+    L = [{"id": r[0], "t": r[1], "type": r[2], "titre": r[3], "texte": r[4], "neuf": r[1] > vu} for r in sql("select id,t,type,titre,texte from notifs where " + cond + " order by t desc, id desc limit 40", par).fetchall()]
+    return n, L
+
+def cibles_classe(cid, parents=True):
+    el = [r[0] for r in sql("select uid from classe_eleves where cid=?", (cid,)).fetchall()]
+    ps = [r[0] for r in sql("select parent from liens where statut='accepte' and enfant in (%s)" % ",".join("?" * len(el)), el).fetchall()] if (parents and el) else []
+    return el + ps
+
+def diffuser_global(titre, texte, role="", genre="nouveaute"):
+    """Message pour tous (ou un groupe) : une seule ligne dans la cloche + notification aux téléphones abonnés."""
+    role = role if role in ("eleve", "enseignant", "parent", "visiteur") else ""
+    try: sql("insert into notifs(t,uid,role,type,titre,texte) values(?,0,?,?,?,?)", (time.time(), role, genre, str(titre)[:120], str(texte)[:700]))
+    except Exception: pass
+    push_seul(uids_abonnes(role), titre, texte)
+
+def uids_abonnes(role=""):
+    q = "select distinct a.uid from push_abos a join users u on u.id=a.uid where coalesce(u.bloque,0)=0"
+    if role in ("eleve", "enseignant", "parent", "visiteur"): return [r[0] for r in sql(q + " and u.role=?", (role,)).fetchall()]
+    return [r[0] for r in sql(q).fetchall()]
+
+def rappels_cours():
+    """Rappel 15 minutes avant un cours programmé : élèves, parents et enseignant, une seule fois par cours."""
+    try:
+        now = time.time()
+        for d in sql("select d.id,d.cid,d.titre,d.prevu,c.nom,c.prof from cours_direct d join classes c on c.id=d.cid where d.fin=0 and d.prevu>0 and d.rappel=0 and d.prevu<=? and d.prevu>?", (now + 900, now - 300)).fetchall():
+            if not sql("update cours_direct set rappel=? where id=? and rappel=0", (now, d[0])).rowcount: continue
+            h = datetime.datetime.utcfromtimestamp(d[3]); m = max(0, int(round((d[3] - now) / 60)))
+            quand = "dans %d minute%s" % (m, "s" if m > 1 else "") if m > 0 else "maintenant"
+            txt = ((d[2] + " – ") if d[2] else "") + "le cours commence %s (%02dh%02d). Ouvre Jetson AI pour rejoindre." % (quand, h.hour, h.minute)
+            notifier(cibles_classe(d[1]) + ([d[5]] if d[5] else []), "Rappel : cours " + (d[4] or ""), txt, genre="cours")
+    except Exception: pass
+
+def boucle_rappels():
+    while True:
+        time.sleep(30); rappels_cours()
+
+def diffuser_nouveaute():
+    """À chaque mise à jour : si le fichier nouveaute.json a un nouvel « id », tout le monde reçoit une notification (une seule fois)."""
+    try:
+        f = ICI / "nouveaute.json"
+        if not f.exists(): return
+        j = json.loads(f.read_text(encoding="utf8")); nid = str(j.get("id", ""))[:40]
+        DB.execute("create table if not exists push_etat(cle text primary key, val text)")
+        r = sql("select val from push_etat where cle='nouveaute'").fetchone()
+        if not nid or (r and r[0] == nid): return
+        sql("insert into push_etat(cle,val) values('nouveaute',?) on conflict(cle) do update set val=excluded.val", (nid,))
+        diffuser_global(j.get("titre", "Jetson AI"), j.get("texte", "Il y a du nouveau dans Jetson AI."))
+    except Exception: pass
+
+def push_abonner(u, c):
+    if not PUSH_OK: return 503, {"error": "Les notifications ne sont pas disponibles sur ce serveur."}
+    ep, k1, k2 = str(c.get("endpoint", ""))[:600], str(c.get("p256dh", ""))[:200], str(c.get("auth", ""))[:60]
+    if not push_hote_ok(ep) or not k1 or not k2: return 400, {"error": "Abonnement invalide."}
+    try:
+        if len(b64d(k1)) != 65 or len(b64d(k2)) < 8: return 400, {"error": "Abonnement invalide."}
+    except Exception: return 400, {"error": "Abonnement invalide."}
+    sql("insert into push_abos(endpoint,uid,p256dh,auth,cree) values(?,?,?,?,?) on conflict(endpoint) do update set uid=excluded.uid,p256dh=excluded.p256dh,auth=excluded.auth,cree=excluded.cree", (ep, u[0], k1, k2, time.time()))
+    sql("delete from push_abos where uid=? and endpoint not in (select endpoint from push_abos where uid=? order by cree desc limit 5)", (u[0], u[0]))
+    return 200, {"ok": True}
+
 SW = """const V='jetson-v1';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['/','/manifest.webmanifest','/icon-192.png'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/fond.mp4')return;
-e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r).then(m=>m||caches.match('/'))))});"""
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/fond.mp4'||u.pathname.startsWith('/nv-')||u.pathname.startsWith('/formation/'))return;
+e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r).then(m=>m||caches.match('/'))))});
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}e.waitUntil(self.registration.showNotification(d.t||'Jetson AI',{body:d.b||'',icon:'/icon-192.png',badge:'/icon-192.png',lang:'fr',data:{u:d.u||'/#chat'}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.u)||'/#chat';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c)return c.focus()}return clients.openWindow(u)}))});"""
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; "
        "img-src 'self' data: blob:; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
@@ -1530,7 +2072,11 @@ class H(BaseHTTPRequestHandler):
     def session(self):
         t = self.jeton()
         if not t: return None
-        return sql("select u.* from sessions s join users u on u.id=s.uid where s.token=? and s.cree>?", (t, time.time() - 2592000)).fetchone()
+        r = sql("select u.* from sessions s join users u on u.id=s.uid where s.token=? and s.cree>?", (t, time.time() - 2592000)).fetchone()
+        if not r: return None
+        if len(r) > 13 and r[13]: return None  # compte bloqué par l'administrateur
+        if len(r) > 12 and time.time() - (r[12] or 0) > 30: marquer_vu(r[0])  # présence : « en ligne » = actif dans les 5 dernières minutes
+        return r
     def contexte_u(self, c, u):
         if u[1] == "enseignant":
             niv, prof = profil_prof(u, c); return niv, prof
@@ -1555,7 +2101,7 @@ class H(BaseHTTPRequestHandler):
                 propre = net(brut[:sure])
                 if len(propre) > emis: ecrire({"t": propre[emis:]}); emis = len(propre)
             texte, sources = terminer(brut, ctx)
-            ecrire({"fin": True, "texte": texte, "sources": sources, "images": ctx.get("images", []), "videos": ctx.get("videos", [])})
+            ecrire({"fin": True, "texte": texte, "sources": sources, "images": ctx.get("images", []), "videos": ctx.get("videos", []), "matiere_suggeree": ctx.get("mat_sug", "")})
         except (BrokenPipeError, ConnectionResetError):
             return
         except urllib.error.HTTPError as e:
@@ -1583,6 +2129,9 @@ class H(BaseHTTPRequestHandler):
             return self.envoyer(403, {"error": "refusé"})
         f = ICI / "jetson-ai.html"
         if p in ("/", "/jetson-ai.html") and f.exists(): self.envoyer(200, f.read_bytes(), "text/html; charset=utf-8")
+        elif p == "/api/ping":
+            u = self.session()
+            self.envoyer(200, {"ok": True, "n": notifs_de(u, False)[0]}) if u else self.envoyer(401, {"error": "non connecté"})
         elif p == "/api/me":
             u = self.session()
             if u: self.envoyer(200, {"user": utilisateur(u)})
@@ -1594,7 +2143,7 @@ class H(BaseHTTPRequestHandler):
             elif p == "/api/profil": self.envoyer(200, profil_complet(u))
             elif p == "/api/defi": self.envoyer(200, defi_du_jour(u[0], u[6]))
             else: self.envoyer(200, {"notions": [r[0] for r in sql("select titre from notions where uid=? and due<=? order by due limit 5", (u[0], time.strftime("%Y-%m-%d"))).fetchall()]})
-        elif p in ("/fond.mp4", "/fond.jpg"):
+        elif p in ("/fond.mp4", "/fond.jpg") or re.fullmatch(r"/nv-[a-z]{2,20}\.(mp4|jpg)", p) or re.fullmatch(r"/formation/[A-Za-z0-9-]{2,60}\.mp4", p):
             f = ICI / p[1:]
             if not f.exists(): return self.envoyer(404, {"error": "introuvable"})
             tot = f.stat().st_size; deb, fin, code = 0, tot - 1, 200
@@ -1615,11 +2164,33 @@ class H(BaseHTTPRequestHandler):
         elif p.startswith("/api/img/"):
             if not self.session(): return self.envoyer(401, {"error": "non connecté"})
             num = p[9:]
-            f = ICI / "images" / ("%05d.jpg" % int(num)) if num.isdigit() and int(num) < 100000 else None
+            im = IMG_PAR_ID.get(int(num)) if num.isdigit() and int(num) < 100000 else None
+            f = ICI / "images" / re.sub(r"[^A-Za-z0-9_.-]", "", im["fichier"]) if im else None
             if not f or not f.exists(): return self.envoyer(404, {"error": "introuvable"})
             b = f.read_bytes()
             self.send_response(200); self.send_header("Content-Type", "image/jpeg"); self.send_header("Content-Length", str(len(b)))
             self.send_header("X-Content-Type-Options", "nosniff"); self.send_header("Cache-Control", "private, max-age=86400"); self.end_headers(); self.wfile.write(b)
+        elif p == "/api/devoirs":
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "non connecté"})
+            self.envoyer(200, devoirs_de(u))
+        elif re.fullmatch(r"/api/devoir/[0-9]{1,9}\.pdf", p):
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "Session expirée : reconnecte-toi."})
+            x = pdf_devoir(u, int(p[12:-4]))
+            if not x: return self.envoyer(404, {"error": "introuvable"})
+            nom = re.sub(r"[^A-Za-z0-9._-]+", "-", x[0]).strip("-")[:60] or "devoir"
+            self.send_response(200); self.send_header("Content-Type", "application/pdf"); self.send_header("Content-Length", str(len(x[1])))
+            self.send_header("Content-Disposition", 'inline; filename="%s.pdf"' % nom); self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", "private, max-age=3600"); self.end_headers(); self.wfile.write(x[1])
+        elif p == "/api/annonces":
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "non connecté"})
+            self.envoyer(200, annonces_de(u))
+        elif p == "/api/cours":
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "non connecté"})
+            self.envoyer(200, cours_en_cours(u))
         elif p in ("/api/classes", "/api/classe/bilan", "/api/classe/avancement", "/api/rattrapages") or p.startswith("/api/rattrapage/"):
             u = self.session()
             if not u: return self.envoyer(401, {"error": "non connecté"})
@@ -1645,6 +2216,7 @@ class H(BaseHTTPRequestHandler):
         elif p == "/manifest.webmanifest": self.envoyer(200, json.dumps(MANIFEST).encode(), "application/manifest+json")
         elif p == "/sw.js": self.envoyer(200, SW.encode(), "application/javascript; charset=utf-8")
         elif p == "/logo-anime-texte.svg" and (ICI / "logo-anime-texte.svg").exists(): self.envoyer(200, (ICI / "logo-anime-texte.svg").read_bytes(), "image/svg+xml")
+        elif p == "/logo-anime-splash.svg" and (ICI / "logo-anime-splash.svg").exists(): self.envoyer(200, (ICI / "logo-anime-splash.svg").read_bytes(), "image/svg+xml")
         elif p == "/logo-anime.svg" and (ICI / "logo-anime.svg").exists(): self.envoyer(200, (ICI / "logo-anime.svg").read_bytes(), "image/svg+xml")
         elif p in ("/icon-192.png", "/icon-512.png") and (ICI / p[1:]).exists(): self.envoyer(200, (ICI / p[1:]).read_bytes(), "image/png")
         elif p == "/api/videos":
@@ -1655,6 +2227,13 @@ class H(BaseHTTPRequestHandler):
             L = [v for v in VIDEOS if (not mat or fold(mat) == fold(v["matiere"])) and (not niv or fold(niv) == fold(v["niveau"]))]
             if txt: L = videos_pour(txt, niv, mat, 20) or [v for v in L if fold(txt) in fold(v["lecon"] + v["titre"])]
             self.envoyer(200, {"videos": L[:60], "matieres": sorted({v["matiere"] for v in VIDEOS})})
+        elif p == "/api/notifs":
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "non connecté"})
+            n, L = notifs_de(u); self.envoyer(200, {"n": n, "liste": L})
+        elif p == "/api/push/cle":
+            if not self.session(): return self.envoyer(401, {"error": "non connecté"})
+            self.envoyer(200, {"actif": bool(PUSH_OK and VAPID_PUB), "cle": VAPID_PUB})
         elif p in ("/api/parent/enfants", "/api/parent/resume", "/api/eleve/demandes"):
             u = self.session()
             if not u: return self.envoyer(401, {"error": "non connecté"})
@@ -1751,11 +2330,43 @@ class H(BaseHTTPRequestHandler):
                 r = classe_de(u, c.get("cid"))
                 if not r: return self.envoyer(404, {"error": "Classe introuvable."})
                 if p == "/api/classe/supprimer":
-                    for t in ("classe_eleves", "rattrapages", "avancement"): sql("delete from %s where cid=?" % t, (r[0],))
+                    sql("delete from presence_cours where did in (select id from cours_direct where cid=?)", (r[0],))
+                    for d in sql("select id from devoirs where cid=?", (r[0],)).fetchall():
+                        try: (DATA / "devoirs" / ("%d.pdf" % d[0])).unlink()
+                        except Exception: pass
+                    for t in ("classe_eleves", "rattrapages", "avancement", "cours_direct", "annonces", "devoirs"): sql("delete from %s where cid=?" % t, (r[0],))
                     sql("delete from classes where id=?", (r[0],))
                 else:
                     sql("delete from classe_eleves where cid=? and uid=?", (r[0], ent(c.get("uid"))))
                 self.envoyer(200, {"ok": True})
+        elif p == "/api/notifs/lu":
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "Session expirée : reconnecte-toi."})
+            sql("update users set notif_vu=? where id=?", (time.time(), u[0])); self.envoyer(200, {"ok": True})
+        elif p in ("/api/push/abonner", "/api/push/retirer"):
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "Session expirée : reconnecte-toi."})
+            if p == "/api/push/retirer": sql("delete from push_abos where endpoint=? and uid=?", (str(c.get("endpoint", ""))[:600], u[0])); return self.envoyer(200, {"ok": True})
+            code, rep = push_abonner(u, c); return self.envoyer(code, rep)
+        elif p in ("/api/devoir/creer", "/api/devoir/supprimer"):
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "Session expirée : reconnecte-toi."})
+            if u[1] != "enseignant": return self.envoyer(403, {"error": "Réservé aux enseignants."})
+            if p == "/api/devoir/creer": code, rep = creer_devoir(u, c)
+            else: code, rep = supprimer_devoir(u, ent(c.get("id")))
+            self.envoyer(code, rep)
+        elif p in ("/api/annonce/creer", "/api/annonce/supprimer", "/api/cours/rejoint"):
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "Session expirée : reconnecte-toi."})
+            if p == "/api/cours/rejoint": code, rep = rejoint_cours(u, c); return self.envoyer(code, rep)
+            if u[1] != "enseignant": return self.envoyer(403, {"error": "Réservé aux enseignants."})
+            if p == "/api/annonce/creer": code, rep = creer_annonce(u, c); return self.envoyer(code, rep)
+            sql("delete from annonces where id=? and cid in (select id from classes where prof=?)", (ent(c.get("id")), u[0])); self.envoyer(200, {"ok": True})
+        elif p in ("/api/cours/lancer", "/api/cours/terminer"):
+            u = self.session()
+            if not u: return self.envoyer(401, {"error": "Session expirée : reconnecte-toi."})
+            if u[1] != "enseignant": return self.envoyer(403, {"error": "Réservé aux enseignants."})
+            code, rep = lancer_cours(u, c) if p.endswith("lancer") else terminer_cours(u, c); self.envoyer(code, rep)
         elif p in ("/api/expose/save", "/api/expose/supprimer", "/api/expose/ia"):
             u = self.session()
             if not u: return self.envoyer(401, {"error": "Session expirée : reconnecte-toi."})
@@ -1774,6 +2385,7 @@ class H(BaseHTTPRequestHandler):
                 if sql("select count(*) from exposes where uid=?", (u[0],)).fetchone()[0] >= 50: return self.envoyer(400, {"error": "Tu as déjà 50 exposés : supprime-en un."})
                 eid = sql("insert into exposes(uid, titre, data) values(?,?,?)", (u[0], titre, blob)).lastrowid
             self.envoyer(200, {"ok": True, "id": eid, "titre": titre})
+        elif p == "/api/admin/api": code, rep = admin_api(c, self.ip()); self.envoyer(code, rep)
         elif p == "/api/admin/stats": code, rep = stats_admin(c, self.ip()); self.envoyer(code, rep)
         elif p == "/api/admin/codes-prof": code, rep = codes_prof_admin(c, self.ip()); self.envoyer(code, rep)
         elif p == "/api/admin/reinit": code, rep = reinit_pin(c, self.ip()); self.envoyer(code, rep)
@@ -1826,6 +2438,8 @@ if __name__ == "__main__":
     print("Jetson AI démarre sur le port %d." % PORT)
     try:
         serveur = ThreadingHTTPServer((hote, PORT), H)
+        _t = threading.Timer(20, diffuser_nouveaute); _t.daemon = True; _t.start()
+        threading.Thread(target=boucle_rappels, daemon=True).start()
     except OSError as e:
         sys.exit("Impossible d'ouvrir le port %d (%s). Ferme l'ancienne fenêtre noire de Jetson AI, ou relance l'ordinateur, puis réessaie." % (PORT, e))
     if not heberge:
