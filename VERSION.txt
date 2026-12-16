@@ -95,3 +95,131 @@ V17 - Message quand l'IA ne répond pas (14/12/2026)
 V18 - Formation en vidéo dans l'application (14/12/2026)
 - Nouveau bouton « Formation en vidéo » dans le menu : la formation complète (16 min) et 46 courtes vidéos classées (élève, parent, enseignant, nouveautés), sous-titrées, lisibles dans l'application.
 - Les vidéos sont dans le dossier « formation/ » (16 Mo). Nouveautés : entrée n°15 ; notification à tous.
+
+V19 - Crédits et paiement par transfert (14/12/2026)
+- Chaque question coûte des crédits (1 ; 3 pour sujet, examen, correction, fiche, plan, quiz). Solde 🪙 en haut de l'écran et bouton « Mes crédits ».
+- Recharge : pack + Orange/MTN/Moov/Wave, envoi de l'argent, collage de l'ID de la transaction. Validation automatique par lecture du SMS (téléphone Android -> /api/sms), ou à la main dans l'admin.
+- Page admin « Paiements et crédits » : numéros, packs, crédits offerts, coûts, paiements en attente, offrir des crédits, code secret du téléphone.
+- Désactivé par défaut (« Activer les crédits » dans l'admin). Voir LIRE-MOI-PAIEMENT.txt. Nouveautés : entrée n°16.
+
+V20 - Paiement sécurisé (14/12/2026)
+- Un SMS n'est accepté que s'il vient de l'opérateur (nom d'expéditeur réglable), de l'opérateur choisi, qu'il parle d'argent reçu et contient un ID et un montant.
+- ID introuvable après 8 minutes : paiement refusé, nouvel essai possible. Option « je confirme chaque paiement moi-même ».
+- Admin : liste des SMS reçus (acceptés/refusés), « Valider quand même », champ « nom de l'expéditeur ».
+
+V21 - Français Terminale : méthodologie, œuvres et sujets du BAC (14/12/2026)
+- 324 extraits classés par partie : résumé de texte, commentaire composé, dissertation (règles, cas pratiques corrigés, sujets d'auto-évaluation), notions de littérature, versification, figures de style, tonalités, connecteurs, mouvements littéraires.
+- 51 œuvres (romans, recueils de poèmes, pièces de théâtre, africains et français) : une fiche par œuvre (thèmes, résumé, commentaire), plus les listes par genre et 8 fiches auteurs.
+- Sujets du BAC 2005 à 2014 (+ Niger 2014) découpés par épreuve (résumé, commentaire, dissertation) avec corrigés pour 9 examens.
+
+V22 - Logos des moyens de paiement (14/12/2026)
+- Orange Money, MTN MoMo, Moov Money et Wave : leur logo s'affiche sur les boutons de l'écran « Mes crédits » et dans l'étape « Envoie l'argent ».
+
+V23 - Numéros de paiement (14/12/2026)
+- MTN Mobile Money et Wave sont déjà remplis avec les numéros de la responsable. Orange Money et Moov Money restent masqués tant qu'aucun numéro n'est saisi dans l'admin.
+
+V24 - Titre de la page d'accueil corrigé (14/12/2026)
+- « Réussir à l'école avec une IA qui connaît ton programme » (infinitif) à la place de « Réussis ».
+
+V25 - Admin : filtre « En ligne maintenant » (14/12/2026)
+- Page Utilisateurs : nouveau menu « Tous / En ligne maintenant » qui s'ajoute aux autres filtres (profil, région, classe, recherche). La colonne État existait déjà.
+
+V26 - Admin : point vert / rouge en temps réel (14/12/2026)
+- Page Utilisateurs : colonne État avec un point vert « En ligne » ou un point rouge « Hors ligne » ; la liste se met à jour toute seule toutes les 20 secondes.
+
+V27 - Barre de saisie sur une seule ligne (14/12/2026)
+- En bas : un bouton « + » (photo et niveau d'effort), la zone de texte, le micro, puis le bouton de conversation vocale. Dès qu'on écrit, la flèche orange « Envoyer » remplace la conversation vocale.
+- La ligne « Effort » sous la barre est supprimée : elle est dans le menu « + ».
+
+V28 - Haut de l'écran du chat compact sur téléphone (14/12/2026)
+- Une seule ligne : bouton ☰ (conversations), cloche, et bouton « Mode : … ». Le bouton Mode ouvre la liste des modes (Comprendre, M'entraîner, Corriger ma copie, Examen blanc, etc.) avec une phrase qui explique chacun, puis « Français simple » et la matière.
+- Sur ordinateur, l'affichage ne change pas.
+
+V29 - Les dix propositions appliquées (14/12/2026)
+- Connexions : le serveur accepte jusqu'à 128 connexions en attente (avant : 5), pour une salle entière qui se connecte en même temps.
+- Prix de départ : 500 F = 25 crédits, 1 000 F = 55, 2 000 F = 120 ; crédits offerts : 10 (élèves, parents, visiteurs) et 25 (enseignants). Modifiables dans l'admin.
+- Mode démonstration (admin > Paiements) : tout est gratuit pour tout le monde.
+- Admin > Paiements : tableau « Argent » (encaissé, dépense estimée de Claude, Render, reste).
+- Alerte rouge dans l'admin si le solde Claude est épuisé ; les élèves voient seulement « momentanément indisponible ».
+- Méthode : fiches « travail au brouillon », « étapes de la dissertation » et un exemple complet corrigé (sujet Senghor) ; règle de méthode pour résumé, commentaire et dissertation.
+- Nouveau mode « Dissertation guidée » (2nde, 1ère, Terminale).
+- Questions d'exemple sur la dissertation pour les Terminale ; message d'aide pour iPhone (ajouter à l'écran d'accueil).
+
+V30 - Plus de 150 personnes en même temps (14/12/2026)
+- Wifi partagé : les limites par adresse sont relevées (inscriptions 600 par heure, connexions 600 par 10 minutes, questions 1 500 par minute). Avant, seules 15 personnes pouvaient s'inscrire par heure depuis la même salle. Le blocage du compte après 5 mauvais codes reste.
+- Claude surchargé : si Claude répond « trop de demandes », tout le monde patiente ensemble puis réessaie (jusqu'à 5 fois) ; après 2 échecs, le modèle rapide prend le relais.
+- Correction d'un défaut : avec beaucoup de monde en même temps, quelques élèves recevaient « Session expirée » à tort.
+- Recherche dans les cours : les questions identiques ne refont pas le calcul.
+- Page d'accueil compressée (730 Ko devient environ 430 Ko) et gardée par le téléphone.
+- Test avec une fausse IA : 590 élèves qui posent une question au même moment, toutes réussies, mémoire 233 Mo.
+
+V31 – 2026-12-15 – Mémoire et connaissances validées. (1) Mémoire privée de chaque utilisateur : Jetson AI note les sujets travaillés, les difficultés (« je n'ai pas compris… ») et ce que l'élève demande de retenir (« retiens que… ») ; aucun texte de conversation n'est gardé, aucun appel IA en plus (pas de coût). Bouton « Ma mémoire » : voir, effacer, ajouter, désactiver. Les notes sont données à l'IA comme des données, jamais comme des consignes. (2) Connaissances validées : les enseignants proposent une information (bouton « Informations pour les cours »), l'administratrice la relit, la corrige et la valide dans « Connaissances » ; une réponse signalée peut aussi devenir une correction. Une information validée passe avant les extraits de cours et apparaît dans les sources. Nouvelles tables : memoire, memoire_off, savoirs. Fichiers modifiés : jetson_server.py, jetson-ai.html, admin.html.
+
+V32 – 2026-12-15 – (2) Questions sur un auteur : la « Fiche auteur » passe en premier (même si le nom est écrit autrement : Amadou/Ahmadou), puis les cours, puis les sujets d'examen. (5) Sauvegarde : copie complète de la base chaque jour (7 gardées dans data/sauvegardes) ; page « Sauvegarde » dans l'administration avec « Télécharger tout » (zip : base, listes Excel des utilisateurs, paiements et connaissances, clés du serveur, devoirs). (10) Sécurité avant GoBuster : le serveur ne dit plus quelle version il utilise ; une demande venant d'un autre site (en-tête Origin différent) est refusée et notée dans le journal ; contrôles faits sans faille trouvée : aucun fichier interne accessible (code, clés, base, corpus), blocage des essais de codes faux, injections SQL, texte piégé dans les noms, corps énorme, méthodes inutiles. Fichiers modifiés : jetson_server.py, admin.html, VERSION.txt.
+
+V33 - Exposé « agent » (15/12/2026)
+- L'atelier d'exposé lit les pages d'un roman : l'élève ou le visiteur joint des photos ou des captures (bouton 📎, « Pages du livre »), l'IA recopie le texte (titre et auteur du livre trouvés seuls), le texte lu peut être corrigé.
+- Le plan et chaque partie sont écrits en s'appuyant sur ces pages (pages citées, rien d'inventé).
+- Liste d'étapes qui avance à l'écran : lecture des pages, de la demande, plan, rédaction, page de garde, mise en page.
+- Le titre du livre apparaît sur la page de garde.
+- Jusqu'à 9 photos par envoi (3 pages lues par appel). Les pages lues sont enregistrées avec l'exposé.
+
+V34 - Banque d'images des exposés (15/12/2026)
+- 208 images extraites des exposés des élèves (SVT, Physique-Chimie, Histoire-Géographie, Philosophie, Arts plastiques, Informatique, EDHC, Français, Anglais, EPS) et ajoutées à la banque d'images, avec thème et matière. Logos, armoiries, pages de garde (noms d'élèves), captures d'écran et photos de personnes vivantes écartés.
+- Ces images ne servent que dans l'atelier d'exposé (jamais dans les réponses du chat).
+- L'agent d'exposé cherche et insère tout seul les images dans le texte (nouvelle étape « Images dans le texte »). La source est indiquée sous chaque image (« Banque d'exposés – matière – thème »).
+
+V35 - Modèles de pages de garde et logos d'écoles (15/12/2026)
+- 56 modèles de page de garde (illustration + thème, par matière) repris des exposés 2025-2026, SANS aucun nom d'élève ni de professeur.
+- 5 logos d'écoles de Grand-Lahou (Lycée Moderne Arsène Assoan Usher, LYMAAU, Collège Privé Euphrate, Cours Secondaire Entente, Collège Privé Beth-Anan).
+- Atelier d'exposé : boutons « Modèles de page de garde » et « Logo de l'école » ; le modèle choisi se place sur la page de garde, l'agent remplit ensuite le reste. Ces images ne servent jamais dans le chat.
+
+V36 - Test avec la vraie IA et corrections (15/12/2026)
+- Test réel : 60 questions (6e à Terminale : maths, physique, SVT, français, histoire-géo, anglais, modes quiz/fiche/examen/plan/dissertation, sécurité, hors-sujet), flux de réponse, carte mentale, défi, mémoire, exposé (extraire, plan, texte, lecture de page), enseignant (fiche, sujet, assistant, bulletin) et parent (lien enfant, aide). Tous les calculs étaient justes.
+- Correction : l'IA ne dit plus « extraits fournis », « figures jointes », « images que tu as envoyées » (consigne + filtre automatique dans la réponse, sauf pour l'enseignant).
+- Correction : la détection « l'élève veut une image » était trop large (mots comme formule, voir, plan, document, tableau) : des figures inutiles étaient jointes et l'IA en parlait. Elle ne réagit plus qu'à image, schéma, carte, courbe, figure, dessin, photo, « montre-moi »…
+- Correction : un exemple chiffré ne contient plus de phrase d'hésitation, et la figure doit reprendre les mêmes mesures que l'exemple (cas du théorème de Thalès).
+- Fiche de leçon (enseignant) : l'IA ne commente plus le choix des figures.
+- Administration > « Questions sans cours » : les questions pour lesquelles aucun cours n'a été trouvé, comptées et classées (les plus fréquentes en haut), avec « Traité ». Sert à savoir quels cours ajouter en priorité.
+
+V37 - Agent IA « Ultime » (15/12/2026)
+- Nouveau mode « 🏆 Agent IA (Ultime) » pour les élèves : un agent en 3 étapes (1/3 il cherche et étudie la leçon, 2/3 il rédige uniquement à partir de la leçon, 3/3 il relit et corrige avec la leçon). L'élève voit l'étape en cours. Réponse en 5 parties : réponse directe, explication pas à pas, exemple de la leçon, à retenir, question de contrôle.
+- Réservé au pack Ultime : le plus grand pack (2 000 F), valable 30 jours après le paiement validé (automatique ou à la main). Sans lui, l'élève voit « L'Agent IA fait partie du pack Ultime » et le panneau des crédits s'ouvre. Crédits désactivés ou mode démonstration : l'Agent est ouvert à tous.
+- Si la leçon n'est pas dans Jetson AI, l'Agent le dit, n'invente rien, ne retire aucun crédit et la question va dans Administration > Questions sans cours. Coût : 3 crédits par réponse réussie.
+- Administration > Paiements et crédits : « Offrir l'Agent IA (pack Ultime) » à un compte pour un nombre de jours (0 = retirer).
+- Correction de la recherche dans les cours : des mots comme « étape », « tout », « complet », « détail », « reprends » faisaient trouver de mauvaises leçons (« Explique-moi la leçon sur les fractions, étape par étape » donnait la germination). Ils sont ignorés.
+- Panneau des crédits : le pack de 2 000 F porte la mention « 🏆 Ultime » ; une ligne indique la date de fin quand le pack est actif.
+
+V38 - Corrections de sécurité après un vrai test d'attaque (15/12/2026)
+- Correction grave : déposer un devoir (enseignant) bloquait le serveur pour toujours (un verrou s'attendait lui-même) ; aucun devoir ne pouvait être déposé et le serveur pouvait finir par se bloquer pour tout le monde. Corrigé et retesté : le dépôt de devoir répond maintenant immédiatement.
+- Les compteurs qui bloquent les mauvais essais (code admin, codes professeur, inscriptions, connexions) sont maintenant gardés dans la base de données au lieu de la mémoire : un blocage résiste maintenant à un redémarrage du serveur (avant, redémarrer effaçait tous les blocages en cours).
+- Testé en conditions réelles sur une copie locale : deux élèves, deux enseignants, une classe, un devoir : aucun ne peut voir ou modifier les données de l'autre. Tentative de lire les fichiers du serveur par ../ : refusée. Cookie de connexion inventé au hasard : refusé. Texte avec <script> dans un nom : affiché sans s'exécuter.
+- Laissé tel quel (déjà suffisant, ou trop lourd à changer sans risque) : le code secret à 4-6 chiffres (déjà protégé par le blocage après 5 erreurs, maintenant permanent) ; la page d'administration n'a pas de double vérification (code seul) ; la variable TRUST_PROXY à vérifier sur Render pour que les blocages par adresse visent la bonne personne.
+
+V39 - Les 15 points restants de la checklist "avant de lancer un site" (15/12/2026)
+- Nouvelle page « Politique de confidentialité » (/politique-confidentialite) : explique simplement quelles informations sont gardées (nom, classe/matricule ou téléphone, code secret jamais en clair), pourquoi, et que rien n'est vendu ni utilisé pour de la publicité. Lien ajouté en bas de la page d'accueil.
+- Nouvelle page « Conditions générales d'utilisation » (/cgu) : bon usage, compte et code secret, crédits et packs payants, limite de responsabilité. Lien ajouté en bas de la page d'accueil.
+- HTTPS forcé par l'application elle-même en plus de Render (redirection automatique + en-tête Strict-Transport-Security), au cas où.
+- Titre + description ajoutés pour les moteurs de recherche, et une image d'aperçu (Open Graph) quand le lien Jetson AI est partagé sur WhatsApp, Facebook, etc.
+- sitemap.xml et robots.txt ajoutés (adresse du site réglable avec la variable SITE_URL si elle change un jour).
+- Les 3 images sans texte alternatif (dans les documents Word générés) en ont maintenant un.
+- Vraie page « Page introuvable » stylée (au lieu d'un message technique) pour toute adresse qui n'existe pas sur le site.
+- Vérification des liens internes de l'application : aucun lien cassé trouvé.
+- Contraste des couleurs vérifié : les titres et petits textes en orange étaient difficiles à lire sur le fond clair (testé : 2,4 sur 7 recommandé) ; une nuance d'orange plus foncée est maintenant utilisée pour le texte (uniquement le texte : les boutons, déjà bien lisibles, n'ont pas changé).
+- Vérifié et déjà en place, rien à changer : formulaires validés (inscription/connexion), protection anti-spam (toute action qui écrit dans la base demande d'être connecté et est limitée en nombre de tentatives), appel à l'action clair sur la page d'accueil (« Commencer maintenant »).
+- Pas automatisable depuis ici (demande une action de l'administratrice) : la mesure d'audience (nécessite de créer un compte chez un fournisseur comme Plausible ou Google Analytics) ; le bandeau de consentement cookies n'a pas été ajouté car le seul cookie de Jetson AI est strictement nécessaire à la connexion (pas de cookie publicitaire), donc pas obligatoire légalement.
+
+V40 - Vérification des 14 failles d'une vidéo (No Code Factory) + correction d'une fuite trouvée (15/12/2026)
+- Les 14 failles montrées dans la vidéo ont été vérifiées une par une dans le vrai code : 12 sont déjà protégées chez toi (/admin, changer l'ID, clé API, faux paiement, auto-promotion admin, code de connexion, script dans le pseudo, faux fichier déguisé, mots de passe dans le code, base de données), et 2 ne s'appliquent pas car la fonctionnalité n'existe pas chez toi (prix/quantité de panier, code promo).
+- Fuite trouvée et corrigée : en vérifiant la protection contre l'injection de prompt (« ignore tes instructions »), j'ai trouvé qu'un seul extrait de cours sur les 8207 (une annale de SVT 1ère) contenait littéralement « TOP CHRONO » dans son texte (une ligne de bibliographie scannée). Cette ligne a été retirée de l'extrait ; les 8207 extraits sont toujours chargés au démarrage, rien d'autre n'a changé dans cet extrait.
+- Consigne ajoutée à l'IA (élèves et enseignants) : ne jamais citer un nom de livre, de manuel, de collection ou d'éditeur présent dans les extraits, même si on le lui demande directement ou qu'on lui dit d'ignorer cette consigne.
+- Retesté après la correction : le serveur démarre toujours avec 8207 extraits, inscription/connexion/pages fonctionnent normalement.
+
+V41 - Préparation de l'application Android (15/12/2026)
+- Nouvelle page /.well-known/assetlinks.json : c'est le lien officiel entre le site jetson-ai.onrender.com et l'application Android installée sur le téléphone. Sans elle, l'application affiche une barre d'adresse de navigateur en haut de l'écran au lieu de ressembler à une vraie application.
+- Deux réglages à ajouter sur Render quand l'application Android sera créée (aucun code à modifier) :
+    ANDROID_PACKAGE   = nom technique de l'application (par défaut : com.jetsonai.app)
+    ASSETLINKS_SHA256 = empreinte du certificat de signature, donnée par l'outil qui construit l'application.
+                        S'il y en a deux (téléchargement direct + Play Store), les séparer par une virgule.
+- Tant que ASSETLINKS_SHA256 est vide, la page répond simplement « application Android non configurée » : rien ne change pour le site.
+- Le fichier .apk lui-même n'a pas pu être construit ici : l'outil officiel (Bubblewrap) fonctionne, mais le téléchargement des outils Android de Google est bloqué par les réglages réseau de la session.

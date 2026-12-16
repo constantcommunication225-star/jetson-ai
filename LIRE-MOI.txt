@@ -168,7 +168,7 @@ et ferme toute ancienne fenêtre noire de Jetson AI avant d'en relancer une. Si 
 envoie-en une capture.
 
 === v15 : page d'accueil animée ===
-- Le titre « Réussis à l'école avec une IA qui connaît ton programme » se tape lettre par lettre.
+- Le titre « Réussir à l'école avec une IA qui connaît ton programme » se tape lettre par lettre.
 - Dessous, des phrases se tapent et s'effacent : « Jetson AI t'explique tes leçons / corrige tes copies / te fait réviser / répond à toutes tes questions / te prépare à l'examen / t'aide à faire tes exposés ».
 - La fenêtre de démonstration devient une vraie conversation en direct : la question se tape, on appuie sur envoi, l'IA répond mot à mot (maths, histoire, exposé), puis ça recommence.
 - Animations de design : symboles flottants (π, √, H₂O…), titre qui brille, bouton qui scintille, cartes qui apparaissent en défilant et se soulèvent au survol.

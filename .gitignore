@@ -5,3 +5,4 @@ cle-anthropic.txt
 cle-admin.txt
 secret.key
 .env
+tools/

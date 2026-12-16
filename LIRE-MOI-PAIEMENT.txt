@@ -1,0 +1,37 @@
+CRÉDITS ET PAIEMENT PAR TRANSFERT (V19)
+=======================================
+
+Principe
+- L'utilisateur reçoit quelques crédits à l'inscription. Chaque question à l'IA en coûte (1 pour une question, 3 pour un gros travail).
+- Quand il n'en a plus, il touche 🪙 en haut de l'écran, choisit un pack et un moyen de paiement, envoie l'argent sur TON numéro, puis colle l'ID de la transaction.
+- Ton téléphone Android transmet le SMS de confirmation au serveur. Le serveur retrouve l'ID, vérifie le montant, ajoute les crédits. Aucune clé API de paiement.
+- Si le SMS n'est pas encore arrivé, le paiement reste « en attente » quelques minutes (page admin) et se valide tout seul dès que le SMS arrive, ou à la main (bouton Valider).
+
+Protection contre la fraude (V20)
+- Le SMS doit venir de l'opérateur : dans l'admin, écris pour chaque moyen le nom d'expéditeur qui s'affiche dans tes SMS (ex : OrangeMoney). Un SMS d'un numéro normal est refusé.
+- Le SMS doit venir de l'opérateur choisi par l'élève, parler d'argent reçu, et contenir un ID et un montant.
+- Si le SMS n'arrive pas dans les 8 minutes, l'ID est refusé (« introuvable ») et l'élève peut réessayer. Tu peux toujours « Valider quand même » dans l'admin.
+- Option « Je confirme chaque paiement moi-même » : l'application vérifie le SMS, puis tu appuies sur Valider.
+- La page admin liste tous les SMS reçus (acceptés ou refusés, et pourquoi).
+- Un ID ne peut servir qu'une seule fois, par une seule personne.
+- Le montant du SMS doit être EXACTEMENT celui du pack choisi.
+- Un faux ID n'est jamais validé tout seul : il reste « en attente ».
+- Le SMS n'est accepté qu'avec ton code secret (ne le partage jamais).
+
+Mise en route (une seule fois)
+1. Va sur /admin, page « Paiements et crédits ».
+2. Écris tes numéros (Orange, MTN, Moov, Wave). Un numéro vide = ce moyen est caché.
+3. Règle les packs, les crédits offerts et les coûts.
+4. Sur ton téléphone Android (celui qui reçoit les paiements), installe une application gratuite de transfert de SMS vers une adresse web (webhook), par exemple « SmsForwarder » (projet libre sur GitHub).
+   - Adresse (URL) : l'adresse de ton site + /api/sms   (elle est affichée dans la page admin)
+   - Méthode : POST, format JSON, corps : {"from":"[from]","text":"[content]"} (selon l'application)
+   - En-tête (header) : X-Sms-Secret = le code secret affiché dans la page admin
+   - Filtre : ne transmettre que les SMS de tes opérateurs Mobile Money.
+5. Fais un petit test avec un vrai paiement (500 F). Si le paiement reste « en attente », regarde le SMS : l'ID doit être précédé de « ID », « Ref » ou « Transaction ». Envoie-moi un exemple de SMS pour adapter la lecture.
+6. Coche « Activer les crédits » quand tout est prêt.
+
+Important
+- Garde le téléphone allumé, avec internet et l'application autorisée à tourner en arrière-plan.
+- Tant que « Activer les crédits » n'est pas coché, rien ne change pour les utilisateurs (questions gratuites).
+- Les comptes existants reçoivent leurs crédits offerts à leur première question après l'activation.
+- Le bot WhatsApp n'utilise pas les crédits.
