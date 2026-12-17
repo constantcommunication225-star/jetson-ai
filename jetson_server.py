@@ -2417,19 +2417,48 @@ CODES_ADMIN = _lire_codes_admin()
 CODE_ADMIN = CODES_ADMIN[0] if CODES_ADMIN else ""
 ADMIN_PATH = os.environ.get("ADMIN_PATH", "/admin")
 if not ADMIN_PATH.startswith("/"): ADMIN_PATH = "/" + ADMIN_PATH
+
+def _code_admin_db():
+    """Le code admin choisi par l'utilisatrice elle-même depuis /admin, stocké dans la base (pas besoin de fichier ni de redéploiement pour le changer)."""
+    r = sql("select val from reglages where cle='admin_code'").fetchone()
+    return (r[0] or "").strip() if r else ""
+
+def _codes_admin_actuels():
+    """Tous les codes acceptés en ce moment : celui choisi dans la base en priorité, puis ceux du fichier cle-admin.txt / des variables d'environnement (compatibilité)."""
+    codes = []
+    db = _code_admin_db()
+    if len(db) >= 8 and db not in codes: codes.append(db)
+    for x in CODES_ADMIN:
+        if x not in codes: codes.append(x)
+    return codes[:5]
+
 def admin_auth(c, ip):
     """Vérifie le code administrateur. Seuls les codes FAUX comptent pour le blocage (8 par adresse et 30 au total, par 15 minutes)."""
     import hmac
-    if not CODES_ADMIN: return 403, {"error": "Tableau de bord désactivé : écris un code d'au moins 12 caractères dans le fichier cle-admin.txt (une ligne par code, deux codes possibles), puis relance."}
+    codes = _codes_admin_actuels()
+    if not codes: return 403, {"error": "Tableau de bord pas encore configuré.", "pas_configure": True}
     for k, mx in ((str(ip)[:60], 8), ("*", 30)):
         if compte_echecs("admin-echec|" + k, 900) >= mx: return 429, {"error": "Trop d'essais. Réessaie dans 15 minutes."}
     fourni, bon = str(c.get("code", "")).encode(), False
-    for _cd in CODES_ADMIN:  # on les compare tous (pas d'arrêt au premier) pour ne rien laisser deviner par le temps de réponse
+    for _cd in codes:  # on les compare tous (pas d'arrêt au premier) pour ne rien laisser deviner par le temps de réponse
         if hmac.compare_digest(fourni, _cd.encode()): bon = True
     if not bon:
         for k in (str(ip)[:60], "*"): enregistrer_echec("admin-echec|" + k)
         jrn(ip, "admin-echec"); return 403, {"error": "Code incorrect."}
     return None
+
+def admin_code_definir(c, ip):
+    """Permet à l'utilisatrice de créer ou changer elle-même son code admin (8 caractères minimum), sans passer par un fichier.
+    Si aucun code n'existe encore, ça marche sans rien fournir d'autre. Si un code existe déjà, il faut le donner (champ 'code') pour le changer."""
+    nouveau = str(c.get("nouveau_code", "")).strip()
+    if len(nouveau) < 8: return 400, {"error": "Choisis un code d'au moins 8 caractères."}
+    codes_existants = _codes_admin_actuels()
+    if codes_existants:
+        err = admin_auth(c, ip)
+        if err: return err
+    sql("insert into reglages(cle,val) values('admin_code',?) on conflict(cle) do update set val=excluded.val", (nouveau,))
+    _log_admin(ip, "code-admin-defini", "nouveau code")
+    return 200, {"ok": True}
 
 def stats_admin(c, ip):
     import datetime
@@ -3345,6 +3374,7 @@ class H(BaseHTTPRequestHandler):
                 eid = sql("insert into exposes(uid, titre, data) values(?,?,?)", (u[0], titre, blob)).lastrowid
             self.envoyer(200, {"ok": True, "id": eid, "titre": titre})
         elif p == "/api/admin/api": code, rep = admin_api(c, self.ip()); self.envoyer(code, rep)
+        elif p == "/api/admin/code": code, rep = admin_code_definir(c, self.ip()); self.envoyer(code, rep)
         elif p == "/api/admin/telecharger":
             err = admin_auth(c, self.ip())
             if err: return self.envoyer(*err)
