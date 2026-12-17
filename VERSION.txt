@@ -223,3 +223,48 @@ V41 - Préparation de l'application Android (15/12/2026)
                         S'il y en a deux (téléchargement direct + Play Store), les séparer par une virgule.
 - Tant que ASSETLINKS_SHA256 est vide, la page répond simplement « application Android non configurée » : rien ne change pour le site.
 - Le fichier .apk lui-même n'a pas pu être construit ici : l'outil officiel (Bubblewrap) fonctionne, mais le téléchargement des outils Android de Google est bloqué par les réglages réseau de la session.
+
+V42 - Deux codes administrateur au lieu d'un seul (16/12/2026)
+- Le tableau de bord accepte maintenant plusieurs codes : si l'un est perdu, l'autre ouvre quand même. Aucun des deux n'est meilleur que l'autre, ils donnent exactement les mêmes droits.
+- Où mettre les codes :
+    sur l'hébergeur (Render) : variables ADMIN_CODE et ADMIN_CODE2
+    sur l'ordinateur : fichier cle-admin.txt, UNE LIGNE PAR CODE (le fichier accepte maintenant plusieurs lignes, avant seule la première comptait)
+  Les deux sources sont lues ensemble, 4 codes maximum.
+- Un code de moins de 12 caractères est ignoré en silence (règle inchangée). Si aucun code valable n'est trouvé, le tableau de bord reste désactivé comme avant.
+- La comparaison teste tous les codes sans s'arrêter au premier bon, pour ne rien laisser deviner par le temps de réponse.
+- Inchangé et revérifié : blocage après plusieurs codes faux (8 par adresse et 30 au total, par tranche de 15 minutes), et refus d'un mauvais code.
+
+V43 - Barre de gauche rangée en sections repliables (16/12/2026)
+- Avant : jusqu'à 16 boutons empilés les uns sous les autres dans la barre de gauche, qui repoussaient la liste des conversations hors de l'écran sur téléphone.
+- Maintenant, 4 sections que l'on ouvre d'une touche :
+    Mon travail  : Défi du jour, Mes révisions, Carte mentale, Ma mémoire
+    Ma classe    : Mes classes (enseignant), Ma classe (code), Exercices de mon prof, Devoirs, Annonces, Cours en direct
+    Mes outils   : Atelier d'exposé, Ma bibliothèque, Vidéos des professeurs, Formation en vidéo
+    Mon compte   : Mes crédits, Mes parents (ou Mes enfants), Mode léger, Nouveautés
+- Restent seuls, parce que ce sont les deux actions principales : « + Nouvelle conversation » et « Trouver un professeur ».
+- « Changer mon code secret » retiré de la barre : il était en double, il reste dans « Mon profil ».
+- Une section vide ne s'affiche pas. Les boutons qui apparaissent plus tard (crédits, parents, nouveautés...) sont rangés automatiquement dans leur section.
+- Testé dans un navigateur, en taille téléphone, avec un vrai compte élève : les 4 sections se forment, s'ouvrent, et les boutons déplacés fonctionnent toujours. Aucune erreur.
+
+V44 — Mémoire des conversations (sur le téléphone) + recherche qui respecte le niveau
+- Les conversations restent maintenant sur le téléphone/l'ordinateur de l'élève (pas sur le serveur) : elles survivent à une fermeture de l'appli ou un rechargement de page. Rien n'est envoyé ni stocké côté Jetson AI.
+- La liste des conversations, à gauche, est maintenant classée par matière puis par niveau, pour s'y retrouver facilement quand il y en a beaucoup.
+- Le niveau de recherche se remplit automatiquement avec le niveau de l'élève (modifiable pour une conversation donnée via le menu déroulant « Niveau cherché », qui revient au niveau de l'élève à la prochaine nouvelle conversation).
+- Si l'élève choisit volontairement un autre niveau, ou pose une question clairement d'un autre niveau que le sien, l'IA n'est plus bloquée : elle élargit sa recherche, précise gentiment que ce n'est pas encore (ou plus) au programme de son niveau, puis explique quand même avec des mots simples.
+- Correction d'un cas particulier : une question d'Histoire comme « la 2nde guerre mondiale » n'est plus prise à tort pour une demande de niveau « 2nde ».
+- Testé : niveau pré-rempli au login, deux conversations créées dans deux matières différentes, conversations toujours là après rechargement de la page, affichage groupé matière/niveau correct, aucune erreur JavaScript.
+
+V45 — Les matières affichées correspondent au niveau de l'élève
+- Dans le tableau de bord, le menu « Matière » ne propose plus la Philosophie à un élève de 6e, 5e, 4e, 3e ou 2nde : elle n'apparaît qu'à partir de la 1ère, comme au vrai programme.
+- Le professeur, lui, continue de voir toutes les matières (il peut enseigner n'importe quel niveau).
+- Testé : un compte 6e ne voit pas Philosophie dans la liste, un compte Terminale la voit ; aucune erreur.
+
+V46 — L'IA écrit maintenant une vraie rédaction, pas un squelette de correcteur
+- Beaucoup de corrigés officiels (BEPC, BAC) du corpus sont écrits en style « squelette » de correcteur (barème, « le candidat présentera... », phrases courtes) : normal pour noter une copie, mais ce n'est pas un modèle de rédaction. L'IA recopiait ce style au lieu d'écrire un vrai texte.
+- Nouvelle consigne claire : quand l'IA rédige une introduction, un développement ou une conclusion pour l'élève (dissertation, commentaire composé, résumé), elle doit écrire en phrases complètes et en paragraphes, avec de vrais connecteurs logiques (par ailleurs, en effet, cependant, de plus, ainsi, par conséquent...), jamais en liste de points. Les corrigés du corpus servent pour le contenu (les idées, les exemples, le plan), jamais pour copier leur style squelette.
+- Testé : le serveur redémarre normalement avec les 8207 extraits de cours, aucune erreur. (Le résultat concret sur une vraie rédaction se verra la prochaine fois que tu testes avec l'IA réelle, car ce test ne pouvait tourner qu'en mode simulé.)
+
+V47 — La rédaction s'appuie vraiment sur les œuvres (romans, poèmes, théâtre) du corpus
+- Nouvelle consigne : pour les exemples d'œuvres dans une dissertation littéraire, l'IA doit chercher et réutiliser en priorité les vraies œuvres précises (titre ET auteur) déjà présentes dans les corrigés officiels du corpus — par exemple Les fleurs du mal de Baudelaire, L'Avare de Molière, Soundjata ou l'épopée mandingue de Djibril Tamsir Niane — au lieu d'inventer des exemples vagues.
+- La recherche du mode Dissertation a été élargie pour aller chercher spécifiquement les parties des corrigés qui donnent ces exemples d'œuvres (souvent une partie « développement » différente de la partie « méthodologie »), qui n'étaient pas toujours remontées avant.
+- Testé directement sur la recherche réelle (pas en mode simulé, car c'est la recherche dans les cours qui était en cause, pas l'IA) : confirmé que les bons extraits — avec de vraies œuvres citées (auteurs ivoiriens et africains notamment) — remontent maintenant.

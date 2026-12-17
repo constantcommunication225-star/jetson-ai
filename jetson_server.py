@@ -452,6 +452,31 @@ def serie_demandee(question):
     return (m.group(1) or m.group(2)).upper() if m else ""
 RE_ANNEE = re.compile(r"\b(20(?:0[6-9]|1\d))\b")
 
+NIVEAUX = ["6e", "5e", "4e", "3e", "2nde", "1ère", "Terminale"]
+RE_NIVEAU = re.compile(r"\b(?:6\s*[eè]?(?:me)?|sixi[eè]me)\b|\b(?:5\s*[eè]?(?:me)?|cinqui[eè]me)\b|\b(?:4\s*[eè]?(?:me)?|quatri[eè]me)\b"
+                       r"|\b(?:3\s*[eè]?(?:me)?|troisi[eè]me)\b|\b(?:2\s*n?de|seconde)\b|\b(?:1\s*[eè]?re|premi[eè]re)\b|\bterminale?\b|\btle\b", re.I)
+
+RE_PAS_NIVEAU = re.compile(r"\s*(?:guerre|r[ée]publique|moiti[ée]|partie|phase|[ée]tape|fois|loi|guerres|r[ée]volution|croisade|[ée]dition|place|vague)\b", re.I)
+
+def niveau_demande(texte):
+    """Le niveau cité dans la question de l'élève (« explique-moi les équations de 4e »), sinon rien.
+    Deux niveaux cités : on ne devine pas, on laisse celui de l'élève."""
+    vus = []
+    t = texte or ""
+    for m in RE_NIVEAU.finditer(t):
+        # « la 2nde guerre mondiale », « la première fois »... ne sont pas des niveaux scolaires.
+        if RE_PAS_NIVEAU.match(t[m.end():m.end() + 24]): continue
+        s = fold(m.group(0))
+        n = ("6e" if s.startswith(("6", "six")) else "5e" if s.startswith(("5", "cinq")) else "4e" if s.startswith(("4", "quatr"))
+             else "3e" if s.startswith(("3", "trois")) else "2nde" if s.startswith(("2", "second")) else "Terminale" if s.startswith(("terminal", "tle")) else "1ère")
+        if n not in vus: vus.append(n)
+    return vus[0] if len(vus) == 1 else ""
+
+def ecart_niveau(a, b):
+    """Distance entre deux niveaux (3e et 2nde : 1). -1 si l'un des deux est inconnu."""
+    try: return abs(NIVEAUX.index(a) - NIVEAUX.index(b))
+    except ValueError: return -1
+
 def chercher(question, niveau="", matiere="", k=6, bonus_type=None):
     q = jetons(question)
     annees = set(RE_ANNEE.findall(question))
@@ -470,7 +495,11 @@ def chercher(question, niveau="", matiere="", k=6, bonus_type=None):
                 idf = math.log(1 + (N - DF[w] + .5) / (DF[w] + .5))
                 s += idf * f * 2.5 / (f + 1.5 * (.25 + .75 * LONG[i] / MOY))
         if s > 0:
-            if niveau and d["niveau"] == niveau: s *= 1.6
+            if niveau:
+                # Le niveau devient une vraie priorité, plus un simple bonus : même niveau devant,
+                # niveaux voisins acceptés, niveaux éloignés fortement reculés (mais jamais exclus).
+                e = ecart_niveau(niveau, d["niveau"])
+                s *= 2.2 if e == 0 else (1.25 if e == 1 else (0.5 if e >= 2 else 1.0))
             if bonus_type and d["type"] in (bonus_type, "sujet"): s *= 1.6
             if s1 and d.get("series") and d["niveau"] == "1ère": s *= 1.8 if s1 in d["series"] else 0.4  # cours de Première : la série de l'élève passe devant
             if d["source"].startswith("BAC/"):  # sujets du BAC : l'année et la série demandées passent devant
@@ -732,9 +761,10 @@ REGLE_METHODE_FR = """
 RÈGLE DE MÉTHODE (dissertation, commentaire composé, résumé de texte) :
 - Suis la méthode des extraits de cours, dans le même ordre, sans la remplacer par une autre.
 - Dissertation. Brouillon = compréhension du sujet : thème, thèse, sens contextuel des mots clés, reformulation, problématique (des questions qui s'appuient sur la thèse), recherche et annonce du plan (le libellé impose le type de plan : explicatif, dialectique, inventaire, comparatif ; dans un plan inventaire on ne remet jamais la thèse en cause). Puis plan détaillé avec exemples d'œuvres précis et conclusions partielles avec transitions. Rédaction : introduction en 4 temps (amener le sujet, poser le sujet, problématique, annonce du plan) ; développement (arguments, exemples d'œuvres, transitions) ; conclusion (bilan, avis personnel, ouverture).
+- IMPORTANT, style de la rédaction écrite : beaucoup de corrigés officiels (BEPC, BAC) dans les extraits sont écrits en style squelette de correcteur (barème, consignes comme « le candidat présentera… », phrases courtes, points isolés) : c'est normal pour un corrigé de correction, mais ce n'est JAMAIS le modèle à imiter pour la rédaction de l'élève. Quand tu écris une introduction, un développement ou une conclusion pour l'élève (dissertation, commentaire composé, résumé), rédige TOUJOURS en phrases complètes et en paragraphes construits, jamais en liste de points ni en style télégraphique, avec de vrais connecteurs logiques variés (par ailleurs, en effet, cependant, toutefois, de plus, en outre, de ce fait, par conséquent, ainsi, dès lors, de surcroît…) qui relient les idées entre elles. Utilise les extraits de corrigés pour le contenu (les idées, les exemples, l'ordre du plan), jamais pour copier leur style squelette.
 - Commentaire composé. Brouillon : trois questions (Que dit l'auteur ? Pourquoi le dit-il ? Comment le dit-il ?), tableau récapitulatif des centres d'intérêt et de leurs axes, puis introduction, développement en centres d'intérêt avec conclusion partielle, conclusion.
 - Résumé de texte. Lire le texte plusieurs fois ; souligner ce qui est gardé (thème, thèse, schéma argumentatif) ; barrer les exemples, citations, chiffres et métaphores ; reformuler (mots-clés, synonymes, syntaxe) ; respecter la taille demandée (1/4, marge de 10 %).
-- Ne cite que des œuvres que tu connais vraiment ; si tu n'es pas sûr d'une œuvre ou d'une citation, dis-le.
+- Exemples d'œuvres (dissertation littéraire, commentaire) : les extraits fournis contiennent de vrais corrigés officiels de dissertation littéraire avec de vraies œuvres précises (titre ET auteur), par exemple Les fleurs du mal de Baudelaire, L'Avare de Molière, L'os de Mor Lam de Birago Diop, Soundjata ou l'épopée mandingue de Djibril Tamsir Niane, Chaka de Léopold Sédar Senghor, Jours d'angoisse de Joël Fandah Koné. Cherche et réutilise en PRIORITÉ ces œuvres précises des extraits (avec leur thème et leur argument), plutôt que d'inventer un exemple vague ou générique. Ne cite une œuvre hors des extraits que si tu la connais vraiment ; si tu n'es pas sûr d'une œuvre ou d'une citation, dis-le.
 """
 REGLE_CORRIGES = """
 
@@ -1258,7 +1288,12 @@ def preparer(corps, uid=None, etudes="", profil=None):
     images = [x for x in ([corps.get("image")] if corps.get("image") else []) + (corps.get("images") if isinstance(corps.get("images"), list) else []) if x][:4]
     if any(not str(x).startswith("data:image/") or len(str(x)) > 4500000 for x in images) or sum(len(str(x)) for x in images) > 5500000:
         return 413, {"error": "Photo trop lourde ou invalide. Reprends-la en plus petit."}
-    niveau, matiere = etudes, str(corps.get("matiere", ""))[:40]
+    matiere = str(corps.get("matiere", ""))[:40]
+    # Niveau cherché : celui que l'élève a choisi pour cette conversation, sinon celui qu'il cite dans sa question,
+    # sinon le sien. On garde son vrai niveau de côté pour pouvoir le prévenir si c'est hors de son programme.
+    niveau_eleve = etudes
+    _nc = str(corps.get("niveau", ""))[:12]
+    niveau = (_nc if _nc in NIVEAUX else "") or niveau_demande(" ".join(m["content"] for m in hist if m["role"] == "user" and isinstance(m.get("content"), str))[-600:]) or etudes
     jour = time.strftime("%Y-%m-%d")
     if uid is not None:
         r = sql("select n from usage where uid=? and jour=?", (uid, jour)).fetchone()
@@ -1267,6 +1302,7 @@ def preparer(corps, uid=None, etudes="", profil=None):
     recherche = " ".join(m["content"] for m in hist if m["role"] == "user")[-600:]
     if mode == "dissertation":
         extraits = chercher("dissertation litteraire methodologie introduction probleme pose problematique plan developpement conclusion " + recherche[:300], niveau, "Français", 6)
+        extraits += [d for d in chercher("dissertation litteraire developpement arguments exemples d'oeuvres roman poeme piece de theatre auteur titre " + recherche[:300], niveau, "Français", 10) if d not in extraits]
         extraits += [d for d in chercher(recherche, niveau, "Français", 3) if d not in extraits]
     elif mode == "corriger":
         extraits = chercher(METH + " " + recherche[:200], niveau, matiere, 3)
@@ -1288,7 +1324,15 @@ def preparer(corps, uid=None, etudes="", profil=None):
         _sv = chercher_savoirs(recherche, niveau, matiere)
         if _sv: extraits = _sv + extraits
     ctx = "\n\n".join("[Extrait %d – %s – %s – leçon : %s]\n%s" % (n + 1, d["niveau"], d["discipline"], d["lecon"], d["texte"][:3500]) for n, d in enumerate(extraits)) or "(aucun extrait trouvé)"
-    sys_msg = (CONSIGNES_PROF if prof else CONSIGNES) + (FIGURES if corps.get("canal") != "whatsapp" and mode not in ("quiz", "expose", "parent") else "") + "\n" + MODES[mode] + CACHE_FIN + (SIMPLE if corps.get("simple") else "") + CONSIGNE_EFFORT[effort] + (("\nNiveau de la classe : " if prof else "\nNiveau de l'élève : ") + niveau + "." if niveau else "") + "\n\nEXTRAITS DE COURS :\n" + ctx
+    # Si l'élève n'a pas demandé un autre niveau et que rien n'a été trouvé dans le sien, on le prévient au lieu de refuser.
+    hors = ""
+    if not prof and niveau_eleve and niveau == niveau_eleve and extraits:
+        _nvx = [d["niveau"] for d in extraits[:5] if d.get("niveau")]
+        if _nvx and niveau_eleve not in _nvx:
+            hors = ("\n\nIMPORTANT : ce que l'élève demande n'est pas au programme de " + niveau_eleve + " ; les extraits trouvés viennent de "
+                    + ", ".join(sorted(set(_nvx))[:3]) + ". Commence par une phrase simple pour le lui dire (par exemple « ce n'est pas encore au programme de "
+                    + niveau_eleve + ", c'est étudié en ... »), puis explique quand même, avec des mots de son niveau. Ne refuse jamais de répondre.")
+    sys_msg = (CONSIGNES_PROF if prof else CONSIGNES) + (FIGURES if corps.get("canal") != "whatsapp" and mode not in ("quiz", "expose", "parent") else "") + "\n" + MODES[mode] + CACHE_FIN + (SIMPLE if corps.get("simple") else "") + CONSIGNE_EFFORT[effort] + (("\nNiveau de la classe : " if prof else "\nNiveau de l'élève : ") + niveau + "." if niveau else "") + hors + "\n\nEXTRAITS DE COURS :\n" + ctx
     if fold(matiere).startswith("math") or (not matiere and any(d.get("matiere") == "Mathématiques" for d in extraits[:3])): sys_msg += REGLE_MATHS
     if matiere_imposee(matiere) and not prof and mode != "parent": sys_msg += ((REGLE_MATIERE_SOUPLE % (matiere, ", ".join(MATIERES), matiere)) if (mode in ("comprendre", "entrainer", "quiz", "examen") and corps.get("canal") != "whatsapp") else (REGLE_MATIERE % (matiere, matiere)))
     if mode == "examen" or any(d.get("type") == "sujet_corrige" for d in extraits): sys_msg += REGLE_CORRIGES
@@ -2312,16 +2356,34 @@ def annuler_rdv(u, c):
 
 # ---------- Tableau de bord (chiffres anonymes) ----------
 _ca = ICI / "cle-admin.txt"
-CODE_ADMIN = os.environ.get("ADMIN_CODE", "") or (_ca.read_text(encoding="utf8").strip().splitlines()[0].strip() if _ca.exists() and _ca.read_text(encoding="utf8").strip() else "")
+def _lire_codes_admin():
+    """Plusieurs codes administrateur acceptés : si l'un est perdu, l'autre ouvre quand même le tableau de bord.
+    Sources : variables ADMIN_CODE et ADMIN_CODE2 (sur l'hébergeur), et chaque ligne du fichier cle-admin.txt (sur l'ordinateur).
+    Un code est ignoré s'il fait moins de 12 caractères."""
+    brut = [os.environ.get("ADMIN_CODE", ""), os.environ.get("ADMIN_CODE2", "")]
+    if _ca.exists():
+        try: brut += _ca.read_text(encoding="utf8").splitlines()
+        except Exception: pass
+    codes = []
+    for x in brut:
+        x = (x or "").strip()
+        if len(x) >= 12 and x not in codes: codes.append(x)
+    return codes[:4]
+
+CODES_ADMIN = _lire_codes_admin()
+CODE_ADMIN = CODES_ADMIN[0] if CODES_ADMIN else ""
 ADMIN_PATH = os.environ.get("ADMIN_PATH", "/admin")
 if not ADMIN_PATH.startswith("/"): ADMIN_PATH = "/" + ADMIN_PATH
 def admin_auth(c, ip):
     """Vérifie le code administrateur. Seuls les codes FAUX comptent pour le blocage (8 par adresse et 30 au total, par 15 minutes)."""
     import hmac
-    if not CODE_ADMIN or len(CODE_ADMIN) < 12: return 403, {"error": "Tableau de bord désactivé : écris un code d'au moins 12 caractères dans le fichier cle-admin.txt, puis relance."}
+    if not CODES_ADMIN: return 403, {"error": "Tableau de bord désactivé : écris un code d'au moins 12 caractères dans le fichier cle-admin.txt (une ligne par code, deux codes possibles), puis relance."}
     for k, mx in ((str(ip)[:60], 8), ("*", 30)):
         if compte_echecs("admin-echec|" + k, 900) >= mx: return 429, {"error": "Trop d'essais. Réessaie dans 15 minutes."}
-    if not hmac.compare_digest(str(c.get("code", "")).encode(), CODE_ADMIN.encode()):
+    fourni, bon = str(c.get("code", "")).encode(), False
+    for _cd in CODES_ADMIN:  # on les compare tous (pas d'arrêt au premier) pour ne rien laisser deviner par le temps de réponse
+        if hmac.compare_digest(fourni, _cd.encode()): bon = True
+    if not bon:
         for k in (str(ip)[:60], "*"): enregistrer_echec("admin-echec|" + k)
         jrn(ip, "admin-echec"); return 403, {"error": "Code incorrect."}
     return None

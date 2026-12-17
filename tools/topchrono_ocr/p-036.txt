@@ -1,0 +1,45 @@
+35
+
+Ce sont des temps de silence ou de pause observés après chaque
+accent rythmique. Cette pause respiratoire doit se traduire lors de la
+lecture.
+
+/ / 4
+Ex1 : Et la mer / et l’amour / ont l’'amer / pour partage.
+mesure 1 mesure 2 mesure 3 mesure 4
+
+ce vers nous montre que les accents rythmiques se trouvent sur les
+dernières syllahes de chaque mesure. Sachons que la mesure est le
+nombre de syllabes contenues dans un vers. Dans ce vers (ex.1) qui n'est
+autre qu'un alexandrin, on compte trois coupes qui représentent les
+temps de silence ou de pause lors de la lecture. Ces coupes partagent le
+vers en quatre mesures. Chaque mesure comprend trois syllabes.
+
+Voici ces mesures qu'on dénombre dans le vers (ex1).
+Et-la-mer = 3 syllabes ; et-l’a-mour = 3 syllabes ; .
+ont-l'a-mer = 3 syllabes ; pour’ par-tage = 3 syllabes.
+Ces mesures disposées de 3+3+3+3, se nomme un tétramètre.
+Ex2 : Il fut héros / il fut géant / il fut génie
+mesurel mesure 2 mesure 3
+Cet alexandrin se repose sur deux coupes et trois mesures de quatre
+syllabes.
+
+Voici ces mesures :
+
+‘Ilfut-hé-ros = 4 syllabes ; il-fut gé-ant = 4 syllabes ; il- fut-gé-nie = 4
+syllabes.
+Les mesures disposées de 4+4+ 4, se nomme un trimètre.
+
+- Cas du rythme sur plusieurs vers
+
+Il'arrive aussi que des vers ne se suffisent pas du point de vue sens.
+Il'est alors nécessaire de lire soit le vers précédent, soit le vers suivant
+Pour comprendre le sens.
+
+Ex : Quand avec du soleil aux cheveux, dans la rue :
+Ce vers à lui seul, n’est pas compréhensible. Pour qu'il présente une unité
+de sens, il doit dépendre des vers qui le précèdent ou qui le suivent. C'est
+Ce qu’on appelle l’enjambement.
+
+ition 2015
+TOP Chrono Français baccalauréat Edition

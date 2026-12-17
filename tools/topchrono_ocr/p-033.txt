@@ -1,0 +1,44 @@
+32
+
+Le sizain est une strophe de six vers
+
+Le septain est une strophe de sept vers
+
+Le huitain est une strophe de huit vers
+
+Le dizain est une strophe de dix vers
+
+Le douzain est une strophe de douze vers
+
+NB : Pas de dénomination encore pour une strophe de neuf vers
+
+III. LE SONNET
+Le sonnet est une structure poétique à forme fixe.
+Ilest composé de quatre strophes dont deux premiers quatrains et deux
+derniers tercets. Ce qui fait un total de quatorze (14) vers.
+On a par exemple : 4+4+3+3= 14 vers.
+Sur le plan typographique, il se présente de la façon suivante.
+e Premier quatrain
+0 Deuxième quatrain
+e Premier tercet
+e Deuxième tercet
+
+IV. LA COUPE ET LA CESURE
+intérieur d’un vers qui peut en posséder
+
+La coupe est un arrêt à li
+plusieurs. Dans un alexandrin {vers de12 syllabes), la coupe principale se
+trouve après la sixième syllabe. Dans un décasyllabe {vers de 10 syllabes),
+elle se trouve après la cinquième syllabe et dans un octosyllabe {vers de 8
+syllabes), après la quatrième syllabe. La coupe principale divise donc le
+vers en deux-demi vers appelés hémistiches. Dans cette position, la
+coupe principale est appelée la césure. En général, la coupe a pour rôle
+de mettre en relief le mot qui le précède en accentuant sa valeur, sa
+sonorité et son rythme. On la reconnaît dans un vers par une barre.
+Quant à la césure, elle est matérialisée dans le vers par deux barres. Voir
+
+l'exemple ci-dessous.
+ex:Je / le/vis/je/rou/gis W Je/pâ/lis /à/sa/vue
+1 lacoups 2 3 À 5 6 Lacésue 7 8 9 10 11 12
+
+TOP Chrono Français baccalauréat Edition 2015
