@@ -1,6 +1,6 @@
 # Jetson AI : serveur local. Sert la page web, cherche dans les cours, puis demande à l'IA (API OpenAI) de répondre.
 # Aucune installation nécessaire en dehors de Python.
-import difflib, shutil, io, json, math, os, re, sys, unicodedata, urllib.request, urllib.error, webbrowser, sqlite3, secrets, time, threading, hmac, hashlib, urllib.parse, base64, datetime
+import difflib, shutil, io, json, math, os, re, sys, unicodedata, urllib.request, urllib.error, webbrowser, sqlite3, secrets, time, threading, hmac, hashlib, urllib.parse, base64, datetime, calendar
 from collections import Counter, defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -30,9 +30,29 @@ _fa = ICI / "cle-anthropic.txt"
 if not CLE_ANT and _fa.exists():
     _l = _fa.read_text(encoding="utf8").strip().splitlines()
     CLE_ANT = _l[0].strip() if _l and _l[0].strip().startswith("sk-ant-") else ""
-FOURNISSEUR = "Anthropic" if CLE_ANT else "OpenAI"
-CLE = CLE_ANT or CLE_OAI
-if CLE_ANT and not MODELE.lower().startswith("claude"): MODELE = "claude-sonnet-5-5"
+# DeepSeek : clé optionnelle, via variable d'environnement DEEPSEEK_API_KEY ou le fichier cle-deepseek.txt
+# (fichier créé vide : à remplir soi-même avec sa propre clé, jamais saisie ni lue par l'assistant IA).
+CLE_DS = os.environ.get("DEEPSEEK_API_KEY", "")
+_fd = ICI / "cle-deepseek.txt"
+if not CLE_DS and _fd.exists():
+    _l = _fd.read_text(encoding="utf8").strip().splitlines()
+    CLE_DS = _l[0].strip() if _l and _l[0].strip() and not _l[0].strip().startswith("#") else ""
+# IA_FOURNISSEUR force explicitement un fournisseur ("anthropic", "deepseek" ou "openai") si sa clé est présente.
+_force = os.environ.get("IA_FOURNISSEUR", "").strip().lower()
+if _force == "deepseek" and CLE_DS:
+    FOURNISSEUR, CLE = "DeepSeek", CLE_DS
+elif _force == "openai" and CLE_OAI:
+    FOURNISSEUR, CLE = "OpenAI", CLE_OAI
+elif _force == "anthropic" and CLE_ANT:
+    FOURNISSEUR, CLE = "Anthropic", CLE_ANT
+elif CLE_ANT:
+    FOURNISSEUR, CLE = "Anthropic", CLE_ANT
+elif CLE_DS:
+    FOURNISSEUR, CLE = "DeepSeek", CLE_DS
+else:
+    FOURNISSEUR, CLE = "OpenAI", CLE_OAI
+if FOURNISSEUR == "Anthropic" and not MODELE.lower().startswith("claude"): MODELE = "claude-sonnet-5-5"
+if FOURNISSEUR == "DeepSeek" and not MODELE.lower().startswith("deepseek"): MODELE = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
 PORT = int(os.environ.get("PORT", "8000"))
 
 # ---------- Comptes et sessions (base SQLite) ----------
@@ -155,6 +175,7 @@ def inscrire(c, ip):
     if not isinstance(role, str) or role not in CHAMP_CLE: return 400, {"error": "Profil invalide."}
     cle = str(d.get(CHAMP_CLE[role], "")).strip()[:40]; nom = str(d.get("nom", "")).strip()[:60]; pre = str(d.get("prenoms", "")).strip()[:80]
     if not cle or not nom: return 400, {"error": "Merci de remplir tous les champs obligatoires."}
+    if not d.get("charte"): return 400, {"error": "Tu dois accepter la charte d'utilisation pour t'inscrire."}
     if CHAMP_CLE[role] == "tel" and not re.fullmatch(r"[0-9]{10}", cle): return 400, {"error": "Le téléphone doit contenir 10 chiffres."}
     if trop_de_tentatives(ip, "inscription", 600, 3600): return 429, {"error": "Trop d'inscriptions depuis cet appareil. Réessaie plus tard."}
     pin = str(d.get("pin", "")).strip()
@@ -885,7 +906,7 @@ def modele_pour(mode, effort="moyen"):
     if FOURNISSEUR != "Anthropic": return MODELE
     if effort == "faible": return MODELE_RAPIDE
     if effort == "eleve": return MODELE
-    return MODELE if mode in ("corriger", "prof", "examen", "fiche", "quiz", "plan") + PROF_MODES else MODELE_RAPIDE
+    return MODELE if mode in ("corriger", "prof", "examen", "fiche", "quiz", "plan", "agent") + PROF_MODES else MODELE_RAPIDE
 
 def _bloc(c):
     if isinstance(c, str): return c
@@ -968,11 +989,16 @@ def flux_claude(messages, modele=None, effort="moyen", longue=False):
             elif t == "error": raise RuntimeError(d.get("error", {}).get("message", "erreur"))
             elif t == "message_stop": break
 
+def _url_openai():
+    """DeepSeek utilise le même format d'API qu'OpenAI, juste une adresse différente."""
+    if FOURNISSEUR == "DeepSeek": return os.environ.get("DEEPSEEK_URL", "https://api.deepseek.com/chat/completions")
+    return os.environ.get("OPENAI_URL", "https://api.openai.com/v1/chat/completions")
+
 def _req_openai(messages, flux):
     messages = [dict(m, content=m["content"].replace(CACHE_FIN, "")) if isinstance(m.get("content"), str) else m for m in messages]
     corps = {"model": MODELE, "messages": messages, "temperature": 0.3}
     if flux: corps["stream"] = True
-    return urllib.request.Request(os.environ.get("OPENAI_URL", "https://api.openai.com/v1/chat/completions"), data=json.dumps(corps).encode("utf8"),
+    return urllib.request.Request(_url_openai(), data=json.dumps(corps).encode("utf8"),
         headers={"Content-Type": "application/json", "Authorization": "Bearer " + CLE})
 
 def flux_openai(messages):
@@ -1316,7 +1342,8 @@ def preparer(corps, uid=None, etudes="", profil=None):
     if not hist or hist[-1]["role"] != "user":
         return 400, {"error": "Message vide."}
     if not CLE:
-        return 503, {"error": "La clé API n'est pas configurée. Ouvre le fichier cle-anthropic.txt, colle ta clé Anthropic à la place du texte, enregistre, puis relance Jetson AI."}
+        _fichier = {"Anthropic": "cle-anthropic.txt", "DeepSeek": "cle-deepseek.txt"}.get(FOURNISSEUR, "cle-openai.txt")
+        return 503, {"error": "La clé API n'est pas configurée. Ouvre le fichier %s, colle ta clé à la place du texte, enregistre, puis relance Jetson AI." % _fichier}
     images = [x for x in ([corps.get("image")] if corps.get("image") else []) + (corps.get("images") if isinstance(corps.get("images"), list) else []) if x][:4]
     if any(not str(x).startswith("data:image/") or len(str(x)) > 4500000 for x in images) or sum(len(str(x)) for x in images) > 5500000:
         return 413, {"error": "Photo trop lourde ou invalide. Reprends-la en plus petit."}
@@ -1817,9 +1844,18 @@ create table if not exists sms_recus(id integer primary key, t real, expediteur 
 for _col in ("op text default ''", "raison text default 'ok'"):
     try: DB.execute("alter table sms_recus add column " + _col); DB.commit()
     except Exception: pass
+
+# ---------- Réinitialisation du code admin (et du code visiteur) ----------
+# Pour supprimer complètement le compte admin existant (code oublié ou qui ne passe plus) sans toucher à la base
+# de données : ajouter sur Render une variable d'environnement RESET_ADMIN=1, enregistrer (le site redémarre),
+# puis RETIRER cette variable pour ne pas effacer le code à chaque redémarrage. Au prochain démarrage sans la
+# variable, aller sur /admin : la page proposera de créer un nouveau code, comme la toute première fois.
+if os.environ.get("RESET_ADMIN") == "1":
+    DB.execute("delete from reglages where cle in ('admin_code', 'code_visiteur')"); DB.commit()
+    print("RESET_ADMIN : code admin et code visiteur supprimés. Retire la variable RESET_ADMIN puis va sur /admin pour en recréer un.", flush=True)
 EXPED_DEFAUT = {"orange": "orange", "mtn": "mtn,momo", "moov": "moov", "wave": "wave"}
 DELAI_ATTENTE = 8 * 60   # au-delà, un ID dont le SMS n'est jamais arrivé est refusé
-PAIE_DEFAUT = {"actif": False, "validation_manuelle": False, "demo": False,
+PAIE_DEFAUT = {"actif": True, "validation_manuelle": True, "demo": False,
     "operateurs": [{"id": "orange", "nom": "Orange Money", "numero": "", "titulaire": ""}, {"id": "mtn", "nom": "MTN Mobile Money", "numero": "05 56 08 28 47", "titulaire": ""},
                    {"id": "moov", "nom": "Moov Money", "numero": "", "titulaire": ""}, {"id": "wave", "nom": "Wave", "numero": "05 03 27 00 77", "titulaire": ""}],
     "packs": [{"francs": 500, "credits": 25}, {"francs": 1000, "credits": 55}, {"francs": 2000, "credits": 120}],
@@ -1988,6 +2024,11 @@ def payer_credits(u, c, ip):
     if r == "verifie": return 200, {"statut": "attente", "message": "SMS retrouvé ✓. L'administratrice confirme ton paiement dans quelques instants.", "solde": solde_credits(u[0], R)}
     return 200, {"statut": "attente", "message": "Paiement enregistré. J'attends le SMS de confirmation (quelques minutes au plus). Si l'ID est faux ou n'a pas été payé sur le bon numéro, le paiement sera refusé.", "solde": solde_credits(u[0], R)}
 COUT_QUESTION_F = 12   # estimation : 0,02 $ par question
+def _alerte_seuil():
+    """Seuil mensuel (en F) au-delà duquel on affiche une alerte de budget dans l'admin. 0 = pas d'alerte configurée."""
+    r = sql("select val from reglages where cle='alerte_budget'").fetchone()
+    try: return max(0, int((r[0] if r else "0") or "0"))
+    except Exception: return 0
 RENDER_MOIS_F = 4200   # Render Starter : 7 $ par mois
 def admin_paiements(c, ip, op):
     if op == "paie_etat":
@@ -2424,13 +2465,10 @@ def _code_admin_db():
     return (r[0] or "").strip() if r else ""
 
 def _codes_admin_actuels():
-    """Tous les codes acceptés en ce moment : celui choisi dans la base en priorité, puis ceux du fichier cle-admin.txt / des variables d'environnement (compatibilité)."""
-    codes = []
+    """Le seul code qui compte désormais : celui créé depuis la page /admin elle-même, gardé dans la base de données.
+    L'ancien fichier cle-admin.txt et les variables ADMIN_CODE/ADMIN_CODE2 ne sont plus pris en compte, pour éviter toute confusion."""
     db = _code_admin_db()
-    if len(db) >= 8 and db not in codes: codes.append(db)
-    for x in CODES_ADMIN:
-        if x not in codes: codes.append(x)
-    return codes[:5]
+    return [db] if len(db) >= 8 else []
 
 def admin_auth(c, ip):
     """Vérifie le code administrateur. Seuls les codes FAUX comptent pour le blocage (8 par adresse et 30 au total, par 15 minutes)."""
@@ -2460,6 +2498,84 @@ def admin_code_definir(c, ip):
     _log_admin(ip, "code-admin-defini", "nouveau code")
     return 200, {"ok": True}
 
+# ---------- Barrière « Bientôt disponible » avant le lancement officiel ----------
+# Tant qu'on n'est pas le jour du lancement, le site entier (hors tableau de bord admin)
+# est bloqué derrière un petit code d'accès, pour que personne ne consomme le crédit API
+# avant l'heure. Le site s'ouvre tout seul, pour tout le monde, à partir de la date ci-dessous.
+LANCEMENT_TS = calendar.timegm((2027, 1, 4, 0, 0, 0, 0, 0, 0))  # 4 janvier 2027, 00h00 (UTC = heure d'Abidjan)
+
+def site_ouvert():
+    return time.time() >= LANCEMENT_TS
+
+def _code_visiteur_db():
+    r = sql("select val from reglages where cle='code_visiteur'").fetchone()
+    return (r[0] or "").strip() if r else ""
+
+def visiteur_code_definir(c, ip):
+    """Permet à l'utilisatrice de créer ou changer le code d'accès visiteur (avant le lancement),
+    protégé par le code admin pour éviter que n'importe qui le change."""
+    err = admin_auth(c, ip)
+    if err: return err
+    nouveau = str(c.get("nouveau_code", "")).strip()
+    if len(nouveau) < 4: return 400, {"error": "Choisis un code d'au moins 4 caractères."}
+    sql("insert into reglages(cle,val) values('code_visiteur',?) on conflict(cle) do update set val=excluded.val", (nouveau,))
+    _log_admin(ip, "code-visiteur-defini", "nouveau code")
+    return 200, {"ok": True}
+
+PAGE_BIENTOT_HTML = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jetson AI — Bientôt disponible</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(160deg,#0C3422,#08240f);color:#fff;font-family:system-ui,Arial,sans-serif;text-align:center}
+.c{max-width:420px;padding:32px}
+h1{color:#FFA64D;font-size:30px;margin:0 0 8px}
+p{opacity:.85;line-height:1.5}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;border:none;font-size:16px;margin-top:18px;text-align:center}
+button{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;border:none;font-size:16px;font-weight:bold;
+background:#E67814;color:#fff;margin-top:10px;cursor:pointer}
+.er{color:#ff8a8a;min-height:20px;margin-top:8px;font-size:14px}
+</style></head><body><div class="c">
+<h1>Jetson AI</h1>
+<p>Le lancement officiel aura lieu le <b>4 janvier 2027</b>, à l'occasion de la rentrée scolaire.<br>
+En attendant, l'accès est réservé.</p>
+<input id="cd" type="password" placeholder="Code d'accès" autocomplete="off">
+<button id="ok" type="button">Entrer</button>
+<div class="er" id="er"></div>
+</div><script>
+document.getElementById('ok').onclick = function(){
+  var b = document.getElementById('ok'), e = document.getElementById('er');
+  b.disabled = true; e.textContent = '';
+  fetch('/api/acces', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({code: document.getElementById('cd').value})})
+  .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+  .then(function(x){
+    b.disabled = false;
+    if (x.ok) { location.reload(); } else { e.textContent = (x.j && x.j.error) || 'Erreur'; }
+  })
+  .catch(function(){ b.disabled = false; e.textContent = 'Erreur de connexion.'; });
+};
+document.getElementById('cd').addEventListener('keydown', function(ev){
+  if (ev.key === 'Enter') document.getElementById('ok').click();
+});
+</script></body></html>""".encode("utf8")
+
+def acces_definir(c, ip):
+    """Vérifie le code visiteur fourni et, si correct, pose un cookie d'accès valable 30 jours."""
+    for k, mx in ((str(ip)[:60], 10), ("*", 60)):
+        if compte_echecs("acces-echec|" + k, 900) >= mx: return 429, {"error": "Trop d'essais. Réessaie dans 15 minutes."}, None
+    code_attendu = _code_visiteur_db()
+    fourni = str(c.get("code", ""))
+    if not code_attendu or not hmac.compare_digest(fourni.encode(), code_attendu.encode()):
+        for k in (str(ip)[:60], "*"): enregistrer_echec("acces-echec|" + k)
+        return 403, {"error": "Code incorrect."}, None
+    return 200, {"ok": True}, hashlib.sha256(code_attendu.encode()).hexdigest()
+
+def acces_cookie_valide(valeur_cookie):
+    code = _code_visiteur_db()
+    if not code or not valeur_cookie: return False
+    return hmac.compare_digest(valeur_cookie, hashlib.sha256(code.encode()).hexdigest())
+
 def stats_admin(c, ip):
     import datetime
     err = admin_auth(c, ip)
@@ -2467,6 +2583,10 @@ def stats_admin(c, ip):
     n = lambda q, a=(): sql(q, a).fetchone()[0]
     auj = datetime.date.today(); j14 = [(auj - datetime.timedelta(days=i)).isoformat() for i in range(13, -1, -1)]; j7 = (auj - datetime.timedelta(days=6)).isoformat()
     use = dict(sql("select jour, sum(n) from usage where jour>=? group by jour", (j14[0],)).fetchall())
+    debut_mois = auj.replace(day=1).isoformat()
+    q_mois = n("select coalesce(sum(n),0) from usage where jour>=?", (debut_mois,))
+    depense_mois = q_mois * COUT_QUESTION_F
+    seuil_budget = _alerte_seuil()
     villes = {}; regions = {}
     for (d,) in sql("select data from users where role='eleve'").fetchall():
         try: v = str(json.loads(d or "{}").get("ville", "")).strip().title()
@@ -2477,6 +2597,7 @@ def stats_admin(c, ip):
         if rg: regions[rg] = regions.get(rg, 0) + 1
     return 200, {"eleves": n("select count(*) from users where role='eleve'"), "parents": n("select count(*) from users where role='parent'"), "enseignants": n("select count(*) from users where role='enseignant'"),
                  "visiteurs": n("select count(*) from users where role='visiteur'"), "en_ligne": n("select count(*) from users where vu>?", (time.time() - 300,)), "questions_total": n("select coalesce(sum(n),0) from usage"), "alerte_api": int(ALERTE_API["t"]),
+                 "depense_mois": depense_mois, "seuil_budget": seuil_budget, "budget_depasse": bool(seuil_budget) and depense_mois >= seuil_budget,
                  "actifs_7j": n("select count(distinct uid) from usage u join users x on x.id=u.uid where x.role='eleve' and u.jour>=?", (j7,)), "signalements": n("select count(*) from signalements"),
                  "jours": [{"jour": j, "n": use.get(j, 0)} for j in j14],
                  "matieres": [list(r) for r in sql("select matiere, sum(n) from activite group by matiere order by 2 desc limit 10").fetchall()],
@@ -2532,6 +2653,46 @@ def admin_api(c, ip):
         j7 = (auj - datetime.timedelta(days=6)).isoformat()
         heures = dict(sql("select heure, count(*) from presence where jour>=? group by heure", (j7,)).fetchall())
         return 200, {"en_ligne": L, "par_role": par, "aujourdhui": ce_jour, "heures": [[h, heures.get(h, 0)] for h in range(24)]}
+    if op == "visites_filtrees":
+        role = str(c.get("role", "")); periode = str(c.get("periode", "jour"))
+        cond = "1=1"; params = []
+        if role in ("eleve", "parent", "enseignant", "visiteur"):
+            cond += " and u.role=?"; params.append(role)
+        def q(select_extra, group_extra, filtre_jour):
+            return sql("select " + select_extra + ", count(distinct p.uid) from presence p join users u on u.id=p.uid where p.jour" + filtre_jour[0] + "? and " + cond + group_extra,
+                       tuple([filtre_jour[1]] + params)).fetchall()
+        def total(filtre_jour):
+            return sql("select count(distinct p.uid) from presence p join users u on u.id=p.uid where p.jour" + filtre_jour[0] + "? and " + cond,
+                        tuple([filtre_jour[1]] + params)).fetchone()[0]
+        if periode == "semaine":
+            debut = (auj - datetime.timedelta(days=6)).isoformat()
+            rows = dict(q("p.jour", " group by p.jour", (">=", debut)))
+            jours = [(auj - datetime.timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
+            serie = [[j, rows.get(j, 0)] for j in jours]
+            tot = total((">=", debut))
+        elif periode == "mois":
+            debut = (auj - datetime.timedelta(days=29)).isoformat()
+            rows = dict(q("p.jour", " group by p.jour", (">=", debut)))
+            jours = [(auj - datetime.timedelta(days=i)).isoformat() for i in range(29, -1, -1)]
+            serie = [[j, rows.get(j, 0)] for j in jours]
+            tot = total((">=", debut))
+        elif periode == "an":
+            debut = (auj - datetime.timedelta(days=365)).isoformat()
+            rows = dict(q("substr(p.jour,1,7)", " group by substr(p.jour,1,7)", (">=", debut)))
+            y, m = auj.year, auj.month
+            mois = []
+            for i in range(11, -1, -1):
+                mm = m - i; yy = y
+                while mm <= 0: mm += 12; yy -= 1
+                mois.append("%04d-%02d" % (yy, mm))
+            serie = [[mo, rows.get(mo, 0)] for mo in mois]
+            tot = total((">=", debut))
+        else:
+            periode = "jour"; debut = auj.isoformat()
+            rows = dict(q("p.heure", " group by p.heure", ("=", debut)))
+            serie = [[str(h) + "h", rows.get(h, 0)] for h in range(24)]
+            tot = total(("=", debut))
+        return 200, {"periode": periode, "role": role, "total": tot, "serie": serie}
     if op == "utilisateurs":
         q = fold(str(c.get("q", "")).strip())[:60]; role = str(c.get("role", "")); reg = str(c.get("region", "")); etu = str(c.get("etudes", ""))
         cle_mat = hcle("eleve", q) if q else ""
@@ -2604,7 +2765,17 @@ def admin_api(c, ip):
     if op == "couts":
         j30 = [(auj - datetime.timedelta(days=i)).isoformat() for i in range(29, -1, -1)]
         use = dict(sql("select jour, sum(n) from usage where jour>=? group by jour", (j30[0],)).fetchall())
-        return 200, {"jours": [[j[5:], use.get(j, 0)] for j in j30], "total_30j": sum(use.values()), "total": sql("select coalesce(sum(n),0) from usage").fetchone()[0]}
+        debut_mois = auj.replace(day=1).isoformat()
+        q_mois = sql("select coalesce(sum(n),0) from usage where jour>=?", (debut_mois,)).fetchone()[0]
+        depense_mois = q_mois * COUT_QUESTION_F
+        seuil = _alerte_seuil()
+        return 200, {"jours": [[j[5:], use.get(j, 0)] for j in j30], "total_30j": sum(use.values()), "total": sql("select coalesce(sum(n),0) from usage").fetchone()[0],
+                     "questions_mois": q_mois, "depense_mois": depense_mois, "seuil_alerte": seuil, "alerte_depassee": bool(seuil) and depense_mois >= seuil}
+    if op == "alerte_seuil_definir":
+        try: n = max(0, int(c.get("seuil", 0)))
+        except Exception: n = 0
+        sql("insert into reglages(cle,val) values('alerte_budget',?) on conflict(cle) do update set val=excluded.val", (str(n),))
+        return 200, {"ok": True, "seuil": n}
     if op == "regions":
         reg = {}; vil = {}
         for r in sql("select * from users").fetchall():
@@ -3070,12 +3241,27 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self): self._sauf(self._post)
 
+    GATE_EXEMPT = {"/health", "/api/acces", "/whatsapp", "/api/sms", "/manifest.webmanifest", "/sw.js",
+                   "/logo-anime-texte.svg", "/logo-anime-splash.svg", "/logo-anime.svg",
+                   "/icon-192.png", "/icon-512.png", ADMIN_PATH}
+
+    def _passe_la_barriere(self, p):
+        """Avant le lancement officiel, seuls le tableau de bord admin et quelques fichiers techniques
+        restent accessibles sans le code d'accès visiteur (cookie posé par /api/acces)."""
+        if p in self.GATE_EXEMPT or p.startswith("/api/admin"): return True
+        for part in (self.headers.get("Cookie") or "").split(";"):
+            part = part.strip()
+            if part.startswith("acc="): return acces_cookie_valide(part[4:])
+        return False
+
     def _get(self):
         p = self.path.split("?")[0]
         if TRUST_PROXY and self.headers.get("X-Forwarded-Proto") == "http" and p != "/health":
             # Render termine déjà le HTTPS, mais on force aussi ici par sécurité (défense en profondeur).
             dest = "https://" + (self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "") + self.path
             self.send_response(301); self.send_header("Location", dest); self.send_header("Strict-Transport-Security", "max-age=63072000; includeSubDomains"); self.end_headers(); return
+        if not site_ouvert() and not self._passe_la_barriere(p):
+            return self.envoyer(200, PAGE_BIENTOT_HTML, "text/html; charset=utf-8")
         if p == "/whatsapp":
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             if q.get("hub.mode", [""])[0] == "subscribe" and WA_VERIFY and q.get("hub.verify_token", [""])[0] == WA_VERIFY:
@@ -3260,6 +3446,11 @@ class H(BaseHTTPRequestHandler):
         if p.split("?")[0] == "/api/sms": return self.recevoir_sms(brut)
         try: c = json.loads(brut.decode("utf8"))
         except Exception: return self.envoyer(400, {"error": "Requête invalide."})
+        if p.split("?")[0] == "/api/acces":
+            code, rep, empreinte = acces_definir(c if isinstance(c, dict) else {}, self.ip())
+            return self.envoyer(code, rep, cookie=None, entetes=({"Set-Cookie": "acc=%s; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000" % empreinte} if empreinte else None))
+        if not site_ouvert() and not self._passe_la_barriere(p.split("?")[0]):
+            return self.envoyer(403, {"error": "Accès pas encore ouvert."})
         if not isinstance(c, dict): return self.envoyer(400, {"error": "Requête invalide."})
         if isinstance(c, dict): c.pop("_p", None)
         if p == "/api/register": code, rep = inscrire(c, self.ip()); self.envoyer(code, rep)
@@ -3375,6 +3566,7 @@ class H(BaseHTTPRequestHandler):
             self.envoyer(200, {"ok": True, "id": eid, "titre": titre})
         elif p == "/api/admin/api": code, rep = admin_api(c, self.ip()); self.envoyer(code, rep)
         elif p == "/api/admin/code": code, rep = admin_code_definir(c, self.ip()); self.envoyer(code, rep)
+        elif p == "/api/admin/code-visiteur": code, rep = visiteur_code_definir(c, self.ip()); self.envoyer(code, rep)
         elif p == "/api/admin/telecharger":
             err = admin_auth(c, self.ip())
             if err: return self.envoyer(*err)
