@@ -86,9 +86,11 @@ create table if not exists actions_admin(id integer primary key, t real, action 
 LIMITE = int(os.environ.get("DAILY_LIMIT", "0"))  # 0 = aucune limite de questions
 CHAMP_CLE = {"eleve": "matricule", "enseignant": "tel", "parent": "tel", "visiteur": "tel"}
 TRUST_PROXY = os.environ.get("TRUST_PROXY", "") == "1"
-for _c in ("pin text", "pin_essais integer default 0", "pin_bloque real default 0", "vu real default 0", "bloque integer default 0", "notif_vu real default 0"):
+for _c in ("pin text", "pin_essais integer default 0", "pin_bloque real default 0", "vu real default 0", "bloque integer default 0", "notif_vu real default 0", "dernier_matiere text", "dernier_niveau text"):
     try: DB.execute("alter table users add column " + _c); DB.commit()
     except sqlite3.OperationalError: pass
+try: DB.execute("alter table notions add column matiere text"); DB.commit()
+except sqlite3.OperationalError: pass
 try: DB.execute("alter table cours_direct add column rappel real default 0"); DB.commit()
 except Exception: pass
 try: DB.execute("alter table cours_direct add column prevu real default 0"); DB.commit()
@@ -358,11 +360,12 @@ def wa_webhook(brut, signature):
                 threading.Thread(target=wa_traiter, args=(m,), daemon=True).start()
     return 200
 
-def maj_notion(uid, titre, ok, niv):
+def maj_notion(uid, titre, ok, niv, mat=""):
     r = sql("select boite from notions where uid=? and titre=?", (uid, titre)).fetchone()
     b = (min(r[0] + 1, 5) if ok else 1) if r else (2 if ok else 1)
     due = time.strftime("%Y-%m-%d", time.localtime(time.time() + INTERV[b - 1] * 86400))
-    sql("insert into notions values(?,?,?,?,?) on conflict(uid,titre) do update set boite=?, due=?", (uid, titre, niv, b, due, b, due))
+    mat = (mat or "")[:40] or None
+    sql("insert into notions(uid,titre,niveau,boite,due,matiere) values(?,?,?,?,?,?) on conflict(uid,titre) do update set boite=?, due=?, matiere=coalesce(excluded.matiere, notions.matiere)", (uid, titre, niv, b, due, mat, b, due))
 
 def statistiques(uid):
     import datetime
@@ -392,9 +395,20 @@ def profil_complet(u):
         j = auj - datetime.timedelta(days=i)
         sept.append({"jour": ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"][j.weekday()], "n": use.get(j.isoformat(), 0)})
     mats = [{"matiere": m, "n": n} for m, n in sql("select matiere, sum(n) t from activite where uid=? group by matiere order by t desc limit 6", (u[0],)).fetchall()]
-    nots = sql("select titre, niveau, boite, due from notions where uid=? order by due", (u[0],)).fetchall()
-    maitrisees = [{"titre": t, "niveau": n} for t, n, b, _ in nots if b >= 4][:8]
-    a_revoir = [{"titre": t, "niveau": n} for t, n, b, due in nots if b <= 2 or due <= auj.isoformat()][:8]
+    dmn_r = sql("select dernier_matiere, dernier_niveau from users where id=?", (u[0],)).fetchone()
+    dm = (dmn_r[0] if dmn_r else "") or ""
+    dn = (dmn_r[1] if dmn_r else "") or ""
+    nots = sql("select titre, niveau, boite, due, matiere from notions where uid=? order by due", (u[0],)).fetchall()
+    if dn:
+        # Le niveau « en direct » choisi par l'élève passe devant celui de son inscription (il peut changer de niveau cherché).
+        filtrees = [n for n in nots if n[1] == dn]
+        if filtrees: nots = filtrees
+    if dm:
+        # Priorité à la dernière matière choisie par l'élève ; une notion sans matière connue (ancienne donnée) reste visible.
+        filtrees = [n for n in nots if not n[4] or fold(dm) in fold(n[4])]
+        if filtrees: nots = filtrees
+    maitrisees = [{"titre": t, "niveau": n} for t, n, b, _, _ in nots if b >= 4][:8]
+    a_revoir = [{"titre": t, "niveau": n} for t, n, b, due, _ in nots if b <= 2 or due <= auj.isoformat()][:8]
     nxt = next(((nom, seuil) for nom, seuil in RANGS if seuil > st["total"]), None)
     prec = max(seuil for nom, seuil in RANGS if seuil <= st["total"])
     prog = {"prochain": nxt[0], "reste": nxt[1] - st["total"], "pct": int(100 * (st["total"] - prec) / (nxt[1] - prec))} if nxt else {"prochain": "", "reste": 0, "pct": 100}
@@ -403,9 +417,13 @@ def profil_complet(u):
     return {"user": d, "stats": st, "sept": sept, "total7": sum(x["n"] for x in sept), "matieres": mats, "progression": prog,
             "badges": badges, "maitrisees": maitrisees, "a_revoir": a_revoir, "classes": c, "meilleure_serie": st["serie"]}
 
-def defi_du_jour(uid, etudes):
+def defi_du_jour(uid, etudes, matiere=""):
     bons = lambda t: 8 <= len(t) <= 90 and not re.search(r"discipline|niveau|presentation|pe et ge", fold(t))
-    lecons = sorted({(d["niveau"], d["lecon"]) for d in DOCS if d["type"] == "cours" and bons(d["lecon"]) and (not etudes or d["niveau"] == etudes)})
+    def correspond(d, niv_actif, mat_actif):
+        return (not niv_actif or d["niveau"] == etudes) and (not mat_actif or fold(matiere) in fold(d["matiere"] + d["discipline"]))
+    # 1) son niveau ET sa dernière matière choisie ; 2) à défaut, son niveau seul ; 3) en dernier recours, n'importe quoi.
+    lecons = sorted({(d["niveau"], d["lecon"]) for d in DOCS if d["type"] == "cours" and bons(d["lecon"]) and correspond(d, True, bool(matiere))})
+    if not lecons: lecons = sorted({(d["niveau"], d["lecon"]) for d in DOCS if d["type"] == "cours" and bons(d["lecon"]) and correspond(d, True, False)})
     if not lecons: lecons = sorted({(d["niveau"], d["lecon"]) for d in DOCS if bons(d["lecon"])})
     if not lecons: return {"lecon": ""}
     n, l = lecons[int(hashlib.md5((str(uid) + time.strftime("%Y-%m-%d")).encode()).hexdigest(), 16) % len(lecons)]
@@ -498,7 +516,7 @@ def ecart_niveau(a, b):
     try: return abs(NIVEAUX.index(a) - NIVEAUX.index(b))
     except ValueError: return -1
 
-def chercher(question, niveau="", matiere="", k=6, bonus_type=None):
+def chercher(question, niveau="", matiere="", k=6, bonus_type=None, niveau_strict=True):
     q = jetons(question)
     annees = set(RE_ANNEE.findall(question))
     series = {x.upper() for x in RE_SERIE.findall(question)}
@@ -508,6 +526,9 @@ def chercher(question, niveau="", matiere="", k=6, bonus_type=None):
         d = DOCS[i]
         if matiere and "toutes" not in fold(matiere) and fold(matiere).split("-")[0][:4] not in fold(d["matiere"] + d["discipline"]):
             continue
+        if niveau and niveau_strict and ecart_niveau(niveau, d["niveau"]) != 0:
+            # Le niveau de l'élève est un vrai filtre : seul son niveau exact sort.
+            continue
         if d["type"] == "fiche_lecon" and bonus_type != "fiche_lecon": continue
         s = 0.0
         for w in q:
@@ -516,9 +537,8 @@ def chercher(question, niveau="", matiere="", k=6, bonus_type=None):
                 idf = math.log(1 + (N - DF[w] + .5) / (DF[w] + .5))
                 s += idf * f * 2.5 / (f + 1.5 * (.25 + .75 * LONG[i] / MOY))
         if s > 0:
-            if niveau:
-                # Le niveau devient une vraie priorité, plus un simple bonus : même niveau devant,
-                # niveaux voisins acceptés, niveaux éloignés fortement reculés (mais jamais exclus).
+            if niveau and not niveau_strict:
+                # Repli seulement : aucun résultat au niveau exact, on élargit avec une forte pénalité.
                 e = ecart_niveau(niveau, d["niveau"])
                 s *= 2.2 if e == 0 else (1.25 if e == 1 else (0.5 if e >= 2 else 1.0))
             if bonus_type and d["type"] in (bonus_type, "sujet"): s *= 1.6
@@ -527,11 +547,19 @@ def chercher(question, niveau="", matiere="", k=6, bonus_type=None):
                 if annees: s *= 2.5 if any(("BAC " + a) in d["lecon"] for a in annees) else 0.6
                 if series: s *= 2.5 if any(x in re.split(r"[ ,]+", d["lecon"].split("–")[1]) for x in series) else 0.6
             scores.append((s, i))
+    if not scores and niveau and niveau_strict:
+        # Rien exactement au niveau demandé : on relâche une fois, avec un repli très pénalisé (jamais caché à l'élève sans rien proposer).
+        return chercher(question, niveau, matiere, k, bonus_type, niveau_strict=False)
     scores.sort(reverse=True)
     return [DOCS[i] for _, i in scores[:k]]
 
 # ---------- Images des cours (envoyées seulement si l'élève en demande) ----------
 IMGS = [json.loads(l) for l in open(ICI / "images.jsonl", encoding="utf8")] if (ICI / "images.jsonl").exists() else []
+# Parmi les images de type "garde", celles qui n'ont AUCUN titre d'exposé déjà écrit dans l'image (vérifiées une par une
+# le 22/12/2026) : seules celles-là sont proposées comme modèles de page de garde (voir /api/modeles-garde).
+# g030.jpg (id 2391, "Le jeune Ivoirien et la lecture") est incluse ici (pas de titre écrit dessus) mais son contenu réel
+# (une mosaïque "revolution / seasonal changes") ne correspond pas du tout à son thème déclaré : à corriger ou remplacer.
+GARDES_SANS_TITRE = {2370, 2371, 2372, 2373, 2374, 2378, 2382, 2383, 2384, 2386, 2388, 2391, 2402, 2404, 2405, 2406, 2407, 2418}
 LECON_DE = {}
 for _d in DOCS: LECON_DE.setdefault(_d["source"], _d["lecon"])
 for _i in IMGS: _i["lecon"] = _i.get("lecon") or LECON_DE.get(_i["source"], "")
@@ -1506,7 +1534,13 @@ def _terminer(rep, ctx):
         sql("insert into usage values(?,?,1) on conflict(uid,jour) do update set n=n+1", (uid, ctx["jour"]))
         mat = (ctx.get("matiere") or "").strip()
         if not mat and extraits: mat = str(extraits[0].get("discipline") or "")
-        if mat: sql("insert into activite values(?,?,?,1) on conflict(uid,jour,matiere) do update set n=n+1", (uid, ctx["jour"], mat[:40]))
+        if mat:
+            sql("insert into activite values(?,?,?,1) on conflict(uid,jour,matiere) do update set n=n+1", (uid, ctx["jour"], mat[:40]))
+        # Niveau et matière « en direct » (choisis par l'élève pour cette conversation, pas forcément ceux de son inscription) :
+        # c'est eux qui doivent piloter le Défi du jour et Mes révisions, puisque l'élève peut les changer à tout moment.
+        if mat or ctx.get("niveau"):
+            sql("update users set dernier_matiere=coalesce(?, dernier_matiere), dernier_niveau=coalesce(?, dernier_niveau) where id=?",
+                (mat[:40] if mat else None, ctx.get("niveau") or None, uid))
         memoriser(uid, ctx, ctx.get("question", ""))
     m = re.search(r"\n*\s*SOURCES\s*:\s*([^\n]*)\s*$", rep, re.I)
     used = []
@@ -1516,7 +1550,7 @@ def _terminer(rep, ctx):
     notions = re.findall(r"NOTION\s*:\s*(.+?)\s*\|\s*RESULTAT\s*:\s*(juste|faux)", rep, re.I)
     rep = re.sub(r"(?im)^\s*NOTION\s*:.*$\n?", "", rep).strip()
     if uid is not None:
-        for t, r in notions[:3]: maj_notion(uid, t.strip()[:80], r.lower() == "juste", ctx["niveau"])
+        for t, r in notions[:3]: maj_notion(uid, t.strip()[:80], r.lower() == "juste", ctx["niveau"], mat)
     if uid is not None and not used and ctx.get("mode") in ("comprendre", "entrainer", "examen") and len(ctx.get("question") or "") >= 12 and not ctx.get("wa"):
         try:
             _q = (ctx.get("question") or "")[:300]
@@ -2274,6 +2308,10 @@ def expose_ia(c, u):
             for m in modeles_proches(theme, matiere, 1):
                 modele_t = m["intro"] if genre == "intro" else m["concl"]
                 if modele_t: msg += "\nExemple de style (sur un autre thème, ne pas recopier) : " + modele_t[:500]
+    elif action == "corriger":
+        texte = _txt(c.get("texte"), 4000).strip()
+        if not texte: return 400, {"error": "Rien à corriger."}
+        msg = cadre + " Voici un texte écrit pour une partie de cet exposé : « %s ». Corrige UNIQUEMENT les fautes d'orthographe, de grammaire, de conjugaison et de ponctuation. Ne change ni les idées, ni le style, ni la longueur du texte, et garde les mots de l'élève autant que possible. Réponds UNIQUEMENT par le texte corrigé, sans aucun commentaire, introduction ni guillemets." % texte
     else: return 400, {"error": "Action inconnue."}
     if action == "texte": msg += bloc_sources(c, theme + " " + titre)
     code, rep = repondre({"messages": [{"role": "user", "content": msg}], "mode": "expose", "matiere": matiere}, u[0], niveau)
@@ -3285,7 +3323,10 @@ class H(BaseHTTPRequestHandler):
             if not u: return self.envoyer(401, {"error": "non connecté"})
             if p == "/api/stats": self.envoyer(200, statistiques(u[0]))
             elif p == "/api/profil": self.envoyer(200, profil_complet(u))
-            elif p == "/api/defi": self.envoyer(200, defi_du_jour(u[0], u[6]))
+            elif p == "/api/defi":
+                _dmn = sql("select dernier_matiere, dernier_niveau from users where id=?", (u[0],)).fetchone()
+                _niv = ((_dmn[1] if _dmn else "") or u[6])
+                self.envoyer(200, defi_du_jour(u[0], _niv, (_dmn[0] if _dmn else "") or ""))
             else: self.envoyer(200, {"notions": [r[0] for r in sql("select titre from notions where uid=? and due<=? order by due limit 5", (u[0], time.strftime("%Y-%m-%d"))).fetchall()]})
         elif p in ("/fond.mp4", "/fond.jpg") or re.fullmatch(r"/nv-[a-z]{2,20}\.(mp4|jpg)", p) or re.fullmatch(r"/formation/[A-Za-z0-9-]{2,60}\.mp4", p):
             f = ICI / p[1:]
@@ -3407,7 +3448,9 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/exposes":
                 self.envoyer(200, {"exposes": [{"id": r[0], "titre": r[1], "maj": r[2]} for r in sql("select id, titre, maj from exposes where uid=? order by maj desc, id desc limit 50", (u[0],)).fetchall()]})
             elif p == "/api/modeles-garde":
-                self.envoyer(200, {"gardes": [{"id": i["id"], "matiere": i["matiere"], "theme": i["legende"]} for i in IMGS if i.get("type") == "garde"], "logos": [{"id": i["id"], "nom": i["legende"]} for i in IMGS if i.get("type") == "logo"]})
+                # Seules les images de type « garde » SANS titre d'exposé déjà écrit dedans sont proposées comme modèles
+                # (vérifié une par une le 22/12/2026) ; les autres restent dans la banque mais ne sont plus proposées ici.
+                self.envoyer(200, {"gardes": [{"id": i["id"], "matiere": i["matiere"], "theme": i["legende"]} for i in IMGS if i.get("type") == "garde" and i["id"] in GARDES_SANS_TITRE], "logos": [{"id": i["id"], "nom": i["legende"]} for i in IMGS if i.get("type") == "logo"]})
             elif p == "/api/images":
                 q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
                 self.envoyer(200, {"images": chercher_images_libre(q.get("q", [""])[0][:120], q.get("niveau", [""])[0][:10], q.get("matiere", [""])[0][:40])})
