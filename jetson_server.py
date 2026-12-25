@@ -891,12 +891,12 @@ CAS 1 — elle relève de la matière choisie, ou elle est mixte, ou tu hésites
 CAS 2 — elle relève CLAIREMENT d'une AUTRE matière scolaire de cette liste : %s. Réponds-lui alors normalement et complètement, sans rien dire sur la matière choisie : l'application ajoute elle-même un petit indice pour l'élève.
 CAS 3 — elle n'a aucun rapport avec l'école (cuisine, divertissement, vie privée, etc.) : ne la traite pas. Dis en une ou deux phrases, avec bienveillance, que cela ne fait pas partie de la matière « %s » ni de ses études, et invite-le à choisir « Toutes les matières » pour poser une question plus libre. Aucun marqueur.
 """
-def classer_matiere(question, choisie):
+def classer_matiere(question, choisie, uid=None):
     """Petit appel rapide et peu coûteux, en parallèle de la réponse : la question relève-t-elle CLAIREMENT d'une autre matière ?"""
     try:
         msg = [{"role": "system", "content": "Tu classes des questions d'élèves ivoiriens dans la matière scolaire qui leur correspond. Matières : " + ", ".join(MATIERES) + ". Réponds UNIQUEMENT par un nom exact de cette liste, ou par AUCUNE (salutation, question sur l'application, sujet sans rapport avec l'école). La matière choisie par l'élève est « " + choisie + " » : en cas de doute, ou si la question peut raisonnablement s'y rattacher (par exemple un calcul dans un problème de physique, un texte à lire en cours de français), réponds « " + choisie + " »."},
                {"role": "user", "content": str(question)[:600]}]
-        r = (appeler_ia(msg, MODELE_RAPIDE, "faible", False) or "").strip().strip("«»\".* ")
+        r = (appeler_ia(msg, modele_pour("comprendre", "faible", uid=uid), "faible", False, uid=uid) or "").strip().strip("«»\".* ")
         return next((m for m in MATIERES if fold(m) == fold(r)), "")
     except Exception: return ""
 REGLE_MATHS = """
@@ -1648,7 +1648,7 @@ def preparer(corps, uid=None, etudes="", profil=None):
     cls_res = None
     if matiere_imposee(matiere) and not prof and mode in ("comprendre", "entrainer", "quiz", "examen") and corps.get("canal") != "whatsapp" and len(dernier) > 12:
         cls_res = {}
-        def _cl(q=dernier, m=matiere, r=cls_res): r["m"] = classer_matiere(q, m)
+        def _cl(q=dernier, m=matiere, r=cls_res, u=uid): r["m"] = classer_matiere(q, m, uid=u)
         cls_t = threading.Thread(target=_cl, daemon=True); cls_t.start(); cls_res["t"] = cls_t
     if sujet_fig and not figures:
         figures = chercher_images(recherche, extraits, niveau, matiere, 4, "figure_sujet")
