@@ -1,0 +1,1816 @@
+[
+{
+"id": "c0",
+"niveau": "6e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "La Constitution de la Côte d’Ivoire",
+"d": 1,
+"q": "Complète la phrase suivante avec les composantes de la constitution Ivoirienne :\n« Chapitres, préambule, articles, titres »\nLa constitution Ivoirienne est composée d’un…… de …… de ……et d’ ……",
+"r": "La constitution Ivoirienne est composée d’un préambule, de titres, de chapitres et d’articles.",
+"l": [
+"6edh.5"
+],
+"p": 99
+},
+{
+"id": "c1",
+"niveau": "6e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Le droit international humanitaire",
+"d": 1,
+"q": "Parmi les pratiques suivantes, relève celles qui sont des règles du DIH.\na- Ne jamais s’attaquer aux femmes, aux enfants et aux personnes âgées.\nb- Ne pas venir en aide aux blessés et autres victimes des conflits armés.\nc- Tuer tous les ennemis capturés.\nd- Ne pas utiliser d’armes chimiques pendant les conflits armés.",
+"r": "a- Ne jamais s’attaquer aux femmes, aux enfants et aux personnes âgées\nd- Ne pas utiliser d’armes chimiques pendant les conflits armés.",
+"l": [
+"6edh.3"
+],
+"p": 99
+},
+{
+"id": "c2",
+"niveau": "6e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les activités du secteur primaire",
+"d": 1,
+"q": "Complétez la définition suivante avec les mots ou expressions qui suivent : végétales, secteur primaire, production.\nLes activités du …… sont des activités liées à la…… des ressources animales et ……",
+"r": "Les activités du secteur primaire sont des activités liées à la production des ressources animales et végétales.",
+"l": [
+"6edh.8"
+],
+"p": 99
+},
+{
+"id": "c3",
+"niveau": "6e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les droits de l’enfant",
+"d": 1,
+"q": "Parmi les propositions suivantes, relève les cas de violation des droits de l’Enfant.\n1-Participer aux travaux domestiques ;\n2-Tu es contraint(e) de dormir à même le sol à la maison ;\n3-Tu ne manges qu’une fois par jour ;\n4-Ton père exige que tu ranges ta chambre chaque jour ;\n5- Tu es conduit à l’hôpital dès que tu tombes malade.",
+"r": "2-Tu es contraint(e) de dormir à même le sol à la maison ;\n3-Tu ne manges qu’une fois par jour ;",
+"l": [
+"6edh.2"
+],
+"p": 99
+},
+{
+"id": "c7",
+"niveau": "6e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les règles de vie en famille et en communauté",
+"d": 1,
+"q": "Relève parmi les affirmations suivantes relatives aux bienfaits du respect des règles de vie en famille et en communauté, relève celles qui sont justes.\nLe respect des principes et règles de vie en famille et en communauté favorise :\na-Le bonheur familial\nb-Les mauvais résultats scolaires\nc-La violence en famille\nd-Une éducation de qualité\ne-Exclusion de l’individu\nf- La cohésion sociale",
+"r": "Le respect des principes et règles de vie en famille et en communauté favorise :\na-Le bonheur familial\nd-Une éducation de qualité\nf- La cohésion sociale",
+"l": [
+"6edh.4"
+],
+"p": 99
+},
+{
+"id": "c8",
+"niveau": "6e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les règles de la circulation routière",
+"d": 1,
+"q": "Voici deux ensembles. L’ensemble A regroupe les formes des panneaux de signalisation et l’ensemble B leurs significations\nA-Les formes des panneaux B-Les significations des panneaux\n1-ronde et de fond rouge a-obligation\n2-carrée ou rectangle b-danger\n3-triangulaire et de fond rouge c-interdiction\n4-ronde à fond bleu d-localisation ou d’indication",
+"r": "1-c ; 2-d ; 3-b ; 4-a",
+"l": [
+"6edh.7"
+],
+"p": 99
+},
+{
+"id": "c11",
+"niveau": "6e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "L’entretien du cadre de vie",
+"d": 1,
+"q": "Voici une liste de pratiques. Relève celles qui rendent le cadre de vie insalubre.\nLes pratiques qui rendent le cadre de vie insalubre sont :\na- Le ramassage quotidien des ordures ménagères ;\nb- L’utilisation de l’eau de pluie pour l’entretien des toilettes ;\nc-Faire les selles dans la nature ;\nd- Le déversement des ordures dans les caniveaux",
+"r": "Les pratiques qui rendent le cadre de vie insalubre sont :\nc- Faire les selles dans la nature ;\nd- Le déversement des ordures dans les caniveaux.",
+"l": [
+"6edh.11"
+],
+"p": 5
+},
+{
+"id": "c12",
+"niveau": "6e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "L’entretien du cadre de vie",
+"d": 1,
+"q": "Indique V pour vrai ou F pour faux à chacune des informations ci-dessous relatives à l’importance de l’entretien du cadre de vie.\nL’entretien du cadre de vie permet de/d’ : V/F\n1-éviter les maladies\n2-accroître certaines infections\n3-donner une meilleure qualité de vie à la population",
+"r": "L’entretien du cadre de vie permet de/d’ : V/F\n1-éviter les maladies V\n2-accroître certaines infections F\n3-donner une meilleure qualité de vie à la population V.",
+"l": [
+"6edh.11"
+],
+"p": 99
+},
+{
+"id": "c30",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Combustion d’un gaz dans l’air",
+"d": 1,
+"q": "1- Définis une combustion incomplète.\n2- Indique la couleur de la flamme au cours de la combustion incomplète du butane.\n3- Nomme les produits de la combustion incomplète du butane.",
+"r": "1- Une combustion est incomplète s’il y a insuffisance de gaz oxygène.\n2- La flamme est jaune fuligineuse.\n3- Le dioxyde de carbone, l’eau, le carbone et le monoxyde de carbone.",
+"l": [
+"6phy.1",
+"6phy.10"
+],
+"p": 99
+},
+{
+"id": "c31",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Combustion d’un gaz dans l’air",
+"d": 2,
+"q": "Un groupe d’élèves allume un labo gaz contenant du butane. Ce gaz brûle avec une flamme bleue. Ce groupe se propose d’identifier les produits de cette combustion.\nTu es membre du groupe, propose ta solution.\n1- Nomme le type de combustion réalisé par le groupe.\n2- Cite les produits de cette combustion.\n3- Explique comment identifier les produits de cette combustion.\n4- Ecris l’équation chimique littérale de cette combustion.",
+"r": "1- Une combustion complète.\n2- Les produits sont l’eau et le dioxyde de carbone.\n3- L’eau bleuit le sulfate de cuivre anhydre et le dioxyde de carbone trouble l’eau de chaux.\n4- butane + gaz oxygène → dioxyde de carbone + eau",
+"l": [
+"6phy.1",
+"6phy.10"
+],
+"p": 99
+},
+{
+"id": "c32",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Dangers des combustions",
+"d": 1,
+"q": "Ecris le numéro du danger de la combustion suivi de la lettre correspondante à sa définition.\nDanger des combustions Définition\n1) Explosion\n2) Asphyxie\n3) Incendie\n4) Intoxication\na- difficulté respiratoire\nb- état dû à l’action d’un produit toxique\nc- feu d’artifice\nd- éclatement violent\ne- feu de grande ampleur",
+"r": "1) d ; 2) a ; 3) e ; 4) b",
+"l": [
+"6phy.1",
+"6phy.11"
+],
+"p": 99
+},
+{
+"id": "c34",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Dangers des combustions",
+"d": 2,
+"q": "Mets les groupes de mots en ordre pour obtenir une phrase correcte en rapport avec les dangers des combustions.\nLe triangle / d’un combustible / source de chaleur ./ de feu est constitué / d’un comburant/ et d’une",
+"r": "Le triangle de feu est constitué d’un combustible , d’un comburant et d’une source de chaleur",
+"l": [
+"6phy.1",
+"6phy.11"
+],
+"p": 99
+},
+{
+"id": "c36",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Volume d’un liquide et d’un solide",
+"d": 1,
+"q": "Complète les phrases suivantes avec les mots qui conviennent :\n1- Le volume d’un corps est …… occupé par ce corps.\n2- L’unité légale de volume est le……de symbole est ……\n3- La …… d’un récipient est la quantité de liquide qu’il peut contenir.\n4- L’unité légale de capacité est le …… de symbole ……",
+"r": "1- Le volume d’un corps est l’espace occupé par ce corps.\n2- L’unité légale de volume est le mètre cube, de symbole m³.\n3- La capacité d’un récipient est la quantité de liquide qu’il peut contenir.\n4- L’unité légale de capacité est le litre, de symbole L.",
+"l": [
+"6phy.1",
+"6phy.12"
+],
+"p": 99
+},
+{
+"id": "c40",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Masse d’un solide et d’un liquide",
+"d": 1,
+"q": "Complète les phrases ci-dessous.\na) La masse d’un corps est une grandeur mesurée à l’aide d’une ……\nb) L’unité légale de masse est le ……",
+"r": "a) La masse d’un corps est une grandeur mesurée à l’aide d’une balance.\nb) L’unité légale de masse est le kilogramme.",
+"l": [
+"6phy.1",
+"6phy.13"
+],
+"p": 99
+},
+{
+"id": "c41",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Masse d’un solide et d’un liquide",
+"d": 1,
+"q": "Indique les différentes étapes pour mesurer la masse d’un liquide par simple pesée.",
+"r": "Pour mesurer la masse d’un liquide par simple pesée, il faut :\n- peser le récipient vide et noter sa masse m1 ;\n- peser le récipient contenant le liquide et noter sa masse m2 ;\n- déterminer la masse du liquide en faisant la différence entre les deux masses m= m2– m1.",
+"l": [
+"6phy.1",
+"6phy.13"
+],
+"p": 99
+},
+{
+"id": "c43",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Court-circuit et protection des installations électriques",
+"d": 2,
+"q": "Cite deux causes à l’origine d’un court-circuit dans une installation électrique domestique.",
+"r": "Contact entre deux fils conducteurs dénudés.\n- Contact entre deux fils conducteurs dont l’isolant est détérioré.",
+"l": [
+"6phy.3"
+],
+"p": 99
+},
+{
+"id": "c45",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Solides et liquides",
+"d": 1,
+"q": "a. Cite une propriété des solides.\nb. Cite une propriété qui distingue les solides compacts des solides divisés.",
+"r": "a. Les solides sont saisissables entre les doigts.\nb. Les solides compacts ont une forme propre alors que les solides divisés n’ont pas de forme propre.",
+"l": [
+"6phy.4"
+],
+"p": 1
+},
+{
+"id": "c47",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Température d’un corps",
+"d": 2,
+"q": "Complète les phrases ci-dessous avec les mots qui conviennent.\n1- Le thermomètre du laboratoire dispose …… qui contient un liquide.\n2- Le thermomètre du laboratoire est gradué en …… dont le symbole est (°C).\n3- L’unité internationale de température est le …… de symbole ……",
+"r": "1- Le thermomètre du laboratoire dispose d’un réservoir qui contient un liquide.\n2- Il est gradué en degré Celsius, de symbole °C.\n3- L’unité internationale de température est le kelvin, de symbole K.",
+"l": [
+"6phy.6"
+],
+"p": 99
+},
+{
+"id": "c48",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Les constituants de l’air",
+"d": 1,
+"q": "1- Cite deux sources de pollution de l’air.\n2- Propose une action à mener pour chaque source de pollution.",
+"r": "1- Par exemple : les ordures ménagères et les gaz d’échappement des véhicules.\n2- Par exemple : déposer les ordures dans des bacs et les faire ramasser ; entretenir les véhicules et faire régler les moteurs.",
+"l": [
+"6phy.7"
+],
+"p": 99
+},
+{
+"id": "c50",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Les constituants de l’air",
+"d": 2,
+"q": "Complète chacune des phrases suivantes avec les mots, groupe de mots ou expressions qui conviennent.\n1- L’air est un …… de plusieurs …… .\n2- L’air est constitué essentiellement de deux gaz : …… et……\n3- L’air contient en volume …… de gaz oxygène et …… de gaz Azote.",
+"r": "1- L’air est un mélange de plusieurs gaz.\n2- L’air est constitué essentiellement de deux gaz : le gaz azote et le gaz oxygène.\n3- L’air contient en volume 1/5 de gaz oxygène et 4/5 de gaz azote.",
+"l": [
+"6phy.7"
+],
+"p": 99
+},
+{
+"id": "c52",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Les changements d’état de l’eau",
+"d": 1,
+"q": "Dis comment varie la masse durant la solidification et la fusion.",
+"r": "Durant la solidification et la fusion, la masse de l’eau ne varie pas.",
+"l": [
+"6phy.8"
+],
+"p": 99
+},
+{
+"id": "c55",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Les changements d’état de l’eau",
+"d": 2,
+"q": "Un après-midi où il fait très chaud, ta tante désire boire de l’eau bien glacée. Pour cela, elle utilise une petite bouteille en verre qu’elle remplit entièrement d’eau et qu’elle ferme hermétiquement, avant de la placer dans la partie \" congélateur\" du réfrigérateur. Après une heure de temps, elle retire la bouteille et constate que cette dernière est brisée. Il t’est demandé d’expliquer pourquoi la bouteille s’est brisée.\n1. Donne le nom du phénomène qui s’est ainsi produit.\n2. Explique pourquoi la bouteille s’est brisée.\n3. Donne des conseils pour éviter une telle situation.",
+"r": "1- La solidification de l’eau.\n2- Au cours de la solidification, le volume de l’eau augmente.\n3- Il faut éviter de remplir à ras bord les récipients fermés avant de les placer dans le congélateur.",
+"l": [
+"6phy.8"
+],
+"p": 99
+},
+{
+"id": "c56",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Combustion d’un solide et d’un liquide dans l’air",
+"d": 1,
+"q": "Donne le nom du corps qui permet d’identifier le gaz carbonique",
+"r": "L’eau de chaux permet d’identifier le gaz carbonique.",
+"l": [
+"6phy.9"
+],
+"p": 1
+},
+{
+"id": "c57",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Combustion d’un solide et d’un liquide dans l’air",
+"d": 1,
+"q": "Cite les produits de la combustion de l’alcool.",
+"r": "Les produits de la combustion de l’alcool sont l’eau et le dioxyde de carbone.",
+"l": [
+"6phy.9"
+],
+"p": 2
+},
+{
+"id": "c58",
+"niveau": "6e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Combustion d’un solide et d’un liquide dans l’air",
+"d": 1,
+"q": "Nomme les réactifs de la combustion :\n- du carbone ;\n- de l’alcool.",
+"r": "les réactifs de la combustion du carbone sont le carbone et le gaz oxygène.\n- les réactifs de la combustion de l’alcool sont l’alcool et le gaz oxygène.",
+"l": [
+"6phy.9"
+],
+"p": 3
+},
+{
+"id": "c60",
+"niveau": "6e",
+"matiere": "SVT",
+"series": [],
+"lecon": "La germination d’une graine",
+"d": 1,
+"q": "Les étapes de la germination ci-dessous te sont proposées, dans le désordre.\n1- Apparition de la radicule ;\n\n2- Apparition des premières feuilles ;\n3- Apparition de la tigelle ;\n4- Gonflement de la graine.\nRange ces étapes dans l’ordre chronologique du déroulement de la germination.",
+"r": "4 ; 1 ; 3 ; 2",
+"l": [
+"6svt.2"
+],
+"p": 3
+},
+{
+"id": "c61",
+"niveau": "6e",
+"matiere": "SVT",
+"series": [],
+"lecon": "La germination d’une graine",
+"d": 1,
+"q": "Les différentes phases ci-dessous représentent les étapes de la germination d’une graine.\n1-Les deux premières feuilles apparaissent.\n2-Les cotylédons s’ouvrent\n3-La radicule pousse\n4-La tigelle s’allonge.\n5-La graine gonfle.\nRange-les dans l’ordre chronologique de leur apparition.",
+"r": "5 ; 3 ; 4 ; 2 ; 1",
+"l": [
+"6svt.2"
+],
+"p": 99
+},
+{
+"id": "c64",
+"niveau": "6e",
+"matiere": "SVT",
+"series": [],
+"lecon": "La reproduction chez les mammifères",
+"d": 1,
+"q": "Ces éléments suivants représentent des organes sexuels : vulve, pénis, testicules, prostate, ovaires, mamelles, utérus.\nRelève les organes sexuels internes.",
+"r": "Testicules, prostate, ovaires, utérus.",
+"l": [
+"6svt.3"
+],
+"p": 4
+},
+{
+"id": "c65",
+"niveau": "6e",
+"matiere": "SVT",
+"series": [],
+"lecon": "La reproduction chez les mammifères",
+"d": 1,
+"q": "Les étapes menant à la fécondationsont citées dans le désordre :\na- fusion des cellules reproductrices.\nb- émission des cellules reproductrices\nc- rapprochement des cellules sexuelles.\nd- accouplement.\nClasse ces étapes dans l’ordre chronologique de leur déroulement en te servant des lettres.",
+"r": "d ; b ; c ; a.",
+"l": [
+"6svt.3"
+],
+"p": 4
+},
+{
+"id": "c66",
+"niveau": "6e",
+"matiere": "SVT",
+"series": [],
+"lecon": "Les actions néfastes de l’homme sur l’environnement",
+"d": 1,
+"q": "Les mots et groupes de mots suivants sont relatifs aux actions de destruction des ressources naturelles et leurs conséquences : déboisement,cultures extensives,érosion des sols,feux de brousses, désorganisation de la structure du sol.\nRelève les conséquences des actions de destruction des ressources naturelles.",
+"r": "érosion des sols, désorganisation de la structure du sol.",
+"l": [
+"6svt.7"
+],
+"p": 3
+},
+{
+"id": "c69",
+"niveau": "6e",
+"matiere": "SVT",
+"series": [],
+"lecon": "La croissance des plantes à fleurs",
+"d": 1,
+"q": "Les affirmations suivantes sont relatives à l’influence de l’eau dans la croissance des plantes à fleurs.\n1-Les plants de maïs se développent normalement par un apport d’une quantité convenable d’eau.\n2-Les plants de maïs se fanent et meurent par excès d’eau.\n3-Les plants de maïs ne se fanent pas par manque d’eau.\nRéponds par vrai ou faux a chacune d’elles, en utilisant les chiffres.",
+"r": "1 : vrai ; 2 : vrai ; 3 : faux.",
+"l": [
+"6svt.5"
+],
+"p": 99
+},
+{
+"id": "c73",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les grossesses précoces",
+"d": 1,
+"q": "Voici des mots et groupes de mots. Utilise-les pour compléter la définition de grossesses précoces.\na) elles sont contractées après le premier rapport sexuel ;\nb) elles surviennent trop tôt chez une jeune fille ;\nc) elles surviennent juste après le mariage.\nLes grossesses sont précoces quand ……",
+"r": "Les grossesses sont précoces quand elles surviennent trop tôt chez une jeune fille.",
+"l": [
+"5edh.11"
+],
+"p": 4
+},
+{
+"id": "c75",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "L’hygiène publique",
+"d": 1,
+"q": "Parmi les règles ci-dessous, relève celles qui sont relatives aux règles d’hygiène publique.\nLes règles d’hygiène publique consistent à :\na-utiliser de façon adéquate les équipements publics\nb-tondre régulièrement la pelouse\nc-verser les eaux usées dans les rues\nd-maintenir propre les équipements utilisés",
+"r": "Les règles d’hygiène publique consistent à :\na-utiliser de façon adéquate les équipements publics\nb-tondre régulièrement la pelouse\nd-maintenir propre les équipements utilisés.",
+"l": [
+"5edh.13"
+],
+"p": 99
+},
+{
+"id": "c76",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "La gestion des ordures ménagères",
+"d": 1,
+"q": "Utilise les mots et groupes de mots ci-dessous pour compléter la définition de «ordures ménagères».\n1- ménages\n2-déchets alimentaires\n3-sont constituées\n4-vestimentaires\nLes ord ures ménagères …… par des …… et\n……produits par les…… .",
+"r": "Les ordures ménagères sont constituées par des déchets alimentaires et vestimentaires produits par les ménages.",
+"l": [
+"5edh.14"
+],
+"p": 3
+},
+{
+"id": "c77",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "La gestion des ordures ménagères",
+"d": 1,
+"q": "Parmi les pratiques suivantes, relève celles qui sont des règles de gestion des ordures ménagères.\nLes règles de gestion des ordures ménagères sont :\n\na- Balayer puis ramasser les déchets des ménages ;\nb- Déverser les ordures dans les caniveaux ;\nc- Mettre les ordures dans une poubelle avec couvercle.",
+"r": "Les règles de gestion des ordures ménagères sont :\na-Balayer puis ramasser les déchets des ménages ;\nc-Mettre les ordures dans une poubelle avec couvercle.",
+"l": [
+"5edh.14"
+],
+"p": 99
+},
+{
+"id": "c80",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les principes des droits de l’homme",
+"d": 1,
+"q": "Réponds par vrai (v) ou faux (f) aux affirmations sur l’importance du respect des principes des droits de l’homme.\nLe respect des principes des droits de l’homme favorise : V/F\na- La paix et la cohésion sociale\nb- La violence faite aux femmes\nc- La préservation de la vie et la dignité humaine\nd- L’incivisme",
+"r": "Le respect des principes des droits de l’homme favorise : V/F\na- La paix et la cohésion sociale V\nb- La violence faite aux femmes F\nc- La préservation de la vie et la dignité humaine V\nd- L’incivisme F",
+"l": [
+"5edh.2"
+],
+"p": 99
+},
+{
+"id": "c81",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les règles de protection des victimes de conflits",
+"d": 1,
+"q": "Parmi les propositions de définition de l’acte humanitaire, relève celle qui est juste.\nL’acte humanitaire, c’est :\na) Tout acte posé par un être humain ;\nb) L’ensemble des mesures et actes qui visent à préserver la vie et la dignité des personnes en temps de conflits.",
+"r": "L’acte humanitaire est :\nb) L’ensemble des mesures et actes qui visent à préserver la vie et la dignité des personnes en temps de conflits.",
+"l": [
+"5edh.3"
+],
+"p": 99
+},
+{
+"id": "c83",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Droits et devoirs du citoyen et la cohésion sociale",
+"d": 1,
+"q": "Voici des affirmations relatives aux avantages des devoirs de citoyen. Indique par V celles qui sont vraies et par F celles qui sont fausses.\nL’accomplissement des devoirs de citoyen favorise : V/F\na) la justice et l’équité dans les rapports sociaux\nb) le désordre et l’injustice sociale\nc)l’expression de la liberté individuelle",
+"r": "L’accomplissement des devoirs de citoyen favorise : V/F\na)la justice et l’équité dans les rapports sociaux V\nb) le désordre et l’injustice sociale F\nc)l’expression de la liberté individuelle V",
+"l": [
+"5edh.4"
+],
+"p": 99
+},
+{
+"id": "c84",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les pouvoirs politiques en Côte d’Ivoire",
+"d": 1,
+"q": "Voici des affirmations relatives aux avantages de la séparation des pouvoirs. Indique par V celles qui sont vraies et par F celles qui sont fausses.\nLa séparation des pouvoirs favorise : V/F\n1) la domination du Président de la République sur tous les pouvoirs\n2) la préservation de la paix sociale\n3) l’exercice de la démocratie.",
+"r": "La séparation des pouvoirs favorise : V/F\n1) la domination du Président de la République sur tous les pouvoirs F\n2) la préservation de la paix sociale V\n3) l’exercice de la démocratie. V",
+"l": [
+"5edh.5"
+],
+"p": 99
+},
+{
+"id": "c85",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "L’entente entre les peuples et la consolidation de la paix sociale",
+"d": 1,
+"q": "Parmi les attitudes ci-après, relève celles qui sont recommandées entre différentes communautés.\nLes attitudes recommandées entre différentes communautés sont :\na) être tolérant ;\nb) être critique envers les autres ;\nc) être indifférent aux autres ;\nd) être amical dans ses rapports avec les autres.",
+"r": "Les attitudes recommandées entre différentes communautés sont :\na) être tolérant ;\nd) être amical dans ses rapports avec les autres.",
+"l": [
+"5edh.7"
+],
+"p": 3
+},
+{
+"id": "c87",
+"niveau": "5e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les comportements responsables sur les engins à deux roues",
+"d": 1,
+"q": "Voici des affirmations relatives aux avantages du respect des règles de la circulation routière, relève celles qui sont justes.\nLe respect des règles de la circulation routière favorise :\na) la baisse du prix du carburant ;\nb) la fluidité routière ;\nc) la préservation du bitume ;\nd) la sécurité des usagers.",
+"r": "Le respect des règles de la circulation routière favorise :\nb) la fluidité routière ;\nd) la sécurité des usagers.",
+"l": [
+"5edh.8"
+],
+"p": 99
+},
+{
+"id": "c137",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Adaptation d’un générateur à un récepteur",
+"d": 2,
+"q": "Une lampe électrique de 3,5 V est branchée aux bornes d’un générateur de 6 V.\n1. Dis si la lampe électrique est adaptée, en sous-tension ou en surtension.\n2. Justifie ta réponse.",
+"r": "1. La lampe est en surtension.\n2. La tension du générateur est plus élevée que celle de la lampe.",
+"l": [
+"5phy.1"
+],
+"p": 4
+},
+{
+"id": "c138",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Dilatation des solides",
+"d": 1,
+"q": "1- Dis ce qui se passera si une tige en fer est chauffée.\n2- Nomme ce phénomène physique.",
+"r": "1- La tige de fer va s’allonger.\n2- C’est la dilatation (dilatation linéaire).",
+"l": [
+"5phy.1",
+"5phy.11"
+],
+"p": 99
+},
+{
+"id": "c139",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Dilatation des solides",
+"d": 1,
+"q": "Cite les facteurs dont dépend la dilatation d’un solide.",
+"r": "La dilation d’un solide dépend de sa nature, de sa température et de ses dimensions initiales.",
+"l": [
+"5phy.1",
+"5phy.11"
+],
+"p": 99
+},
+{
+"id": "c142",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Dilatation des gaz",
+"d": 2,
+"q": "Réarrange les mots ci-dessous de sorte à obtenir une phrase correcte en rapport avec la dilatation des gaz.\ninitial./des gaz/du volume/La dilatation",
+"r": "La dilatation des gaz dépend du volume initial.",
+"l": [
+"5phy.1",
+"5phy.13"
+],
+"p": 99
+},
+{
+"id": "c143",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Intensité du courant électrique",
+"d": 2,
+"q": "1. Donne :\n1.1. l’unité internationale de mesure de l’intensité du courant électrique ;\n1.2. son symbole.\n2.Énonce la loi des intensités du courant électrique dans un circuit électrique en série.",
+"r": "1.1. L’unité internationale est l’ampère.\n1.2. Son symbole est A.\n2. Dans un circuit en série, l’intensité du courant électrique est la même en tout point du circuit.",
+"l": [
+"5phy.4"
+],
+"p": 99
+},
+{
+"id": "c144",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Intensité du courant électrique",
+"d": 2,
+"q": "Écris à la suite de chaque proposition la lettre V si elle est vraie ou la lettre F si elle est fausse.\n1. L’unité internationale de l’intensité du courant est l’ampère. ……\n2. L’ampèremètre est l’instrument de mesure de l’intensité du courant électrique. ……\n3. L’ampèremètre possède une seule borne. ……\n4. L’intensité du courant électrique se note I. ……",
+"r": "1. L’unité internationale de l’intensité du courant est l’ampère. ...V ...\n2. L’ampèremètre est l’appareil de mesure de l’intensité du courant électrique. ... V ...\n3. L’ampèremètre possède une seule borne. ... F ...\n4. l’intensité du courant électrique se note I. ... V ...",
+"l": [
+"5phy.4"
+],
+"p": 99
+},
+{
+"id": "c146",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Tension électrique",
+"d": 2,
+"q": "Effectue les conversions suivantes :\n1kV = ……V 100mV = ……V 900V = ……kV",
+"r": "1 kV = 1 000 V\n100 mV = 0,1 V\n900 V = 0,9 kV",
+"l": [
+"5phy.5"
+],
+"p": 99
+},
+{
+"id": "c147",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Tension électrique",
+"d": 2,
+"q": "Ton voisin de classe de 5e achète une lampe électrique pour éclairer sa chambre. Sur cette lampe, est inscrite 220 V. Pour son ami présent à l’achat de lampe électrique, cette valeur représente l’intensité du courant électrique. Ton voisin ne partage pas son avis.\nIl te sollicite pour les départager.\n1. Donne l’unité légale de la tension électrique.\n2. Précise le symbole de cette unité.\n3. Dis ce que représente 220V inscrit sur la lampe électrique.",
+"r": "1- L’unité légale de la tension électrique est le volt.\n2- Le symbole de volt est V.\n3- 220 V représente la tension électrique.",
+"l": [
+"5phy.5"
+],
+"p": 99
+},
+{
+"id": "c149",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Pression atmosphérique",
+"d": 2,
+"q": "Réarrange les mots suivants de sorte à obtenir une phrase correcte en rapport avec la prévision du temps.\nIl y a risque de mauvais temps :/cette zone est appelée /basse pression ou dépression. / Si la pression atmosphérique diminue,",
+"r": "Si la pression atmosphérique diminue, il y a risque de mauvais temps : cette zone est appelée zone de basse pression ou dépression.",
+"l": [
+"5phy.6"
+],
+"p": 99
+},
+{
+"id": "c150",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Mélanges",
+"d": 1,
+"q": "Complète les phrases avec le mot ou groupe de mots qui convient.\n1- Le mélange d’eau et de sel est un……\n2- L’alcool et l’eau sont ……",
+"r": "1- Le mélange d’eau et de sel est un mélange homogène.\n2- L’alcool et l’eau sont miscibles.",
+"l": [
+"5phy.7"
+],
+"p": 3
+},
+{
+"id": "c151",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Mélanges",
+"d": 1,
+"q": "Complète les phrases avec le mot ou groupe de mots qui convient.\n1- Le mélange d’eau et de sable est un……\n2- Le mélange d’eau et d’huile forme une ……après agitation.",
+"r": "1- Le mélange d’eau et de sable est un mélange hétérogène.\n2- Le mélange d’eau et d’huile forme une émulsion après agitation.",
+"l": [
+"5phy.7"
+],
+"p": 3
+},
+{
+"id": "c153",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Mélanges",
+"d": 2,
+"q": "On ajoute dans un verre à pied contenant de l’eau un petit carreau de sucre. On obtient un mélange homogène.\n1. Définis un mélange homogène.\n2. Indique pour ce mélange, le solvant et le soluté.",
+"r": "1.Un mélange homogène est un mélange dans lequel on ne distingue plus les constituants.\n2. Le solvant est l’eau et le soluté est le sucre.",
+"l": [
+"5phy.7"
+],
+"p": 99
+},
+{
+"id": "c154",
+"niveau": "5e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Combustion du carbone",
+"d": 2,
+"q": "On réalise la combustion complète du carbone dans du dioxygène.\n1. Nomme le produit obtenu lors de cette combustion.\n2. Identifie le produit obtenu.\n3. Ecris l’équation-bilan de la réaction chimique.",
+"r": "1. Le dioxyde de carbone.\n2. Le dioxyde de carbone trouble l’eau de chaux.\n3. C + O₂ → CO₂",
+"l": [
+"5phy.9"
+],
+"p": 99
+},
+{
+"id": "c158",
+"niveau": "5e",
+"matiere": "SVT",
+"series": [],
+"lecon": "La nutrition des plantes sans chlorophylle",
+"d": 1,
+"q": "Les mots et expressions ci – dessous se rapportent à quelques conséquences de la nutrition des champignons microscopiques sur la vie de l’homme.\nMuguets, yaourt, lait caillé, teigne, dartres, antibiotiques, fromage, pain, attiéké, bière, intoxication alimentaire, pieds d’athlète, production de toxine.\nRelève les mots ou expressions qui se rapportent aux conséquences négatives de la nutrition des champignons microscopiques",
+"r": "Muguets, teigne, dartres ; intoxication alimentaire, pieds d’athlète, production de toxine.",
+"l": [
+"5svt.4"
+],
+"p": 3
+},
+{
+"id": "c190",
+"niveau": "3e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les devoirs des parents",
+"d": 1,
+"q": "Dans la liste ci-dessous d’attitudes et de comportements, relève ceux qui sont des devoirs de parents.\nLes devoirs de parents sont :\na- de traiter les enfants sans discriminations ;\nb- d’imposer une religion à l’Enfant ;\nc- de donner toujours de l’argent à l’enfant ;\nd- d’assurer la santé de l’Enfant.",
+"r": "Les devoirs de parents sont :\na- de traiter les enfants sans discriminations ;\nd- d’assurer la santé de l’Enfant.",
+"l": [
+"3edh.1"
+],
+"p": 99
+},
+{
+"id": "c192",
+"niveau": "3e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "La justice et les personnes vulnérables",
+"d": 1,
+"q": "Voici une liste de mécanismes juridiques utilisés en cas de violences faites aux personnes vulnérables. Classe-les de 1 à 4 selon l’ordre d’intervention de la procédure judiciaire.\na-La Cour d’Appel ;\nb-La police ou la gendarmerie ;\nc-La Cour de cassation ;\nd-Le Tribunal de 1ère Instance.",
+"r": "1- b-La police ou la gendarmerie ;\n2- d-Le Tribunal de 1ère Instance ;\n3- a-La Cour d’Appel ;\n4- c-La Cour de cassation.",
+"l": [
+"3edh.3"
+],
+"p": 99
+},
+{
+"id": "c193",
+"niveau": "3e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les organisations humanitaires",
+"d": 1,
+"q": "Voici des affirmations relatives aux actions des organisations humanitaires. Ecris V en face de celles qui sont vraies et F en face de celles qui sont fausses.\nLes actions menées par les organisations humanitaires sont :\n1- offrir des vivres aux victimes des catastrophes naturelles ;\n2- rechercher les criminels de guerre ;\n3- construire des abris pour les déplacés de guerre ;\n4- rapprocher les familles des victimes des conflits ;\n5- construire des écoles.\n6- Convoyer des armes aux belligérants",
+"r": "Vrai = 1 ; 3 ; 4 ; 5\nFaux = 2 ; 6",
+"l": [
+"3edh.2"
+],
+"p": 99
+},
+{
+"id": "c196",
+"niveau": "3e",
+"matiere": "EDHC",
+"series": [],
+"lecon": "Les biens publics",
+"d": 1,
+"q": "Voici une liste de pratiques. Indique celles qui sont des pratiques de dégradation des biens publics.\na) Balayer les rues tous les jours ;\nb) déverser les eaux usées sur la voie ;\nc) Décorer les murs du lycée avec des graffiti ;\nd) Casser et incendier les autobus ;\ne) Puiser l’eau du robinet pour arroser les arbres plantés dans son enceinte ;\nf) Payer soi-même l’entretien du véhicule de service ;\ng) Jeter des ordures dans les caniveaux.",
+"r": "Réponses : b ; c ; d ; g",
+"l": [
+"3edh.7"
+],
+"p": 99
+},
+{
+"id": "c197",
+"niveau": "3e",
+"matiere": "Français",
+"series": [],
+"lecon": "Tout, même, tel",
+"d": 2,
+"q": "Ecris correctement les mots entre parenthèses.\nP1 : Les assiettes (même) anciennes ont de la valeur.\nP2 : (tout) les villageois sont réunis sous l’arbre à palabre.\nP3 : (Tel) furent les paroles que prononça Konan.",
+"r": "P1 : même (adverbe, donc invariable).\nP2 : Tous les villageois.\nP3 : Telles furent les paroles.",
+"l": [
+"3frag.9"
+],
+"p": 99
+},
+{
+"id": "c208",
+"niveau": "3e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Masse et poids d’un corps",
+"d": 1,
+"q": "a- Donne le nom de l’instrument qui sert à peser un corps.\nb- Indique la grandeur mesurée avec une balance.\nc- Donne l’unité internationale de cette grandeur.",
+"r": "a- La balance\nb- La masse\nc- Le kilogramme",
+"l": [
+"3phy.1"
+],
+"p": 4
+},
+{
+"id": "c209",
+"niveau": "3e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Masse et poids d’un corps",
+"d": 1,
+"q": "1- Donne l’expression de la masse volumique d’un corps.\n2- Calcule en g/cm3 puis en kg/dm3 la masse volumique d’un objet en bois de masse m = 600 g et de volume v = 1 000 cm3.\n3- Détermine la densité de ce bois.",
+"r": "1- a = m/v\n2- a = 600/1000 = 0,6 g/cm3 ou 0,6 kg/dm3.\n3- d = 0,6/1 = 0,6",
+"l": [
+"3phy.1"
+],
+"p": 4
+},
+{
+"id": "c210",
+"niveau": "3e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Masse et poids d’un corps",
+"d": 1,
+"q": "a- Donne l’expression du poids d’un corps.\nb- Calcule le poids d’un paquet de ciment de masse m = 50 kg en un lieu où g = 10 N/kg.\nc- Calcule le poids de ce même paquet de ciment sur la lune où g = 1,6 N/kg.",
+"r": "a- P = m × g\nb- P = 50 × 10 = 500 N\nc- P = 50 × 1,6 = 80 N",
+"l": [
+"3phy.1"
+],
+"p": 5
+},
+{
+"id": "c211",
+"niveau": "3e",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Masse et poids d’un corps",
+"d": 2,
+"q": "Un morceau de métal a une masse m = 540 g pour un volume v = 200 cm3.\n1- Détermine la masse volumique a de ce métal en g/cm3 puis en kg/dm3.\n2- Détermine sa densité d.",
+"r": "1. a = m / v = 540 / 200 = 2,7 g/cm3 = 2,7 kg/dm3\n2. d = a / aeau = 2,7 / 1 = 2,7",
+"l": [
+"3phy.1"
+],
+"p": 99
+},
+{
+"id": "c221",
+"niveau": "2nde",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Ions et molécules",
+"d": 2,
+"q": "Soient deux nucléides de numéro atomique Z =20 et Z = 17.\n1- Écris les formules électroniques.\n2- Identifie-les.\n3- Donne les formules des ions correspondants.\n4- Écris la formule du composé le plus simple formé par ces deux éléments.\n5- Dis si le composé est ionique ou moléculaire.",
+"r": "1- Z = 20 : K²L⁸M⁸N² ; Z = 17 : K²L⁸M⁷.\n2- Z = 20 : le calcium (Ca) ; Z = 17 : le chlore (Cl).\n3- L’ion calcium Ca²⁺ et l’ion chlorure Cl⁻.\n4- CaCl₂ (chlorure de calcium).\n5- Le composé est ionique.",
+"l": [
+"2phyc.15",
+"2phyc.23"
+],
+"p": 99
+},
+{
+"id": "c222",
+"niveau": "2nde",
+"matiere": "Physique-Chimie",
+"series": [],
+"lecon": "Équation-bilan d’une réaction chimique",
+"d": 1,
+"q": "Équilibre les équations-bilan de réactions chimiques suivantes :\n\nAl + S ⟶Al2S3\nFe + O2⟶Fe2O3\nPbO + C ⟶Pb + CO2\nC3H8 + Cl2⟶C + HCl\nC2H6O + O2⟶ CO2 + H2O",
+"r": "2Al + 3S ⟶Al2S3\n4Fe + 3O2⟶2Fe2O3\n2PbO + C ⟶2Pb + CO2\nC3H8 + 4Cl2⟶3C + 8HCl\nC2H6O + 3O2⟶2CO2 + 3H2O",
+"l": [
+"2phyc.17",
+"2phyc.25"
+],
+"p": 99
+},
+{
+"id": "c226",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"A"
+],
+"lecon": "La transmission du message nerveux",
+"d": 1,
+"q": "Décris le trajet du message nerveux dans un réflexe unilatéral.",
+"r": "Le trajet du message nerveux dans un réflexe unilatéral est : le message nerveux commence au niveau du récepteur et est conduit jusqu’à la moelle épinière. Ce message nerveux est renvoyé au muscle qui réagit.",
+"l": [
+"2svt.5"
+],
+"p": 3
+},
+{
+"id": "c227",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"A"
+],
+"lecon": "La transmission d’un message hormonal",
+"d": 1,
+"q": "Explique le mécanisme de la transmission du message hormonal.",
+"r": "L’hormone sécrétée par la glande endocrine est déversée dans le sang qui la transporte vers la cellule cible.\nElle se fixe alors sur le récepteur membranaire spécifique et il se forme un complexe hormone-récepteur. Ce qui déclenche une modification de l’activité de la cellule cible.",
+"l": [
+"2svt.7"
+],
+"p": 2
+},
+{
+"id": "c228",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"A"
+],
+"lecon": "La structure d’une cellule animale",
+"d": 1,
+"q": "Les affirmations suivantes se rapportent à la cellule animale.\n1-La cellule animale est constituée mitochondrie……\n2- La cellule animale est constituée de vacuole…….\n3- La cellule animale est constituée de membrane pectocellulosique…….\n4- La cellule animale est constituée de noyau …….\nEcris vrai ou faux devant chaque affirmation.",
+"r": "1-vrai ; 2-vrai ; 3-faux ; 4-vrai\nII- La structure de la cellule animale renferme-t-elle un équipement chromosomique ?",
+"l": [
+"2svt.15"
+],
+"p": 2
+},
+{
+"id": "c229",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [],
+"lecon": "La reproduction conforme de la cellule",
+"d": 2,
+"q": "Les affirmations ci-dessous sont relatives à la division cellulaire.\n1. la division cellulaire permet le renouvellement cellulaire\n2. une plaie se cicatrise grâce à une multiplication cellulaire\n3. les cellules usées ne peuvent jamais être renouvelées\n4. la transmission de l’information génétique lors de la mitose ne conserve pas l’information génétique\n5. la mitose est encore appelée division cellulaire\nRéponds par vrai ou faux aux affirmations suivantes en te servant des chiffres.",
+"r": "1- vrai ; 2- vrai ; 3- faux ; 4- faux (la mitose conserve l’information génétique) ; 5- vrai.",
+"l": [
+"2svt.17"
+],
+"p": 99
+},
+{
+"id": "c232",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "L’absorption de l’eau par la plante",
+"d": 1,
+"q": "Les mots et les groupes de mots ci-dessous concernent le poil absorbant.\n\n-du poil absorbant-longitudinale -formé-géante-est-montre -cellule- qu’il-d’une-la coupe-\n\nOrdonne tous les mots et groupes de mots pour former une phrase qui décrit le poil absorbant.",
+"r": "Ordonnancement des mots et groupes de mots.\nLa coupe longitudinale du poil absorbant montre qu’il est formé d’une cellule géante.",
+"l": [
+"2svt.20"
+],
+"p": 3
+},
+{
+"id": "c233",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "L’absorption de l’eau par la plante",
+"d": 1,
+"q": "Les affirmations suivantes sont relatives à des observations faites sur des cellules placées dans différentes concentrations de solutés.\n\nA-Une cellule garde sa forme et sa taille normales dans une solution isotonique.\nB-Une cellule végétale est plasmolysée lorsque sa vacuole est gonflée.\nC-Dans une cellule végétale plasmolysée la membrane cytoplasmique laisse des tractus entre elle et la membrane pectocellulosique.\nD- Une cellule végétale a sa vacuole gonflée dans un milieu hypertonique.\n\nEcris vrai devant chaque affirmation juste et faux devant chaque affirmation fausse",
+"r": "Les affirmations vraies : A-C\n-Les affirmations fausses : B-D",
+"l": [
+"2svt.20"
+],
+"p": 3
+},
+{
+"id": "c237",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "Le devenir des substances absorbées par la plante verte",
+"d": 1,
+"q": "Les affirmations suivantes sont relatives à la transpiration.\n1-La transpiration se fait uniquement par les feuilles. ……\n2-La transpiration est influencée par des facteurs liés à la …… feuille et des facteurs externes\n3-La transpiration est plus intense sur la face supérieure de la feuille ……\n4-La transpiration se fait sous forme de vapeur d’eau. ……\n5-La transpiration se fait à travers des ouvertures appelées ostiole. ……\nEcris vrai ou faux devant chaque affirmation.",
+"r": "Affirmations vraies :2-4-5\nAffirmations fausses : 1- 3",
+"l": [
+"2svt.23"
+],
+"p": 2
+},
+{
+"id": "c238",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "Le devenir des substances absorbées par la plante verte",
+"d": 1,
+"q": "Les affirmations suivantes sont relatives à l’ascension de la sève brute dans la plante verte :\n1- La sève brute circule des racines vers les feuilles de la plante verte.\n2- La sève brute circule dans l’écorce de la plante verte.\n3- La sève brute a une circulation ascendante dans la plante verte.\n4- La sève brute circule dans les vaisseaux du bois de la plante verte.\n\nA B\n\nEcris vrai ou faux pour chaque affirmation en utilisant les chiffres.",
+"r": "1- vrai ; 2- faux ; 3- vrai ;4- vrai.",
+"l": [
+"2svt.23"
+],
+"p": 99
+},
+{
+"id": "c241",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "La formation des roches sédimentaires",
+"d": 1,
+"q": "Les définitions suivantes se rapportent à la diagénèse :\na) La diagénèse c’est l’ensemble des phénomènes qui transforment les sédiments en roches sédimentaires consolidées.\nb) La diagénèse c’est l’ensemble des phénomènes qui transforment les sédiments en roches sédimentaires meubles.\nc) La diagénèse c’est l’ensemble des phénomènes qui transforment les sédiments en roches sédimentaires.\nChoisis la définition exacte.",
+"r": "La définition exacte est : a",
+"l": [
+"2svt.6"
+],
+"p": 3
+},
+{
+"id": "c242",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "La formation des roches sédimentaires",
+"d": 1,
+"q": "Voici ci-dessous une liste de roches :\n1- sable 4- argile 7- micaschiste 10- grès\n2- basalte 5- gneiss 8- gabbro 11- calcaire\n3- Quartzite 6- granite 9- conglomérat 12-andesite\n\nRelève dans cette liste, les roches sédimentaires en utilisant les chiffres.",
+"r": "1 ; 4 ; 9 ; 10 ; 11 (sable, argile, conglomérat, grès, calcaire).",
+"l": [
+"2svt.6"
+],
+"p": 99
+},
+{
+"id": "c243",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "La formation des roches sédimentaires",
+"d": 1,
+"q": "Le processus de formation d’une roche sédimentaire peut être décomposé en plusieurs étapes :\na- sédimentation, b- érosion, c- diagénèse, d- transport, e- altération.\nRange ces différentes étapes dans l’ordre chronologique de la formation des roches sédimentaire en utilisant les lettres.",
+"r": "b – e – d – a – c",
+"l": [
+"2svt.6"
+],
+"p": 99
+},
+{
+"id": "c245",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "Les relations entre les êtres vivants dans un écosystème",
+"d": 1,
+"q": "Parmi les affirmations ci-dessous, une seule révèle les caractéristiques d’une société animale ;\n1-une société animale est caractérisée par une hiérarchie sociale, une division du travail, une communication entre congénères.\n2-une société animale est caractérisée par des cris, des chants des danses, de gestes et des phéromones.\n3-une société animale est caractérisée par la recherche de nourriture et par la reproduction.\nRelève l’affirmation qui est juste en utilisant le chiffre correspondant.",
+"r": "Réponse juste : 1",
+"l": [
+"2svt.12"
+],
+"p": 3
+},
+{
+"id": "c246",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "Le changement climatique",
+"d": 1,
+"q": "Les affirmations suivantes sont relatives à la lutte contre le changement climatique\n\n1-La lutte contre le changement climatique nécessite l’abattage des arbres.\n2-La lutte contre le changement climatique peut se faire par l’épuration des gaz émis.\n3- La lutte contre le changement climatique se fait par la pollution\n4- La lutte contre le changement climatique se fait par la reconstitution du couvert forestier\n5-La lutte contre le changement climatique se fait par l’effet de serre.\nEcris vrai ou faux devant chaque affirmation.",
+"r": "Affirmations vraies :2-4\nAffirmations fausses :1-3-5",
+"l": [
+"2svt.14"
+],
+"p": 3
+},
+{
+"id": "c248",
+"niveau": "2nde",
+"matiere": "SVT",
+"series": [
+"C"
+],
+"lecon": "La division cellulaire",
+"d": 1,
+"q": "Les affirmations ci-dessous sont relatives à l’importance de la mitose dans la vie.\nLa mitose permet :\n1- la reproduction chez l’homme ; ……\n2- la multiplication des cellules ; ……\n3- le remplacement des tissus usés ; ……\n4- la cicatrisation en cas de blessure ; ……\n5- la défense de l’organisme. ……\n\nMets vrai ou faux devant chaque affirmation.",
+"r": "La mitose permet :\n1- la reproduction chez l’homme ; ……Faux…….\n2- la multiplication des cellules ; ……vrai…….\n3- le remplacement des tissus usés ; ……vrai……\n4- la cicatrisation en cas de blessure ; ……vrai…….\n5- la défense de l’organisme. ……faux……",
+"l": [
+"2svt.18"
+],
+"p": 2
+},
+{
+"id": "c325",
+"niveau": "1ère",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La conclusion du commentaire de texte philosophique",
+"d": 1,
+"q": "Parmi les propositions suivantes, écris Vrai devant les éléments permettant de rédiger la conclusion du commentaire de texte et Faux devant ceux qui ne correspondent pas.\nThèse, bilan, enjeu.\nBilan de la discussion, position personnelle sur le débat.\nRappel du thème et du problème, thèse, bilan\nBilan, ouverture du débat",
+"r": "Thèse, bilan, enjeu. Faux\nBilan de la discussion, position personnelle sur le débat. Vrai\nRappel du thème et du problème, thèse, bilan Faux\nBilan, ouverture du débat Faux",
+"l": [
+"1phi.3"
+],
+"p": 2
+},
+{
+"id": "c326",
+"niveau": "1ère",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "L'essai de problématisation",
+"d": 1,
+"q": "Sujet : Doit-on condamner le progrès technique ?\nConsignes\n1- Relève les termes essentiels du sujet.\n2- Définis-les selon le contexte",
+"r": "Doit-on ; Condamner ; le progrès technique\n- Doit-on : A-t-on le droit, est-il normal, faut-il, est-il raisonnable……\n- Condamner : Blâmer, critiquer, désapprouver, rejeter.\n- Le progrès technique : Les avancées, les exploits réalisés par la technique",
+"l": [
+"1phi.4"
+],
+"p": 3
+},
+{
+"id": "c327",
+"niveau": "1ère",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "L'essai de problématisation",
+"d": 1,
+"q": "Reformule le sujet suivant : Doit-on condamner le progrès technique ?",
+"r": "Faut-il blâmer les avancées de la technique ?",
+"l": [
+"1phi.4"
+],
+"p": 99
+},
+{
+"id": "c328",
+"niveau": "1ère",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "L'introduction de la dissertation philosophique",
+"d": 1,
+"q": "Fais l’étude parcellaire du sujet suivant : L’autre est-il absolument mon ennemi ?",
+"r": "• L’autre : le semblable, le prochain.\n• Absolument : forcément, toujours.\n\n• Ennemi : celui qui cherche à me nuire, me détruire.",
+"l": [
+"1phi.5"
+],
+"p": 2
+},
+{
+"id": "c331",
+"niveau": "1ère",
+"matiere": "Physique-Chimie",
+"series": [
+"C",
+"D"
+],
+"lecon": "Estérification et hydrolyse d'un ester",
+"d": 1,
+"q": "Écris l’équation-bilan de la réaction entre les différentes molécules dans les cas suivants.\n1) Acide éthanoïque et éthanol\n2) Propanoate d’isopropyle et l’eau\nTu préciseras le nom de chacune de ces réactions.",
+"r": "1) CH₃COOH + C₂H₅OH ⇄ CH₃COOC₂H₅ + H₂O : estérification.\n2) CH₃CH₂COOCH(CH₃)₂ + H₂O ⇄ CH₃CH₂COOH + CH₃CHOHCH₃ : hydrolyse.",
+"l": [
+"1phyc.18"
+],
+"p": 3
+},
+{
+"id": "c337",
+"niveau": "1ère",
+"matiere": "Physique-Chimie",
+"series": [
+"C",
+"D"
+],
+"lecon": "Introduction à l'optique géométrique",
+"d": 1,
+"q": "Calcule la vitesse de la lumière dans le verre d’indice n = 1,6 sachant que la vitesse de la lumière dans le vide est c = 3.10^8 m.s^(-1).",
+"r": "$n = \\frac{c}{v}$ donc $v = \\frac{c}{n} = \\frac{3 \\times 10^8}{1,6} \\approx 1,9 \\times 10^8$ m/s.",
+"l": [
+"1phyp.10"
+],
+"p": 1
+},
+{
+"id": "c338",
+"niveau": "1ère",
+"matiere": "Physique-Chimie",
+"series": [
+"D"
+],
+"lecon": "Le condensateur",
+"d": 1,
+"q": "La charge Q d’un condensateur est égale a 10^(-7) C lorsqu’il est soumis a une tension U = 20 V.\nCalcule sa capacité.",
+"r": "$Q = C \\times U$ donc $C = \\frac{Q}{U} = \\frac{10^{-7}}{20} = 5 \\times 10^{-9}$ F, soit 5 nF.",
+"l": [
+"1phyp.7"
+],
+"p": 3
+},
+{
+"id": "c339",
+"niveau": "1ère",
+"matiere": "Physique-Chimie",
+"series": [
+"D"
+],
+"lecon": "Le condensateur",
+"d": 1,
+"q": "Deux condensateurs de capacités respectives C1 = 0,10 μF et C2 = 0,60 μF sont montés en parallèle.\nCalcule la capacité C du condensateur équivalent.",
+"r": "En parallèle, les capacités s’ajoutent : C = C₁ + C₂ = 0,10 + 0,60 = 0,70 μF.",
+"l": [
+"1phyp.7"
+],
+"p": 5
+},
+{
+"id": "c340",
+"niveau": "1ère",
+"matiere": "Physique-Chimie",
+"series": [
+"D"
+],
+"lecon": "Le condensateur",
+"d": 1,
+"q": "Tu as utilisé un condensateur de capacité C = 2200 μF pour emmagasiner une énergie électrique\nE = 58,19 J.\nDétermine la valeur de la tension U aux bornes du condensateur.",
+"r": "$E = \\frac{1}{2}CU^2$ donc $U = \\sqrt{\\frac{2E}{C}} = \\sqrt{\\frac{2 \\times 58,19}{2200 \\times 10^{-6}}} \\approx 230$ V.",
+"l": [
+"1phyp.7"
+],
+"p": 5
+},
+{
+"id": "c341",
+"niveau": "1ère",
+"matiere": "Physique-Chimie",
+"series": [
+"D"
+],
+"lecon": "Le condensateur",
+"d": 2,
+"q": "Un condensateur de capacité C, chargé sous une tension\nU = 5V porte une charge électrique de q = 0,5 μC. Exprime et calcule C.",
+"r": "$q = C \\times U$ donc $C = \\frac{q}{U} = \\frac{0,5}{5} = 0,1$ μF.",
+"l": [
+"1phyp.7"
+],
+"p": 99
+},
+{
+"id": "c342",
+"niveau": "1ère",
+"matiere": "Physique-Chimie",
+"series": [
+"C"
+],
+"lecon": "Puissance et énergie électriques 1",
+"d": 2,
+"q": "Ton fer à repasser porte les indications : 220 V ; 1000 W. Donnée : 1Wh=3,6.10^3 J\nAprès 20 minutes de fonctionnement:\n1. l’intensité du courant dans sa résistante chauffante est :\na. I= 1,5 A\nb. I= 2,6 A\nc. I= 4,5 A\n2. la valeur de cette résistance est :\na. R=48,4 Ω\nb. R=50,5 Ω\nc. R=12 Ω\n3. l’énergie électrique consommée est :\na. E= 333 Wh\nb. E= 155 Wh\nc. E= 55 Wh\nRecopie pour chaque proposition, la lettre correspondant à la bonne réponse.",
+"r": "1. c (I = P/U = 1000/220 ≈ 4,5 A)\n2. a (R = U²/P = 220²/1000 = 48,4 Ω)\n3. a (E = P × t = 1000 W × 1/3 h ≈ 333 Wh)",
+"l": [
+"1phyp.8"
+],
+"p": 99
+},
+{
+"id": "c347",
+"niveau": "Terminale",
+"matiere": "Mathématiques",
+"series": [
+"C",
+"D"
+],
+"lecon": "Limites et continuité",
+"d": 1,
+"q": "1. Calcule la limite en $+\\infty$ de la fonction $h$ définie sur $\\mathbb{R}$ par :\n$h(x) = \\sqrt{4 + \\dfrac{2}{x^2+1}}$.\n\n2. Calcule la limite en $0$ de la fonction $f$ définie sur $\\mathbb{R}^*$ par :\n$f(x) = \\dfrac{\\sin 2x}{x}$.",
+"r": "1. $h(x) = g \\circ f(x)$ avec $f(x) = 4 + \\dfrac{2}{x^2+1}$ et $g(x) = \\sqrt{x}$.\n\nNous avons : $\\lim_{x\\to+\\infty}\\left(4+\\frac{2}{x^2+1}\\right)=4$ car $\\lim_{x\\to+\\infty}\\left(\\frac{2}{x^2+1}\\right)=\\lim_{x\\to+\\infty}\\left(\\frac{2}{x^2}\\right)=0$, et $\\lim_{x\\to4}\\sqrt{x}=2$.\n\nDonc $\\lim_{x\\to+\\infty}h(x)=2$.\n\n2. $f(x) = \\dfrac{\\sin 2x}{x} = 2 \\times \\dfrac{\\sin(2x)}{2x} = u\\circ v(x)$ où $v(x)=2x$ et $u(x) = 2\\times\\dfrac{\\sin x}{x}$.\n\nOn a : $\\lim_{x\\to0}v(x)=\\lim_{x\\to0}2x=0$ et $\\lim_{x\\to0}u(x)=\\lim_{x\\to0}2\\times\\frac{\\sin x}{x}=2$\n\ndonc $\\lim_{x\\to0}f(x)=2$.",
+"l": [
+"Tmat.10",
+"Tmat.28"
+],
+"p": 99
+},
+{
+"id": "c348",
+"niveau": "Terminale",
+"matiere": "Mathématiques",
+"series": [
+"C",
+"D"
+],
+"lecon": "Limites et continuité",
+"d": 1,
+"q": "1. Soit $f$ la fonction de $\\mathbb{R}$ vers $\\mathbb{R}$ définie par :\n$f(x)=\\dfrac{x-9}{\\sqrt{x-5}-2}$.\n\nDémontre que $f$ admet en $9$ un prolongement par continuité $\\varphi$, et définis-le.\n\n2. Soit $g$ la fonction définie sur $\\mathbb{R}\\setminus\\{-1;0;1\\}$ par :\n$g(x)=\\dfrac{x^2+x}{x^2-|x|}$.\n\n$g$ est-elle prolongeable par continuité en $0$ ? Justifie ta réponse.",
+"r": "1. $D_f=\\{x\\in\\mathbb{R}\\ /\\ x-5\\ge0 \\text{ et } \\sqrt{x-5}-2\\neq0\\}$.\n\n$x-5\\ge0 \\Leftrightarrow x\\ge5$ ; $\\sqrt{x-5}-2=0 \\Leftrightarrow x-5=4 \\Leftrightarrow x=9$.\n\nDonc : $D_f=[5;9[\\cup]9;+\\infty[$.\n\n$\\forall x\\in D_f$, $f(x)=\\dfrac{(x-9)(\\sqrt{x-5}+2)}{(\\sqrt{x-5}-2)(\\sqrt{x-5}+2)} =\\dfrac{(x-9)(\\sqrt{x-5}+2)}{x-9}=\\sqrt{x-5}+2$.\n\nOn a : $\\lim_{x\\to9}f(x)=\\lim_{x\\to9}(\\sqrt{x-5}+2)=4$.\n\nAinsi, $9\\notin D_f$ et $f$ admet une limite finie en $9$. Donc $f$ est prolongeable par continuité en $9$.\n\nLa fonction $\\varphi$ est définie sur $[5;+\\infty[$ par : $\\varphi(9)=4$ et $\\forall x\\in D_f$, $\\varphi(x)=f(x)$ est le prolongement par continuité de $f$ en $9$.\n\nRemarque : $\\varphi$ est définie sur $[5;+\\infty[$ par : $\\varphi(x)=\\sqrt{x-5}+2$.\n\n2. Pour tout $x\\in]-\\infty;-1[\\cup]-1;0[$ ; $g(x)=\\dfrac{x^2+x}{x^2+x}=1$.\n\nOn a donc $\\lim_{x\\to0^{<}}g(x)=1$.\n\nPour tout $x\\in]0;1[\\cup]1;+\\infty[$ ; $g(x)=\\dfrac{x^2+x}{x^2-x}=\\dfrac{x+1}{x-1}$.\n\nOn a donc $\\lim_{x\\to0^{>}}g(x)=\\lim_{x\\to0}\\dfrac{x+1}{x-1}=-1$.\n\n$\\lim_{x\\to0^{<}}g(x)\\neq\\lim_{x\\to0^{>}}g(x)$, ainsi $g$ n'admet pas de limite en $0$, donc $g$ n'est pas prolongeable par continuité en $0$.",
+"l": [
+"Tmat.10",
+"Tmat.28"
+],
+"p": 99
+},
+{
+"id": "c349",
+"niveau": "Terminale",
+"matiere": "Mathématiques",
+"series": [
+"C",
+"D"
+],
+"lecon": "Limites et continuité",
+"d": 1,
+"q": "Soit $g$ et $h$ deux fonctions définies de $\\mathbb{R}$ vers $\\mathbb{R}$ par :\n$g(x)=x^3+\\sin x$ et $h(x)=\\sqrt{x^2-1}$.\n\n1) Justifie que $g$ est continue sur $\\mathbb{R}$.\n\n2) Justifie que $h$ est continue sur $]-\\infty;-1]$.",
+"r": "1) $g$ est la somme des fonctions $x\\mapsto x^3$ et $x\\mapsto\\sin x$ qui sont continues sur $\\mathbb{R}$. Donc $g$ est continue sur $\\mathbb{R}$.\n\n2) La fonction $x\\mapsto x^2-1$ est continue et positive sur $]-\\infty;-1]$.\n\nDonc $h$ est continue sur $]-\\infty;-1]$.",
+"l": [
+"Tmat.10",
+"Tmat.28"
+],
+"p": 99
+},
+{
+"id": "c350",
+"niveau": "Terminale",
+"matiere": "Mathématiques",
+"series": [
+"C",
+"D"
+],
+"lecon": "Limites et continuité",
+"d": 1,
+"q": "Soit $g$ et $f$ deux fonctions définies de $\\mathbb{R}$ vers $\\mathbb{R}$ par :\n$g(x)=\\dfrac{1+x}{2+x}$ et $f(x)=\\cos x$.\n\nJustifie que $g\\circ f$ est continue sur $\\mathbb{R}$.",
+"r": "La fonction $f$ est continue sur $\\mathbb{R}$ et $f(\\mathbb{R})=[-1;1]$.\n\nLa fonction $g$ est continue sur $[-1;1]$.\n\nDonc la fonction $g\\circ f$ est continue sur $\\mathbb{R}$.",
+"l": [
+"Tmat.10",
+"Tmat.28"
+],
+"p": 99
+},
+{
+"id": "c352",
+"niveau": "Terminale",
+"matiere": "Mathématiques",
+"series": [
+"C",
+"D"
+],
+"lecon": "Limites et continuité",
+"d": 1,
+"q": "Démontre que l'équation : $x\\in]0;1[$, $2x^3+3x-1=0$ admet une unique solution $\\alpha$.",
+"r": "Soit $f$ la fonction définie sur $[0;1]$ par : $f(x)=2x^3+3x-1$. $f$ est dérivable sur $[0;1]$.\n\nPour tout $x\\in[0;1]$, $f'(x)=6x^2+3$. Par suite, pour tout $x\\in[0;1]$, $f'(x)>0$, donc $f$ est strictement croissante sur $[0;1]$.\n\n$f(0)=-1$ et $f(1)=4$.\n\n$f$ est continue et strictement croissante sur $[0;1]$ et $f(0)\\times f(1)<0$,\n\ndonc l'équation $f(x)=0$ admet une unique solution $\\alpha$ dans $]0;1[$.",
+"l": [
+"Tmat.10",
+"Tmat.28"
+],
+"p": 99
+},
+{
+"id": "c356",
+"niveau": "Terminale",
+"matiere": "Mathématiques",
+"series": [
+"C",
+"D"
+],
+"lecon": "Limites et continuité",
+"d": 3,
+"q": "Calcule les limites suivantes : $\\lim_{x\\to-\\infty}\\left(\\frac{\\sqrt{x^2+1}}{x}\\right)$ et $\\lim_{x\\to+\\infty}\\left(\\frac{\\sin(x^5)}{x}\\right)$.",
+"r": "Calculons $\\lim_{x\\to-\\infty}\\left(\\frac{\\sqrt{x^2+1}}{x}\\right)$ :\n\n$\\lim_{x\\to-\\infty}\\left(\\frac{\\sqrt{x^2+1}}{x}\\right) =\\lim_{x\\to-\\infty}\\left(\\frac{\\sqrt{x^2\\left(1+\\frac{1}{x^2}\\right)}}{x}\\right) =\\lim_{x\\to-\\infty}\\left(\\frac{|x|\\sqrt{1+\\frac{1}{x^2}}}{x}\\right) =\\lim_{x\\to-\\infty}\\left(\\frac{-x\\sqrt{1+\\frac{1}{x^2}}}{x}\\right)$\n\n$=\\lim_{x\\to-\\infty}\\left(-\\sqrt{1+\\frac{1}{x^2}}\\right)=-1$.\n\nCalculons $\\lim_{x\\to+\\infty}\\left(\\frac{\\sin(x^5)}{x}\\right)$ :\n\nOn rappelle que $\\forall T\\in\\mathbb{R}$, $-1\\le\\sin(T)\\le1$. En particulier $\\forall x\\in\\mathbb{R}$, $-1\\le\\sin(x^5)\\le1$.\n\nPour $x>0$, $-\\dfrac{1}{x}\\le\\dfrac{\\sin(x^5)}{x}\\le\\dfrac{1}{x}$. Or $\\lim_{x\\to+\\infty}\\left(\\frac{1}{x}\\right)=\\lim_{x\\to+\\infty}\\left(\\frac{-1}{x}\\right)=0$ donc $\\lim_{x\\to+\\infty}\\left(\\frac{\\sin(x^5)}{x}\\right)=0$.",
+"l": [
+"Tmat.10",
+"Tmat.28"
+],
+"p": 99
+},
+{
+"id": "c357",
+"niveau": "Terminale",
+"matiere": "Mathématiques",
+"series": [
+"C",
+"D"
+],
+"lecon": "Limites et continuité",
+"d": 3,
+"q": "Soit la fonction $k$ définie sur $\\mathbb{R}$ par $k(x)=E(x)+(x-E(x))^2$ où $E(x)$ désigne la partie entière du nombre réel $x$.\n\n1. Soit $n$ un entier relatif. Justifie que la fonction $k$ est continue en $n$.\n\n2. Justifie que la fonction $k$ est continue sur $\\mathbb{R}$.",
+"r": "1. $n$ étant un entier relatif, $k(n)=E(n)+(n-E(n))^2=n-0=n$.\n\nCalculons la limite de $k$ à gauche en $n$.\n\nPour $n-1\\le x<n$, $E(x)=n-1$ donc $k(x)=n-1+(x-n+1)^2$.\n\n$\\lim_{x\\to n^{<}}k(x)=n-1+(n-n+1)^2=n$.\n\nCalculons la limite de $k$ à droite en $n$.\n\nPour $n\\le x<n+1$, $E(x)=n$ donc $k(x)=n+(x-n)^2$.\n\n$\\lim_{x\\to n^{>}}k(x)=n+(n-n)^2=n$.\n\nOn a : $\\lim_{x\\to n^{<}}k(x)=\\lim_{x\\to n^{>}}k(x)=k(n)$, donc la fonction $k$ est continue en $n$.",
+"l": [
+"Tmat.10",
+"Tmat.28"
+],
+"p": 99
+},
+{
+"id": "c358",
+"niveau": "Terminale",
+"matiere": "Histoire-Géographie",
+"series": [],
+"lecon": "L’ONU",
+"d": 1,
+"q": "Écris devant chaque affirmation « vrai » si l'affirmation est juste et « faux » si elle est fausse.\n1. L'ONU est une initiative française.\n2. La Déclaration des Nations Unies a été adoptée le 1er janvier 1942.\n3. L'ONU a été créée le 26 juin 1945.\n4. Le principal objectif de l'ONU est de maintenir la paix et la sécurité internationale.\n5. L'égalité souveraine de tous les États membres est un objectif de l'ONU.\n6. La non-ingérence dans les affaires intérieures des États membres est un principe de l'ONU.",
+"r": "1. Faux : ce sont les Alliés (États-Unis, URSS, Grande-Bretagne, France, Chine...), et non la France seule, qui sont à l'origine de l'ONU.\n2. Vrai : la Déclaration des Nations Unies a été signée à Washington le 1er janvier 1942.\n3. Faux : la Charte des Nations Unies est signée le 26 juin 1945 à San Francisco, mais l'ONU commence à fonctionner officiellement le 24 octobre 1945, date retenue comme sa création.\n4. Vrai : le maintien de la paix et de la sécurité internationale est le principal objectif de l'ONU.\n5. Faux : l'égalité souveraine de tous les États membres est un principe de l'ONU, et non un objectif.\n6. Vrai : la non-ingérence dans les affaires intérieures des États membres est bien l'un des cinq principes de l'ONU.",
+"l": [
+"Thish.1"
+],
+"p": 99
+},
+{
+"id": "j99",
+"niveau": "3e",
+"matiere": "Français",
+"series": [],
+"lecon": "Le discours rapporté",
+"d": 1,
+"q": "Transforme ces phrases au discours indirect.\n1. Awa dit : « Je suis fatiguée. »\n2. Le maître demande : « Avez-vous fini ? »",
+"r": "1. Awa dit qu’elle est fatiguée.\n2. Le maître demande si nous avons fini. (On accepte aussi : « s’ils ont fini », selon la personne à qui il parle.)",
+"neuf": 1,
+"l": [
+"3frag.6"
+],
+"p": 99
+},
+{
+"id": "j100",
+"niveau": "3e",
+"matiere": "Français",
+"series": [],
+"lecon": "L’expression de la cause et de la conséquence",
+"d": 2,
+"q": "Relie les deux phrases en une seule, d’abord avec un rapport de cause, puis avec un rapport de conséquence.\n« Il a beaucoup plu. La route est coupée. »",
+"r": "Cause : La route est coupée parce qu’il a beaucoup plu.\nConséquence : Il a beaucoup plu, si bien que la route est coupée.\n(On accepte aussi : puisque, car, étant donné que… ; donc, de sorte que, c’est pourquoi…)",
+"neuf": 1,
+"l": [
+"3frag.7"
+],
+"p": 99
+},
+{
+"id": "j101",
+"niveau": "3e",
+"matiere": "Français",
+"series": [],
+"lecon": "La lettre personnelle",
+"d": 3,
+"q": "Écris une lettre d’une quinzaine de lignes à ton cousin qui veut abandonner l’école. Donne-lui deux arguments pour qu’il continue, avec un exemple pour chacun.",
+"r": "Vérifie ta lettre point par point :\n- le lieu et la date en haut à droite ;\n- une formule d’appel (« Cher cousin, ») ;\n- une introduction qui dit pourquoi tu écris ;\n- argument 1 avec son exemple ;\n- argument 2 avec son exemple ;\n- une conclusion qui l’encourage ;\n- une formule d’adieu et ta signature ;\n- des connecteurs (d’abord, ensuite, enfin).",
+"neuf": 1,
+"l": [
+"3frae.11"
+],
+"p": 99
+},
+{
+"id": "j102",
+"niveau": "3e",
+"matiere": "Anglais",
+"series": [],
+"lecon": "Simple past",
+"d": 1,
+"q": "Put the verbs in brackets into the simple past.\n1. Yesterday, Koffi (go) to the market.\n2. They (not watch) TV last night.\n3. ... you (see) the teacher this morning?",
+"r": "1. Yesterday, Koffi went to the market.\n2. They did not (didn’t) watch TV last night.\n3. Did you see the teacher this morning?",
+"neuf": 1,
+"l": [
+"3xj102"
+],
+"p": 99
+},
+{
+"id": "j103",
+"niveau": "3e",
+"matiere": "Anglais",
+"series": [],
+"lecon": "Passive voice",
+"d": 2,
+"q": "Turn these sentences into the passive voice.\n1. Farmers grow cocoa in Côte d’Ivoire.\n2. The students cleaned the classroom.",
+"r": "1. Cocoa is grown (by farmers) in Côte d’Ivoire.\n2. The classroom was cleaned by the students.",
+"neuf": 1,
+"l": [
+"3xj103"
+],
+"p": 99
+},
+{
+"id": "j104",
+"niveau": "3e",
+"matiere": "Anglais",
+"series": [],
+"lecon": "Writing an email",
+"d": 3,
+"q": "Write an email of about 10 lines to your pen friend. Introduce your town, say what people do there, and invite your friend to visit you.",
+"r": "Check your email:\n- a greeting (Dear ...);\n- one sentence to introduce your town (name, where it is);\n- two or three activities (present simple);\n- an invitation (Would you like to come...? / I would like to invite you...);\n- a closing (Yours, / Best wishes,) and your name;\n- every verb has its -s in the third person singular.",
+"neuf": 1,
+"l": [
+"3xj104"
+],
+"p": 99
+},
+{
+"id": "j105",
+"niveau": "3e",
+"matiere": "Histoire-Géographie",
+"series": [],
+"lecon": "L’accession de la Côte d’Ivoire à l’indépendance",
+"d": 1,
+"q": "Donne l’événement qui correspond à chaque date.\n1. 1946 (octobre)\n2. 7 août 1960\n3. 1944",
+"r": "1. Octobre 1946 : création du RDA au congrès de Bamako.\n2. 7 août 1960 : indépendance de la Côte d’Ivoire.\n3. 1944 : création du Syndicat agricole africain (et conférence de Brazzaville).",
+"neuf": 1,
+"l": [
+"3hish.2"
+],
+"p": 99
+},
+{
+"id": "j106",
+"niveau": "3e",
+"matiere": "Histoire-Géographie",
+"series": [],
+"lecon": "La Côte d’Ivoire : agriculture",
+"d": 2,
+"q": "1. Cite deux cultures d’exportation et deux cultures vivrières de la Côte d’Ivoire.\n2. Explique en une phrase la différence entre ces deux types de cultures.",
+"r": "1. Exportation : cacao, café (ou hévéa, anacarde, coton, palmier à huile). Vivrières : igname, manioc (ou banane plantain, riz, maïs).\n2. Les cultures d’exportation sont surtout vendues à l’étranger, alors que les cultures vivrières servent d’abord à nourrir la population.",
+"neuf": 1,
+"l": [
+"3hisg.7"
+],
+"p": 1
+},
+{
+"id": "j107",
+"niveau": "3e",
+"matiere": "SVT",
+"series": [],
+"lecon": "La composition du sang",
+"d": 1,
+"q": "1. Cite les trois sortes d’éléments figurés du sang.\n2. Donne le rôle principal de chacun.",
+"r": "1. Les globules rouges (hématies), les globules blancs (leucocytes) et les plaquettes.\n2. Les globules rouges transportent les gaz respiratoires, surtout le dioxygène ; les globules blancs défendent l’organisme ; les plaquettes interviennent dans la coagulation.",
+"neuf": 1,
+"l": [
+"3svt.3"
+],
+"p": 2
+},
+{
+"id": "j108",
+"niveau": "3e",
+"matiere": "SVT",
+"series": [],
+"lecon": "Les groupes sanguins",
+"d": 2,
+"q": "Une personne du groupe O a besoin d’une transfusion. (On ne tient compte que du système ABO.)\n1. Dis de quel groupe elle peut recevoir du sang.\n2. Justifie ta réponse.",
+"r": "1. Elle ne peut recevoir que du sang du groupe O.\n2. Son plasma contient des anticorps anti-A et anti-B : ils agglutineraient les globules rouges des groupes A, B et AB.",
+"neuf": 1,
+"l": [
+"3svt.4"
+],
+"p": 1
+},
+{
+"id": "j109",
+"niveau": "3e",
+"matiere": "SVT",
+"series": [],
+"lecon": "L’infection au VIH",
+"d": 2,
+"q": "Réponds par vrai ou faux.\n1. Le VIH se transmet par le sang.\n2. Le VIH se transmet en serrant la main.\n3. Une mère peut transmettre le VIH à son enfant.\n4. Le VIH attaque les défenses de l’organisme.",
+"r": "1. Vrai ; 2. Faux ; 3. Vrai (grossesse, accouchement, allaitement) ; 4. Vrai (il détruit des lymphocytes T4).",
+"neuf": 1,
+"l": [
+"3svt.5"
+],
+"p": 2
+},
+{
+"id": "j110",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [],
+"lecon": "La méthode : analyser un sujet",
+"d": 1,
+"q": "Sujet : « La technique libère-t-elle l’homme ? »\n1. Relève les mots clés et définis-les.\n2. Reformule le sujet.",
+"r": "1. La technique : l’ensemble des moyens et des procédés que l’homme invente pour agir sur le monde. Libérer : affranchir d’une contrainte. L’homme : l’être humain, comme individu et comme société.\n2. Par exemple : les moyens que l’homme invente l’affranchissent-ils vraiment des contraintes, ou créent-ils de nouvelles dépendances ?",
+"neuf": 1,
+"l": [],
+"p": 99
+},
+{
+"id": "j111",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [],
+"lecon": "La méthode : poser le problème",
+"d": 2,
+"q": "Sujet : « Peut-on être heureux sans être libre ? »\n1. Donne une première réponse possible, avec un argument.\n2. Donne une réponse opposée, avec un argument.\n3. Écris le problème sous forme de questions.",
+"r": "1. Oui, en apparence : on peut vivre satisfait dans le confort et la sécurité, même sans décider de sa vie.\n2. Non : un bonheur qu’on n’a pas choisi dépend d’un autre et peut être retiré ; il ressemble plus à un contentement qu’au bonheur.\n3. Par exemple : le bonheur se réduit-il au bien-être ? Ou bien suppose-t-il de pouvoir choisir sa vie ?",
+"neuf": 1,
+"l": [],
+"p": 99
+},
+{
+"id": "j112",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [],
+"lecon": "La méthode : rédiger une introduction",
+"d": 3,
+"q": "Rédige l’introduction complète d’une dissertation sur le sujet : « L’État est-il l’ennemi de la liberté ? »",
+"r": "Vérifie que ton introduction contient, dans l’ordre :\n- une entrée en matière (un fait ou une opinion courante) ;\n- la définition rapide de l’État et de la liberté ;\n- le problème : l’État contraint par les lois, mais sans lois la liberté de chacun est-elle protégée ?\n- les questions qui annoncent ton plan.\nElle doit être écrite en phrases complètes, sans titre ni tiret.",
+"neuf": 1,
+"l": [],
+"p": 99
+},
+{
+"id": "j113",
+"niveau": "Terminale",
+"matiere": "Anglais",
+"series": [],
+"lecon": "If-clauses",
+"d": 1,
+"q": "Put the verbs in brackets into the correct form.\n1. If I (be) rich, I would build a school.\n2. If she had worked hard, she (pass) her exam.\n3. If it rains, we (stay) at home.",
+"r": "1. If I were (was) rich, I would build a school.\n2. If she had worked hard, she would have passed her exam.\n3. If it rains, we will stay at home.",
+"neuf": 1,
+"l": [
+"Txj113"
+],
+"p": 99
+},
+{
+"id": "j114",
+"niveau": "Terminale",
+"matiere": "Anglais",
+"series": [],
+"lecon": "Reported speech",
+"d": 2,
+"q": "Report these sentences.\n1. “I am tired,” he said.\n2. “Where do you live?” she asked me.\n3. “Don’t make noise,” the teacher told us.",
+"r": "1. He said (that) he was tired.\n2. She asked me where I lived.\n3. The teacher told us not to make noise.",
+"neuf": 1,
+"l": [
+"Txj114"
+],
+"p": 99
+},
+{
+"id": "j115",
+"niveau": "Terminale",
+"matiere": "Anglais",
+"series": [],
+"lecon": "Essay writing",
+"d": 3,
+"q": "Write about 20 lines: “Are social networks good or bad for students?” Give two advantages, two disadvantages and your opinion.",
+"r": "Check your essay:\n- an introduction that presents the topic;\n- paragraph 1: two advantages with examples (sharing lessons, keeping in touch...);\n- paragraph 2: two disadvantages with examples (loss of time, fake news...);\n- a conclusion with your opinion (In my opinion, ...);\n- link words: first, moreover, however, to conclude.",
+"neuf": 1,
+"l": [
+"Txj115"
+],
+"p": 99
+},
+{
+"id": "j116",
+"niveau": "Terminale",
+"matiere": "SVT",
+"series": [
+"C",
+"D"
+],
+"lecon": "La méiose",
+"d": 1,
+"q": "1. Définis la méiose.\n2. Donne le nombre de cellules obtenues à partir d’une cellule mère.\n3. Donne le nombre de chromosomes d’un gamète humain.",
+"r": "1. La méiose est un ensemble de deux divisions cellulaires successives qui fait passer d’une cellule diploïde (2n) à des cellules haploïdes (n).\n2. Quatre cellules.\n3. 23 chromosomes (n = 23).",
+"neuf": 1,
+"l": [
+"Txj116"
+],
+"p": 99
+},
+{
+"id": "j117",
+"niveau": "Terminale",
+"matiere": "SVT",
+"series": [
+"C",
+"D"
+],
+"lecon": "La génétique : monohybridisme",
+"d": 2,
+"q": "On croise des souris grises de lignée pure avec des souris blanches de lignée pure. En F1, toutes les souris sont grises.\n1. Indique l’allèle dominant et justifie.\n2. On croise les F1 entre elles. Donne les proportions attendues en F2 (un seul gène, non lié au sexe).",
+"r": "1. L’allèle « gris » est dominant, car toutes les F1, qui sont hétérozygotes, sont grises.\n2. F1 × F1 : G//b × G//b donne 1/4 G//G, 1/2 G//b et 1/4 b//b, soit 3/4 de souris grises et 1/4 de souris blanches.",
+"neuf": 1,
+"l": [
+"Txj117"
+],
+"p": 99
+},
+{
+"id": "j118",
+"niveau": "Terminale",
+"matiere": "Histoire-Géographie",
+"series": [],
+"lecon": "L’ONU",
+"d": 2,
+"q": "1. Cite les cinq membres permanents du Conseil de sécurité de l’ONU.\n2. Explique ce qu’est le droit de veto.",
+"r": "1. Les États-Unis, la Russie, la Chine, la France et le Royaume-Uni.\n2. C’est le pouvoir d’un membre permanent de bloquer une décision importante du Conseil de sécurité en votant contre, même si tous les autres sont pour.",
+"neuf": 1,
+"l": [
+"Thish.1"
+],
+"p": 2
+},
+{
+"id": "j119",
+"niveau": "Terminale",
+"matiere": "Histoire-Géographie",
+"series": [],
+"lecon": "La guerre froide",
+"d": 1,
+"q": "Classe ces événements dans l’ordre chronologique : chute du mur de Berlin ; crise de Cuba ; blocus de Berlin ; disparition de l’URSS ; guerre de Corée (début).",
+"r": "1. Blocus de Berlin (1948-1949)\n2. Début de la guerre de Corée (1950)\n3. Crise de Cuba (1962)\n4. Chute du mur de Berlin (1989)\n5. Disparition de l’URSS (1991)",
+"neuf": 1,
+"l": [
+"Thish.2"
+],
+"p": 99
+},
+{
+"id": "j120",
+"niveau": "Terminale",
+"matiere": "Français",
+"series": [],
+"lecon": "La dissertation littéraire",
+"d": 3,
+"q": "Sujet : « Le roman ne sert-il qu’à divertir ? »\nFais le plan détaillé : deux grandes parties, deux arguments par partie, et une œuvre que tu as étudiée comme exemple pour chaque argument.",
+"r": "Compare avec ce plan possible :\nI. Le roman divertit : 1. il fait vivre une histoire et des aventures ; 2. il fait voyager dans d’autres lieux et d’autres époques.\nII. Mais il fait aussi réfléchir : 1. il dénonce les injustices de la société ; 2. il aide à connaître l’homme et ses sentiments.\nVérifie que chaque argument a un exemple précis : le titre, l’auteur et un passage.",
+"neuf": 1,
+"l": [
+"Tfra.3"
+],
+"p": 99
+}
+]
