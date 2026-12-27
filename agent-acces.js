@@ -1,0 +1,35 @@
+/* Jetson AI – ajout A24 : la conversation avec l'agent d'accès. Chargé seulement quand la personne le demande, sur la page de connexion. */
+(function(){'use strict';
+if(window.JetsonAcces)return;var O=window.JetsonEDT.outils,X=O.X,E=O.E,F=[],R=null,role='',cle='',occ=false,err='',mem='';
+var T={code:'J’ai oublié mon code',bloque:'Mon compte est bloqué',niveau:'On me dit que mon niveau ne correspond pas',autre:'Autre problème',equipe:'Écrire à l’équipe',inscription:'Créer un compte',recommencer:'Recommencer',verifier:'Voir si c’est accepté'};
+var st=document.createElement('style');st.textContent='#edt .ag{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}#edt .ag p{margin:0;padding:10px 14px;border-radius:14px;max-width:88%;overflow-wrap:anywhere}#edt .ag .a{background:rgba(18,128,72,.12);align-self:flex-start;border-bottom-left-radius:4px}#edt .ag .m{background:#f28000;color:#1a1000;align-self:flex-end;border-bottom-right-radius:4px}#edt .agc{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}#edt .agc .btn{min-height:44px;text-align:left}#edt form.agf{display:block;text-align:left;margin:0}#edt form.agf label{display:block;font-weight:600;margin:0 0 10px}#edt form.agf input,#edt form.agf select,#edt form.agf textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;font-size:16px;margin-top:4px}#edt form.agf .btn{width:100%;min-height:46px}';document.head.appendChild(st);
+function garde(v){try{if(v===undefined)return localStorage.getItem('edt_acces')||'';if(v)localStorage.setItem('edt_acces',v);else localStorage.removeItem('edt_acces')}catch(e){}if(v!==undefined)mem=v;return mem}
+function net(b){b.jeton=garde();return O.net('/api/edt/acces',b).then(function(x){if(!x.ok&&(x.net||!x.j||!x.j.error))x.j={error:'Pas de connexion. Vérifie le réseau, puis réessaie.'};return x})}
+function ici(){var o=X('edt');return o&&o.classList.contains('on')&&X('edti').textContent==='Agent d’accès'}
+function vue(){if(!ici())return;var c=R&&R.champ,h='<div class="ag" role="log" aria-live="polite">'+F.map(function(x){return'<p class="'+(x[0]?'m':'a')+'">'+E(x[1])+'</p>'}).join('')+(occ?'<p class="a">…</p>':'')+'</div>';
+if(!occ){if(err)h+='<p class="err" role="alert">'+E(err)+'</p>';
+if(R&&R.boutons.length&&R.etape!=='cle')h+='<div class="agc">'+R.boutons.map(function(b){return'<button type="button" class="btn o" data-ag="'+b+'">'+T[b]+'</button>'}).join('')+'</div>';
+if(R&&R.etape==='motif')h+='<form class="agf" data-ag="t"><label>Ton message<textarea name="v" rows="2" maxlength="600" required></textarea></label><button class="btn">Envoyer</button></form>'.replace('Ton message',vous()?'Votre message':'Ton message');
+else if(c){h+='<form class="agf" data-ag="'+c.genre+'" novalidate>';
+if(c.genre==='code')h+='<label>'+E(c.nom)+'<input name="v" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label><label>Écri'+(vous()?'vez':'s')+'-le encore une fois<input name="w" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>';
+else if(c.genre==='equipe')h+='<label>'+E(c.nom)+'<input name="tel" type="tel" inputmode="numeric" maxlength="16"></label><label>'+(vous()?'Votre':'Ton')+' problème<textarea name="v" rows="2" maxlength="300"></textarea></label>';
+else if(c.genre==='liste')h+='<label>'+E(c.nom)+'<select name="v"><option value="">Choisir</option>'+liste(c.liste).map(function(x){return'<option>'+E(x)+'</option>'}).join('')+'</select></label>';
+else h+='<label>'+E(c.nom)+'<input name="v" type="'+c.genre+'"'+(c.genre==='tel'?' inputmode="numeric" maxlength="16"':'')+(c.genre==='date'?' max="'+new Date().toISOString().slice(0,10)+'"':' maxlength="80"')+' autocomplete="off"></label>';
+h+='<button class="btn">'+(c.genre==='code'?'Changer mon code et entrer':c.genre==='equipe'?'Envoyer à l’équipe':'Continuer')+'</button></form>';
+if(/^(nom|naissance|tel|ville|region|etab|pays|age|etudes)$/.test(R.etape))h+='<p style="text-align:center;margin:10px 0 0"><button type="button" class="lnk" data-ag="passe" style="min-height:44px">Je ne sais plus</button></p>';
+if(R.boutons.indexOf('inscription')>=0)h+='<p><button type="button" class="lnk" data-ag="inscription">Je n’ai pas encore de compte</button></p>'}}
+X('edc').innerHTML=h;var p=X('edc').parentNode;p.scrollTop=p.scrollHeight;if(!occ&&c&&matchMedia('(pointer:fine)').matches){var i=X('edc').querySelector('input');if(i)i.focus()}}
+function liste(l){if(typeof l!=='string')return l;var o={};try{o=l==='REG'?REG:ETU}catch(e){}return l==='REG'?Object.keys(o):[].concat.apply([],Object.keys(o).map(function(k){return o[k]}))}
+function vous(){return role==='parent'||role==='enseignant'}
+function dire(b,moi){if(occ)return Promise.resolve();occ=true;err='';if(moi)F.push([1,moi]);vue();return net(b).then(function(x){occ=false;if(!x.ok){if(moi)F.pop();if(x.j.perdu){garde('');return debut(x.j.error)}err=x.j.error;vue();return}if(x.j.jeton)garde(x.j.jeton);R=x.j;R.dit.forEach(function(d){F.push([0,d])});if(R.champ)F.push([0,R.champ.q]);vue();return x})}
+function debut(m){F=m?[[0,m]]:[];R=null;err='';return dire({op:'debut',role:role})}
+function entrer(pin){garde('');if(!cle){setTimeout(function(){O.fermer()},1500);return}O.net('/api/login',{role:role,cle:cle,pin:pin,niveau:R.niveau||''}).then(function(x){if(!x.ok||!x.j.user){F.push([0,'Le code est changé. '+(vous()?'Connectez-vous':'Connecte-toi')+' avec le nouveau code.']);R.champ=null;vue();return}var S=window.S;S.u=x.j.user;S.r=role;S.convs=[];S.cur=null;O.fermer();setTimeout(function(){location.hash='chat'},60)})}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#edt button[data-ag]');if(!t||occ)return;var a=t.dataset.ag;
+if(a==='inscription'){O.fermer();setTimeout(function(){location.hash='inscription-'+role},60)}else if(a==='recommencer'){garde('');debut()}else if(a==='verifier')dire({op:'suite'});else if(a==='equipe')dire({op:'equipe'},T[a]);else if(a==='passe')dire({op:'dire',passe:1},'Je ne sais plus');else dire({op:'dire',cas:a},T[a])});
+document.addEventListener('submit',function(e){var f=e.target,a=f.dataset&&f.dataset.ag;if(!a||!f.closest('#edt'))return;e.preventDefault();var v=f.elements.v.value.trim();
+if(a==='code'){if(v!==f.elements.w.value.trim()){err='Les deux codes ne sont pas pareils.';vue();return}dire({op:'dire',v:v},'••••').then(function(x){if(x&&x.j.etape==='fini')entrer(v)});return}
+if(a==='equipe'){dire({op:'dire',v:v,tel:f.elements.tel.value},f.elements.tel.value+(v?' · '+v:''));return}
+if(!v){err='Il manque '+(vous()?'votre':'ta')+' réponse.';vue();return}
+if(R.etape==='cle')cle=role==='eleve'?v.replace(/\s/g,''):v.replace(/\D/g,'').replace(/^225(?=\d{10}$)/,'');else if(R.etape==='motif'){var m=/\b\d{6,10}[A-Za-z]\b/.exec(v);if(m)cle=m[0]}
+dire({op:'dire',v:v},a==='date'?v.split('-').reverse().join('/'):v)},true);
+window.JetsonAcces={ouvrir:function(r,k){role=r;cle=k||'';O.fenetre().classList.add('on');X('edti').textContent='Agent d’accès';X('edf').focus();return debut()}}})();

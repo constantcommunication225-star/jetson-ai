@@ -6,7 +6,7 @@ Il crée ses propres tables (toutes commencent par « edt_ ») dans la même bas
 Il n'appelle jamais l'IA : les exercices viennent de exercices_maison.json et de exercices_calcul.py. Aucun crédit n'est utilisé."""
 import datetime, functools, itertools, json, re, sys, threading, time, urllib.parse
 from pathlib import Path
-import exercices_calcul, marque_page as MP, mode_composition as MC, mes_notes as MN, hors_connexion as HC, bilan as BI, objectif as OB, suivi_parent as SU, cahier_classe as CC, candidat_libre as CA, recharge_enfant as RE, protection_donnees as PD
+import exercices_calcul, marque_page as MP, mode_composition as MC, mes_notes as MN, hors_connexion as HC, bilan as BI, objectif as OB, suivi_parent as SU, cahier_classe as CC, candidat_libre as CA, recharge_enfant as RE, protection_donnees as PD, agent_acces as AA, invite_ami as IA, pack_ecole as EC, annuaire_ecoles as AN, packs_regroupes as PK, relance_eleves as RL
 
 ICI = Path(__file__).resolve().parent
 G = {}                      # les fonctions de jetson_server.py (sql, notifier, H…)
@@ -348,7 +348,7 @@ def tableau(u):
     try: dv = [{"titre": d["titre"], "classe": d["classe"], "date": d["limite"]} for d in G["devoirs_de"](u)["devoirs"] if d.get("limite") and d["limite"] >= auj]
     except Exception: dv = []
     fini = [r[0] for r in sql("select creneau from edt_seances where uid=? and jour=? and fin>0", (u[0], auj)).fetchall()]
-    return {"niveau": niveau_de(u), "serie": serie_bac(u), "faibles": MN.faibles(u), "notees": sorted(MN.notees(u)), "difficiles": MC.choix(u[0]).get("difficiles", []), "importantes": IMPORTANTES, "coefs": COEFS, "creneaux": creneaux(u[0]), "classe": classe_de(u[0]), "mode": MC.etat(u[0]), "epreuves": MC.epreuves(u), "objectif": OB.etat(u), "suivi": SU.etat(u), "candidat": CA.etat(u), "pause_min": (MC.choix(u[0]).get("rep") or {}).get("pause") or 15, "agenda": agenda(u[0]), "devoirs": dv, "matieres": matieres_de(u), "aujourdhui": auj, "jour": n.weekday(), "heure": n.strftime("%H:%M"), "finis": fini, "due": due(u[0]), "semaine": semaine(u[0]), "pause": en_pause(u[0]), "marques": MP.resume(u[0], niveau_de(u), serie_de(u))}
+    return {"conges": [] if CA.fiche(u[0]) else BI.CONGES, "niveau": niveau_de(u), "serie": serie_bac(u), "faibles": MN.faibles(u), "notees": sorted(MN.notees(u)), "difficiles": MC.choix(u[0]).get("difficiles", []), "importantes": IMPORTANTES, "coefs": COEFS, "creneaux": creneaux(u[0]), "classe": classe_de(u[0]), "mode": MC.etat(u[0]), "epreuves": MC.epreuves(u), "objectif": OB.etat(u), "suivi": SU.etat(u), "candidat": CA.etat(u), "pause_min": (MC.choix(u[0]).get("rep") or {}).get("pause") or 15, "agenda": agenda(u[0]), "devoirs": dv, "matieres": matieres_de(u), "aujourdhui": auj, "jour": n.weekday(), "heure": n.strftime("%H:%M"), "finis": fini, "due": due(u[0]), "semaine": semaine(u[0]), "pause": en_pause(u[0]), "marques": MP.resume(u[0], niveau_de(u), serie_de(u))}
 def enfants(u):
     auj = maintenant().date().isoformat(); L = []
     for i, nom, pre, niv, ser in sql("select e.id,e.nom,e.prenoms,e.etudes,e.serie from liens l join users e on e.id=l.enfant where l.parent=? and l.statut='accepte' order by l.cree", (u[0],)).fetchall():
@@ -388,7 +388,7 @@ def boucle():
     while True:
         time.sleep(20)
         try:
-            rappels(); BI.envois(maintenant(), une_fois, G["notifier"]); OB.sonner(G["push_seul"]); OB.jalons(maintenant(), une_fois, G["notifier"]); SU.envois(maintenant(), une_fois, G["notifier"]); CA.rappels(maintenant(), une_fois, G["notifier"]); RE.suivre(maintenant(), une_fois, G["notifier"]); tour += 1
+            rappels(); BI.envois(maintenant(), une_fois, G["notifier"]); OB.sonner(G["push_seul"]); OB.jalons(maintenant(), une_fois, G["notifier"]); SU.envois(maintenant(), une_fois, G["notifier"]); CA.rappels(maintenant(), une_fois, G["notifier"]); RE.suivre(maintenant(), une_fois, G["notifier"]); (tour % 15 or IA.verifier()); (tour % 3 or EC.envois(maintenant(), une_fois, G["notifier"])); tour += 1
             if tour % 4000 == 1: sql("delete from edt_envois where t<?", (time.time() - 40 * 86400,))
         except Exception:
             import traceback; traceback.print_exc()
@@ -400,11 +400,23 @@ def get(h, p):
     if p == "/cahier-classe.js": return HC.fichier_js(h, ICI / "cahier-classe.js")
     if p == "/candidat-libre.js": return HC.fichier_js(h, ICI / "candidat-libre.js")
     if p == "/recharge-enfant.js": return HC.fichier_js(h, ICI / "recharge-enfant.js")
+    if p == "/invite-ami.js": return HC.fichier_js(h, ICI / "invite-ami.js")       # A29
+    if p == "/pack-ecole.js": return HC.fichier_js(h, ICI / "pack-ecole.js")       # A30
+    if p == "/mon-espace.js": return HC.fichier_js(h, ICI / "mon-espace.js")       # A31
+    if p == "/inscription-roles.js": return HC.fichier_js(h, ICI / "inscription-roles.js")       # A43/A44
+    if p == "/annuaire-ecoles.js": return HC.fichier_js(h, ICI / "annuaire-ecoles.js")       # A32
+    if p == "/admin-ecoles": return h.envoyer(200, AN.PAGE.encode("utf8"), "text/html; charset=utf-8")       # A32
+    if p == "/admin-relance": return h.envoyer(200, RL.PAGE.encode("utf8"), "text/html; charset=utf-8")       # A46
+    if p == "/admin-packs": return h.envoyer(200, PK.PAGE.encode("utf8"), "text/html; charset=utf-8")       # A36
+    if p == "/agent-acces.js": return HC.fichier_js(h, ICI / "agent-acces.js")
+    if p == "/admin-agent": return h.envoyer(200, AA.PAGE.encode("utf8"), "text/html; charset=utf-8")       # A24
     if p == "/admin-donnees": return h.envoyer(200, PD.PAGE.encode("utf8"), "text/html; charset=utf-8")       # A22
     u = h.session()
     if not u: return h.envoyer(401, {"error": "Session expirée : reconnecte-toi."})
     if p == "/api/edt/enfants":
         return h.envoyer(200, enfants(u)) if u[1] == "parent" else h.envoyer(403, {"error": "Réservé aux parents."})
+    if p == "/api/edt/ami": return h.envoyer(*IA.ecran(u))       # A29
+    if p == "/api/edt/ecole": return h.envoyer(*EC.ecran(u))       # A30 : pack école
     if p == "/api/edt/recharge":     # A23
         return h.envoyer(*RE.ecran(u)) if u[1] == "parent" else h.envoyer(403, {"error": "Réservé aux parents."})
     if p == "/api/edt/cahier":       # A17 : le cahier de l'enseignant
@@ -426,6 +438,14 @@ def get(h, p):
         m = urllib.parse.parse_qs(urllib.parse.urlparse(h.path).query).get("m", [""])[0]
         return h.envoyer(200, MP.montrer(u[0], niveau_de(u), m, serie_de(u))) if m in MATIERES else h.envoyer(400, {"error": "Choisis une matière."})
     h.envoyer(404, {"error": "introuvable"})
+def numero_aide():
+    """Le numéro WhatsApp du bouton « Besoin d'aide » : le numéro MTN des réglages de paiement (le même que dans l'administration), sinon le numéro de départ."""
+    n = ""
+    try: n = next((x.get("numero", "") for x in G["reglages_paie"]()["operateurs"] if x.get("id") == "mtn"), "")
+    except Exception: pass
+    n = "".join(c for c in str(n) if c.isdigit())
+    if len(n) == 13 and n.startswith("225"): n = n[3:]
+    return n if len(n) == 10 else "0556082847"
 def post(h, p):
     try:
         t = int(h.headers.get("Content-Length", 0))
@@ -435,9 +455,20 @@ def post(h, p):
     except Exception: return h.envoyer(400, {"error": "Requête invalide."})
     o = h.headers.get("Origin")   # même protection que le serveur : une page d'un autre site ne peut pas agir au nom de l'élève
     if o and urllib.parse.urlparse(o).netloc.lower() not in {(h.headers.get("Host") or "").lower(), (h.headers.get("X-Forwarded-Host") or "").lower()}: return h.envoyer(403, {"error": "Requête refusée."})
+    if p == "/api/edt/aide": return h.envoyer(200, {"tel": numero_aide()})       # A42 : bouton « Besoin d'aide » (WhatsApp)
+    if p == "/api/edt/annuaire-liste": return h.envoyer(*AN.liste(c, h.ip()))       # A37 : formulaire d'inscription
+    if p == "/api/edt/acces": return h.envoyer(*AA.parler(h, c))       # A24 : la personne n'est pas encore connectée
+    if p == "/api/admin/agent": return h.envoyer(*AA.admin(c, h.ip()))
+    if p == "/api/admin/ecoles": return h.envoyer(*AN.admin(c, h.ip()))       # A32
+    if p == "/api/admin/relance": return h.envoyer(*RL.admin(c, h.ip()))       # A46
+    if p == "/api/admin/packs": return h.envoyer(*PK.admin(c, h.ip()))       # A36
     if p == "/api/admin/donnees": return h.envoyer(*PD.admin(c, h.ip()))       # A22
     u = h.session()
     if not u: return h.envoyer(401, {"error": "Session expirée : reconnecte-toi."})
+    if p == "/api/edt/ami-lier": return h.envoyer(*IA.lier(u, c))       # A29
+    if p == "/api/edt/ecole-agir": return h.envoyer(*EC.agir(u, c, h.ip()))       # A30
+    if p == "/api/edt/annuaire": return h.envoyer(*AN.parler(u, c))       # A32
+    if p == "/api/edt/appareil": return AA.appareil(h, u)       # A24
     if p in ("/api/edt/recharge-payer", "/api/edt/recharge-donner"):       # A23
         if u[1] != "parent": return h.envoyer(403, {"error": "Réservé aux parents."})
         if G["trop_de_tentatives"](str(u[0]), "edt-recharge", 20, 60): return h.envoyer(429, {"error": "Vous allez trop vite. Attendez une minute."})
@@ -492,9 +523,16 @@ def brancher(g, minuteur=True):
     global G, BANQUE
     PD.G = g
     if minuteur: PD.au_demarrage()       # A22 : disque effacé = la dernière copie est remise avant tout le reste
-    G = g; MP.sql = g["sql"]; MC.E = MN.E = HC.E = BI.E = OB.E = SU.E = CC.E = CA.E = RE.E = sys.modules[__name__]; MN.MC = MC; MC.MN = HC.MN = BI.MN = MN; HC.MC = BI.MC = MC; HC.MP = BI.MP = MP; HC.BI = OB.BI = BI; OB.MC = MC; OB.MN = MN; OB.MP = MP; SU.MC = MC; SU.BI = BI; CC.MN = MN; CC.MC = MC; CA.MC = MC; CA.MN = MN; CA.MP = MP; CA.OB = OB; OB.CA = BI.CA = HC.CA = CA; MP.libre = CA.fiche; g["SW"] = HC.SW_AVANT + g["SW"]
+    g["site_ouvert"] = lambda: True       # A45 : le site est ouvert à tous (plus de page « Bientôt disponible » ni de code d'accès) pour que les gens puissent visiter
+    HH = g["H"]; envoyer_ia0 = HH.envoyer
+    def envoyer_ia(self, code, data=None, *a, **k):      # A45 : tant que la clé de l'IA n'est pas là, message gentil au lieu d'un message technique
+        if code == 503 and isinstance(data, dict) and str(data.get("error", "")).startswith("La clé API n'est pas configurée"):
+            data = {"error": "🔧 L'assistant IA de Jetson AI n'est pas encore activé. Il sera disponible très bientôt. En attendant, tu peux visiter l'application et regarder les cours."}
+        return envoyer_ia0(self, code, data, *a, **k)
+    HH.envoyer = envoyer_ia
+    G = g; MP.sql = g["sql"]; MC.E = MN.E = HC.E = BI.E = OB.E = SU.E = CC.E = CA.E = RE.E = AA.E = IA.E = EC.E = AN.E = PK.E = RL.E = sys.modules[__name__]; MN.MC = MC; MC.MN = HC.MN = BI.MN = MN; HC.MC = BI.MC = MC; HC.MP = BI.MP = MP; HC.BI = OB.BI = BI; OB.MC = MC; OB.MN = MN; OB.MP = MP; SU.MC = MC; SU.BI = BI; CC.MN = MN; CC.MC = MC; CA.MC = MC; CA.MN = MN; CA.MP = MP; CA.OB = OB; OB.CA = BI.CA = HC.CA = CA; MP.libre = CA.fiche; g["SW"] = HC.SW_AVANT + g["SW"]
     BANQUE = json.loads((ICI / "exercices_maison.json").read_text(encoding="utf8"))
-    with g["VERROU"]: g["DB"].executescript(TABLES + MP.TABLES + MC.TABLES + MN.TABLES + HC.TABLES + BI.TABLES + OB.TABLES + SU.TABLES + CC.TABLES + CA.TABLES + RE.TABLES); g["DB"].commit()
+    with g["VERROU"]: g["DB"].executescript(TABLES + MP.TABLES + MC.TABLES + MN.TABLES + HC.TABLES + BI.TABLES + OB.TABLES + SU.TABLES + CC.TABLES + CA.TABLES + RE.TABLES + AA.TABLES + IA.TABLES + EC.TABLES + AN.TABLES + PK.TABLES + RL.TABLES); g["DB"].commit()
     if not any(r[1] == "blanc" for r in sql("pragma table_info(edt_revisions)").fetchall()): sql("alter table edt_revisions add column blanc integer default 0")   # A9 déjà installé
     if not any(r[1] == "eid" for r in sql("pragma table_info(edt_notes)").fetchall()): sql("alter table edt_notes add column eid integer default 0")   # A17 : note envoyée par le professeur
     sql("create index if not exists idx_edt_n_eid on edt_notes(eid)")
@@ -503,26 +541,34 @@ def brancher(g, minuteur=True):
     def refaire(u): CA.refaire(u, refaire0)       # A18 : examens blancs du candidat libre (rien pour les élèves)
     MC.refaire = refaire
     H = g["H"]; get0, post0, suppr0 = H._get, H._post, g["supprimer_compte"]
-    def a_moi(p): return p in ("/emploi-du-temps.js", "/cahier-classe.js", "/candidat-libre.js", "/recharge-enfant.js", "/admin-donnees", "/api/admin/donnees") or p == "/api/edt" or p.startswith("/api/edt/")
+    def a_moi(p): return p in ("/emploi-du-temps.js", "/cahier-classe.js", "/candidat-libre.js", "/recharge-enfant.js", "/admin-donnees", "/api/admin/donnees", "/agent-acces.js", "/invite-ami.js", "/pack-ecole.js", "/mon-espace.js", "/annuaire-ecoles.js", "/inscription-roles.js", "/admin-ecoles", "/admin-agent", "/api/admin/agent", "/api/admin/ecoles", "/admin-packs", "/api/admin/packs", "/admin-relance", "/api/admin/relance") or p == "/api/edt" or p.startswith("/api/edt/")
     def libre(self, p):   # le HTTPS forcé et le code d'accès visiteur restent gérés par le serveur
-        return not (g["TRUST_PROXY"] and self.headers.get("X-Forwarded-Proto") == "http") and (p == "/admin-donnees" or g["site_ouvert"]() or self._passe_la_barriere(p))
+        return not (g["TRUST_PROXY"] and self.headers.get("X-Forwarded-Proto") == "http") and (p in ("/admin-donnees", "/admin-agent", "/admin-ecoles", "/admin-packs", "/admin-relance") or g["site_ouvert"]() or self._passe_la_barriere(p))
     def _get(self):
         p = self.path.split("?")[0]
         return get(self, p) if a_moi(p) and libre(self, p) else get0(self)
     def _post(self):
         p = self.path.split("?")[0]
-        return post(self, p) if (p.startswith("/api/edt/") or p == "/api/admin/donnees") and libre(self, p) else post0(self) if p != "/api/classe/supprimer" else (post0(self), CC.nettoyer())[0]
+        return post(self, p) if (p.startswith("/api/edt/") or p in ("/api/admin/donnees", "/api/admin/agent", "/api/admin/ecoles", "/api/admin/packs", "/api/admin/relance")) and libre(self, p) else post0(self) if p != "/api/classe/supprimer" else (post0(self), CC.nettoyer())[0]
     def supprimer_compte(uid):   # un compte supprimé ne laisse rien ici non plus
         for t in ("edt_creneaux", "edt_agenda", "edt_seances", "edt_reglages", "edt_classe", "edt_revisions", "edt_choix", "edt_notes", "edt_notes_reg", "edt_hors", "edt_bilans", "edt_objectif", "edt_chrono", "edt_suivi", "edt_marque", "edt_faites", "edt_pasvu", "edt_eval_notes", "edt_absences", "edt_candidat"):
             try: sql("delete from %s where uid=?" % t, (uid,))
             except Exception: pass
+        try: IA.supprimer(uid)
+        except Exception: pass
+        try: AN.supprimer(uid)
+        except Exception: pass
+        try: EC.supprimer(uid)
+        except Exception: pass
+        try: AA.supprimer(uid)
+        except Exception: pass
         try: sql("delete from edt_dons where parent=?", (uid,)); sql("update edt_dons set enfant=0 where enfant=?", (uid,))
         except Exception: pass
         r = suppr0(uid)
         try: CC.nettoyer()
         except Exception: pass
         return r
-    SU.retrait(g); RE.brancher(g); PD.lien_admin(g)
+    SU.retrait(g); RE.brancher(g); EC.brancher(g); AN.brancher(g); AN.imposer(g); PD.lien_admin(g); AA.lien_admin(g); AN.lien_admin(g)
     H._get, H._post, g["supprimer_compte"] = _get, _post, supprimer_compte
     if minuteur: threading.Thread(target=boucle, daemon=True).start(); threading.Thread(target=PD.veiller, daemon=True).start(); PD.a_l_arret()
     print("Jetson AI : emploi du temps branché (%d exercices de maison + %d exercices de calcul automatiques, suivi de %d leçons)." % (len(BANQUE), len(exercices_calcul.CALCUL), sum(len(L) for M in MP.LECONS.values() for L in M.values())))
