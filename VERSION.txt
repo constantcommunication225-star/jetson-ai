@@ -284,3 +284,37 @@ V49 — L'école se choisit à l'inscription, et plus jamais après la connexion
 - Conséquence à connaître : les comptes créés avant que ce champ existe n'auront pas d'école enregistrée tant que l'élève ne la choisit pas lui-même par ce bouton.
 - Rappel du parcours d'inscription, vérifié entièrement sur une base vierge : matricule, nom, prénoms, puis Établissement Public ou Privé, puis région, puis ville, puis la liste des écoles de cette ville filtrée selon Public/Privé, puis le reste du formulaire. L'école est enregistrée au moment même de l'inscription.
 - Testé : à Grand-Lahou, en cochant « Public » l'élève voit 3 établissements, en cochant « Privé » il en voit 11. Un élève inscrit avec une école privée est bien relié à cette école dès l'inscription, et après connexion le serveur ne redemande plus rien.
+
+V50 — Une seule entrée du code pour toute l'administration, et adresse secrète possible
+- Avant : les 5 pages ajoutées (Écoles, Packs et prix, Relancer, Agent d'accès, Protection des données) étaient des pages à part qui redemandaient le code administrateur à chaque ouverture. C'était illogique.
+- Maintenant : tu tapes ton code UNE SEULE FOIS sur la page d'administration. Les 5 autres pages s'ouvrent directement, sans rien retaper.
+- Comment c'est fait, sans baisser la sécurité : quand ton code est accepté, le serveur délivre un jeton temporaire (43 caractères tirés au hasard) valable 2 heures, lié à ton adresse IP, gardé seulement dans l'onglet du navigateur (il disparaît quand tu fermes l'onglet) et effacé à chaque redémarrage du serveur. C'est ce jeton qui ouvre les autres pages : ton vrai code secret, lui, ne quitte jamais la page où tu l'as tapé.
+- Le lien « ← Administration » de ces pages suit maintenant l'adresse réelle de ton administration.
+- Adresse secrète : en ajoutant la variable d'environnement ADMIN_PATH (par exemple /bureau-yedson-k7x2) dans Render, ta page d'administration change d'adresse et /admin ne répond plus rien (404). Aucune modification de code n'est nécessaire.
+- Testé : création du code, obtention du jeton, ouverture des 5 pages avec le seul jeton, et les attaques — jeton inventé refusé, appel sans code refusé, page HTML seule ne montrant aucune donnée. Avec ADMIN_PATH, /admin renvoie bien 404 et le lien de retour pointe vers la bonne adresse.
+
+V51 — Être trouvé sur Google, et partages WhatsApp/Facebook réparés
+- L'image de partage était indiquée en adresse relative (/og-image.jpg) : quand le lien était partagé sur WhatsApp ou Facebook, la belle image ne s'affichait pas. Elle est maintenant en adresse complète, et il en va de même pour Twitter/X.
+- Ajout de l'adresse officielle de la page (og:url) et de la balise canonical, que Google utilise pour savoir quelle est la vraie page du site.
+- Titre affiché dans Google : « Jetson AI » tout court devient « Jetson AI — l'assistant scolaire des élèves en Côte d'Ivoire ». Volontairement tenu à 60 caractères, car Google coupe les titres plus longs.
+- Ces adresses suivent automatiquement la variable SITE_URL : le jour où le site passe sur yedson.ci, il n'y a rien à modifier dans le code. Vérifié avec les deux adresses.
+- Sécurité, en plus : robots.txt annonçait « Disallow: /admin », ce qui révélait l'existence d'une administration à quiconque lit ce fichier public (c'est le premier que lisent les scanners). Cette ligne est supprimée. À la place, la page d'administration porte désormais elle-même une balise noindex : elle reste hors de Google, mais sans annoncer son existence. Les 5 pages ajoutées avaient déjà cette balise ; un filet de sécurité a été ajouté au cas où.
+- Testé : robots.txt n'annonce plus rien, /admin et les pages ajoutées sont bien en noindex, la page d'accueil reste indexable, et le sitemap suit le nom de domaine.
+
+V52 — Installation depuis Chrome sans Play Store, et préparation du dépôt sur le Play Store
+- Bouton d'installation : avant, rien n'indiquait à l'élève qu'il pouvait installer Jetson AI sur son téléphone ; il fallait connaître le menu caché de Chrome. Maintenant, une bande apparaît en bas de l'écran avec le logo et un bouton « Installer ». Sur iPhone, où Apple n'autorise aucun bouton, le geste exact est expliqué (Partager puis « Sur l'écran d'accueil »). La bande ne revient plus si la personne la ferme, et disparaît une fois l'application installée.
+- Icônes Android correctes : ajout de icon-maskable-192.png et icon-maskable-512.png, où le logo est recentré dans la zone sûre du cercle. Sans ces icônes, Android affichait le logo dans un petit carré blanc au lieu de l'icône ronde propre.
+- Manifeste complété : description, identifiant, portée, orientation, catégorie « éducation » et nom complet. C'est ce que lisent Chrome et le Play Store pour présenter l'application.
+- Préparation du Play Store : nouvelle adresse /.well-known/assetlinks.json, qui relie le site à la future application Android. Sans ce fichier, l'application s'ouvrirait avec la barre d'adresse du navigateur en haut, ce qui fait « site web déguisé ». Deux variables d'environnement le remplissent : ANDROID_PACKAGE (par défaut ci.yedson.jetsonai) et ANDROID_FINGERPRINT (l'empreinte donnée par l'outil de fabrication).
+- Testé : manifeste complet servi, les deux nouvelles icônes répondent, assetlinks.json renvoie la bonne empreinte, et la page d'accueil fonctionne toujours.
+
+V53 — Schémas dans les examens blancs de SVT / Physique-Chimie, même avec « Toutes les matières »
+- Problème constaté (vidéo du 27/12) : en « Examen blanc », matière « Toutes les matières », le sujet de SVT était composé sans aucun schéma (« Document : pedigree… » écrit en texte, rien d'affiché).
+- Corrigé : la SVT / Physique-Chimie est reconnue d'après la demande de l'élève (ex. « sujet de SVT ») ou le premier extrait, et plus seulement d'après le sélecteur de matière.
+- Examen blanc : les schémas sont maintenant cherchés d'après le contenu des extraits dont le sujet s'inspire, uniquement dans le niveau de l'examen (8 schémas au maximum), au lieu d'après la phrase de la demande.
+- Nouvelle consigne : placer le schéma juste après l'énoncé du document ; ne jamais écrire « (Document : …) » pour un document qui n'existe pas.
+- Fichier modifié : jetson_server.py
+
+V54 — Inscription élève réparée : (1) le choix Public / Privé est rétabli, donc la liste des écoles apparaît après Région puis Ville ; (2) le champ Série, quand il est caché (élèves avant la 2nde), ne bloque plus le bouton Enregistrer. Fichier modifié : jetson-ai.html
+
+V55 — Espace visiteur : les suggestions de l’accueil tiennent compte du niveau choisi (Préscolaire et Primaire reçoivent des sujets simples, plus ceux du lycée). Fichier modifié : jetson-ai.html
