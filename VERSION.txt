@@ -512,3 +512,8 @@ V83 – 29/12/2026 – Classe de 4e : tous les documents relus et refaits
 - Les 183 pages photographiées du manuel ne sortent plus ; son texte scanné passe après la leçon propre.
 - Histoire-Géographie : le cours complet de 161 pages est rangé leçon par leçon, titres et pieds de page corrigés, lettres « à » rétablies, figures légendées.
 Fichiers modifiés : jetson_server.py, corpus.jsonl, images.jsonl, programme_lecons.json, VERSION.txt, images/ (635 nouvelles images).
+
+V84 – 29/12/2026 – Classe de 4e : tous les cours du dossier intégrés
+Physique-Chimie 13 leçons, SVT 9, EDHC 13, Anglais 20, Espagnol 27, Allemand 7, Informatique 7, EPS 10 ; Mathématiques (9 cours en plus) et La CEDEAO complétés.
+Leçons, formules, exercices, corrigés du dossier et 391 schémas placés à leur endroit dans la leçon.
+Fichiers modifiés : corpus.jsonl, images.jsonl, images/ (q4_*.webp), programme_lecons.json, jetson_server.py, VERSION.txt.

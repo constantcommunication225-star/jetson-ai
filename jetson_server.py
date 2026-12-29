@@ -2685,7 +2685,7 @@ def preparer(corps, uid=None, etudes="", profil=None):
     elif mode == "dissertation" or re.search(r"dissertation|commentaire compose|resume de texte|resume du texte|resumer", fold(recherche)): sys_msg += REGLE_METHODE_FR
     if any(d.get("type") == "sujet" for d in extraits): sys_msg += REGLE_SUJETS
     if any(d.get("type") in ("sujet_bac", "modele_bac") for d in extraits): sys_msg += REGLE_BAC_VRAI
-    _photo_cours = [d for d in extraits[:6] if d.get("lot") == "4e-v83" and "[[PHOTO " in d["texte"]]   # V83 : la figure est déjà écrite à sa place dans la leçon ou l'exercice
+    _photo_cours = [d for d in extraits[:6] if d.get("lot") in ("4e-v83", "4e-v84") and "[[PHOTO " in d["texte"]]   # V83 : la figure est déjà écrite à sa place dans la leçon ou l'exercice
     if _photo_cours: sys_msg += REGLE_PHOTO_COURS
     if cat: sys_msg += cat["regle"]
     dernier = hist[-1]["content"] if hist and isinstance(hist[-1].get("content"), str) else ""
