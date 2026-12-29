@@ -48,8 +48,9 @@ def texte_lecon(niveau, matiere, x):
     L, scan = [], g == 1
     for s in choix:
         D = sorted(S[s], key=lambda d: d["id"]); T = []
+        if any(d["type"] == "cours" for d in D): D = [d for d in D if d["type"] == "cours"]  # V80 : pas deux fois le même cours
         for d in D:
-            t = d["texte"]
+            t = re.sub(r"^\[Cours : [^\n]*, partie \d+ sur \d+\]\s*", "", d["texte"])
             if re.match(r"\s*\[[^\]]*(lu automatiquement|reconnaissance de caract)[^\]]*\]", t): scan = True; t = re.sub(r"^\s*\[[^\]]*\]\s*", "", t)
             T.append(t)
         L += _coller(T) + [""]

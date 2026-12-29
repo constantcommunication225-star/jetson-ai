@@ -1,7 +1,15 @@
+# Ces fichiers ne doivent JAMAIS aller sur GitHub : clés, comptes, copies de sauvegarde.
+cle-*.txt
+.env
+.env.*
+secret.key
+sms.secret
+*.db
+*.db-*
 data/
 __pycache__/
-cle-openai.txt
-cle-anthropic.txt
-cle-admin.txt
-secret.key
-.env
+*.pyc
+*.bak
+evaluation/
+tools/
+*.zip

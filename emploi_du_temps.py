@@ -72,8 +72,9 @@ def maintenant(): return datetime.datetime.utcnow()   # heure de Côte d'Ivoire 
 def minutes(h): return int(h[:2]) * 60 + int(h[3:5])
 def hhmm(m): return "%02d:%02d" % (m // 60, m % 60)
 def ent(x):
-    try: return int(x)
+    try: n = int(x)
     except Exception: return 0
+    return n if -2**53 < n < 2**53 else 0   # V78
 def txt(x, n): return re.sub(r"\s+", " ", str(x or "")).strip()[:n]
 def niveau_de(u): return u[6] or ""
 def serie_de(u): return ((u[17] if len(u) > 17 else "") or "").strip().upper()
@@ -493,8 +494,7 @@ def post(h, p):
         c = json.loads(h.rfile.read(t).decode("utf8"))
         if not isinstance(c, dict): raise ValueError
     except Exception: return h.envoyer(400, {"error": "Requête invalide."})
-    o = h.headers.get("Origin")   # même protection que le serveur : une page d'un autre site ne peut pas agir au nom de l'élève
-    if o and urllib.parse.urlparse(o).netloc.lower() not in {(h.headers.get("Host") or "").lower(), (h.headers.get("X-Forwarded-Host") or "").lower()}: return h.envoyer(403, {"error": "Requête refusée."})
+    if h.autre_site(): return h.envoyer(403, {"error": "Requête refusée."})   # même protection que le serveur : une page d'un autre site ne peut pas agir au nom de l'élève
     if p == "/api/edt/aide": return h.envoyer(200, {"tel": numero_aide()})       # A42 : bouton « Besoin d'aide » (WhatsApp)
     if p == "/api/edt/annuaire-liste": return h.envoyer(*AN.liste(c, h.ip()))       # A37 : formulaire d'inscription
     if p == "/api/edt/acces": return h.envoyer(*AA.parler(h, c))       # A24 : la personne n'est pas encore connectée

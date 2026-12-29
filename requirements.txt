@@ -1,3 +1,0 @@
-# Jetson AI fonctionne avec Python seul. Seule la bibliothèque ci-dessous est utilisée, uniquement pour les notifications
-# (si elle manque, tout marche sauf les notifications).
-cryptography>=42
