@@ -1,6 +1,6 @@
 # Jetson AI : serveur local. Sert la page web, cherche dans les cours, puis demande à l'IA (API OpenAI) de répondre.
 # Aucune installation nécessaire en dehors de Python.
-import difflib, shutil, io, json, math, os, re, sys, unicodedata, urllib.request, urllib.error, webbrowser, sqlite3, secrets, time, threading, hmac, hashlib, urllib.parse, base64, datetime, calendar
+import random, difflib, shutil, io, json, math, os, re, sys, unicodedata, urllib.request, urllib.error, webbrowser, sqlite3, secrets, time, threading, hmac, hashlib, urllib.parse, base64, datetime, calendar
 from collections import Counter, defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -52,12 +52,15 @@ elif CLE_DS:
 else:
     FOURNISSEUR, CLE = "OpenAI", CLE_OAI
 if FOURNISSEUR == "Anthropic" and not MODELE.lower().startswith("claude"): MODELE = "claude-sonnet-5-5"
-if FOURNISSEUR == "DeepSeek" and not MODELE.lower().startswith("deepseek"): MODELE = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
+def _nom_deepseek(n):
+    """« deepseek-chat » et « deepseek-reasoner » ont été arrêtés par DeepSeek le 24 juillet 2026 : on utilise « deepseek-flash » (il lit aussi les photos)."""
+    n = (n or "").strip(); return "deepseek-flash" if n.lower() in ("", "deepseek-chat", "deepseek-reasoner") else n
+if FOURNISSEUR == "DeepSeek": MODELE = _nom_deepseek(MODELE if MODELE.lower().startswith("deepseek") else os.environ.get("DEEPSEEK_MODEL"))
 PORT = int(os.environ.get("PORT", "8000"))
 # ---------- Claude pour les abonnés (ont déjà payé un pack), DeepSeek pour les autres ----------
 # Le nom de chaque modèle, indépendamment de celui choisi globalement au démarrage (FOURNISSEUR ci-dessus) :
 MODELE_ANTHROPIC = MODELE if FOURNISSEUR == "Anthropic" else "claude-sonnet-5-5"
-MODELE_DEEPSEEK = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
+MODELE_DEEPSEEK = _nom_deepseek(os.environ.get("DEEPSEEK_MODEL"))
 def fournisseur_pour(uid):
     """Un « abonné » = un utilisateur qui a déjà payé au moins un pack (statut='valide' dans paiements), quel que soit le montant — MAIS l'abonnement n'est pas à vie :
     tant qu'il lui reste des crédits (son solde > 0), il obtient Claude ; dès que ses crédits sont épuisés, il repasse immédiatement sur DeepSeek, jusqu'à sa prochaine recharge.
@@ -643,7 +646,7 @@ def chercher(question, niveau="", matiere="", k=6, bonus_type=None, niveau_stric
                 # Repli seulement : aucun résultat au niveau exact, on élargit avec une forte pénalité.
                 e = ecart_niveau(niveau, d["niveau"])
                 s *= 2.2 if e == 0 else (1.25 if e == 1 else (0.5 if e >= 2 else 1.0))
-            if bonus_type and d["type"] in (bonus_type, "sujet"): s *= 1.6
+            if bonus_type and d["type"] in (bonus_type, "sujet", "sujet_bac"): s *= 1.6
             if s1 and d.get("series") and d["niveau"] in ("2nde", "1ère", "Terminale"): s *= 1.8 if s1 in d["series"] else 0.4  # 2nde, Première ET Terminale : la série de l'élève passe devant quand le contenu est marqué par série
             if types_difficulte: s *= 1.5 if d["type"] in types_difficulte else 0.85
             if d["source"].startswith("BAC/"):  # sujets du BAC : l'année et la série demandées passent devant
@@ -717,7 +720,7 @@ def _ordre_auteur(question, res, k):
     mots = [w.replace("h", "") for w in re.findall(r"[a-z]{4,}", fq)]
     fiches = [d for d, t in NOMS_FICHES if t and any(difflib.get_close_matches(w, list(t), 1, 0.85) for w in mots)]
     reste = [d for d in res if d not in fiches]
-    reste.sort(key=lambda d: 1 if d["type"] in ("sujet", "sujet_corrige") else 0)
+    reste.sort(key=lambda d: 1 if d["type"] in ("sujet", "sujet_corrige", "sujet_bac") else 0)
     return (fiches + reste)[:max(k, len(fiches))]
 
 def chercher(question, niveau="", matiere="", k=6, bonus_type=None, serie_defaut="", niveau_difficulte=""):
@@ -730,16 +733,17 @@ def chercher(question, niveau="", matiere="", k=6, bonus_type=None, serie_defaut
         _CACHE_CH[cle] = r
     return list(r)
 
-def chercher_images(question, extraits, niveau="", matiere="", k=4, seulement=None, expose=False):
+def chercher_images(question, extraits, niveau="", matiere="", k=4, seulement=None, expose=False, niveau_strict=False):
     q = jetons(question)
     s1 = serie_demandee(question)
     lecons = {(d["niveau"], d["lecon"]) for d in extraits[:3]}
     scores = []
     for i, c in enumerate(TFI):
         im = IMGS[i]
-        if im.get("type") in ("garde", "logo"): continue  # modèles de pages de garde et logos : seulement via /api/modeles-garde
+        if im.get("type") in ("garde", "logo", "page_bac"): continue  # modèles de pages de garde et logos : seulement via /api/modeles-garde
         if im.get("type") == "expose" and not expose: continue  # banque d'exposés : seulement pour l'atelier d'exposé
         if seulement and im.get("type") != seulement: continue
+        if niveau_strict and niveau and im["niveau"] != niveau: continue  # examen blanc : seulement les schémas du niveau de l'examen
         if im.get("type") == "figure_sujet" and seulement != "figure_sujet": continue
         if im.get("type") == "sujet" and (im["niveau"], im["lecon"]) not in lecons: continue
         if matiere and "toutes" not in fold(matiere) and fold(matiere).split("-")[0][:4] not in fold(im["matiere"]): continue
@@ -759,6 +763,799 @@ def chercher_images(question, extraits, niveau="", matiere="", k=4, seulement=No
     return [IMGS[i] for s, i in scores[:k] if s >= scores[0][0] * 0.4]
 N_I = len(IMGS)
 IMG_PAR_ID = {i["id"]: i for i in IMGS}
+
+
+# ---------- Modèles du BAC de mathématiques 2021-2026 (séries C/D) : exercices recopiés tels quels ----------
+RE_DEM_BAC = re.compile(r"\bbac\b|baccalaur|type bac|\bapc\b|vrai ou faux|vrai/faux|\bqcm\b|choix multiple|champ multiple|situation complexe|approfondissement|renforcement|production argument|etude de fonction|\bsujet\b|examen|composition|devoir", re.I)
+
+def modeles_bac(question, niveau, matiere, mode):
+    """Terminale maths : renvoie les vrais exercices du BAC 2021-2026 du type demandé (et la structure officielle)."""
+    if niveau != "Terminale" or mode in ("quiz", "expose", "parent", "plan", "progression", "bulletin", "copies", "dissertation"): return []
+    q = fold(question)
+    _m = fold(matiere or "")
+    if _m.startswith("svt") or _m.startswith("physique") or "chimie" in _m:   # V59 : vrais exercices de SVT et de Physique-Chimie
+        if not RE_DEM_BAC.search(q): return []
+        base = [d for d in DOCS if d["type"] == "sujet_bac" and d["matiere"] == ("SVT" if _m.startswith("svt") else "Physique-Chimie") and "non disponible" not in d["lecon"]]
+        ans = {int(a) for a in re.findall(r"\b(202[1-6])\b", q)}
+        if ans: base = [d for d in base if d["annee"] in ans] or base
+        qj = {w for w in jetons(question) if w not in {jx for x in ("bac exercice sujet type situation complexe donne propose svt physique chimie serie terminale",) for jx in jetons(x)}}
+        notes = [(sum(3 if w in set(jetons(d["lecon"] + " " + d["mots"])) else 1 if w in set(jetons(d["texte"])) else 0 for w in qj), d["annee"], d["exo"], d) for d in base]
+        bons = sorted([x for x in notes if x[0] >= 3], key=lambda x: (-x[0], -x[1]))
+        if bons: return [x[3] for x in bons[:3]]
+        if re.search(r"situation complexe|exercice|approfondissement|renforcement", q) and "sujet" not in q: return [d for d in sorted(base, key=lambda d: (-d["annee"], d["exo"])) if d["exo"] >= 3][:3]
+        a = max(d["annee"] for d in base if not (d["annee"] == 2026 and d["matiere"] != "SVT"))
+        return [d for d in base if d["annee"] == a]
+    if matiere and "toutes" not in _m and not _m.startswith("math"): return []
+    if not RE_DEM_BAC.search(q) and not re.search(r"\bbac\b", q): return []
+    base = [d for d in DOCS if d["type"] == "modele_bac"]
+    if not base: return []
+    voulus = []
+    if re.search(r"apc|vrai ou faux|vrai/faux|vrai et faux", q): voulus.append("Exercice 1")
+    if re.search(r"qcm|choix multiple|champ multiple|question a choix", q): voulus.append("Exercice 2")
+    if re.search(r"approfondissement", q): voulus += ["Exercice 3", "Exercice 4"]
+    if re.search(r"renforcement", q): voulus.append("Exercice 4")
+    if re.search(r"etude de fonction|probleme", q): voulus.append("Exercice 5")
+    if re.search(r"situation complexe|production argument|preoccupation", q): voulus.append("Exercice 6")
+    ans = {int(a) for a in re.findall(r"\b(202[1-6])\b", q)}
+    struct = [d for d in base if d["lecon"].startswith("Structure")]
+    ex = [d for d in base if not d["lecon"].startswith("Structure")]
+    if voulus:
+        ex = [d for d in ex if any(v in d["lecon"] for v in voulus)]
+        if ans: ex = [d for d in ex if any(str(a) in d["lecon"] for a in ans)] or ex
+        ex.sort(key=lambda d: d["lecon"], reverse=True)
+        return struct + ex[:6]
+    if re.search(r"\bbac\b|type bac|sujet", q):
+        a = max(ans) if ans else 2026
+        ex = [d for d in ex if str(a) in d["lecon"]] or ex[:6]
+        return struct + sorted(ex, key=lambda d: d["lecon"])
+    return []
+
+
+# ---------- V59 : vrais sujets du BAC 2021-2026, donnés tels quels (texte, schémas, pages numérisées), sans appeler l'IA ----------
+SUJETS_BAC = json.loads((ICI / "sujets_bac.json").read_text(encoding="utf8")) if (ICI / "sujets_bac.json").exists() else []
+DOC_PAR_ID = {d["id"]: d for d in DOCS if d.get("type") in ("sujet_bac", "modele_bac")}
+BAC_MATIERES = (("Mathématiques", r"\bmaths?\b|mathematique"), ("SVT", r"\bsvt\b|sciences? de la vie|biologie"), ("Physique-Chimie", r"physique|chimie|\bpc\b"),
+                ("Philosophie", r"\bphilo"), ("Histoire-Géographie", r"histoire|geographie|\bhg\b|histoire-geo"), ("Français", r"francais"), ("Anglais", r"anglais"), ("Espagnol", r"espagnol"), ("Allemand", r"allemand"))
+RE_BAC_MOT = re.compile(r"\bbacs?\b|baccalaureat")
+RE_BAC_DONNE = re.compile(r"\bdonne|\benvoi|\bmontre|\baffiche|\bpropose|\bveux\b|\bvoir\b|\bbesoin\b|\bcherche\b|\btrouve|\bouvre\b|\bliste|\bavoir\b|\bramene|\bsors\b|\bmets\b|\btraiter\b|\bvoudrais\b|\bquels?\b|\bas[- ]tu\b|\btu as\b")
+RE_BAC_AUTRE = re.compile(r"compose|\bcree\b|genere|invente|fabrique|type[- ]bac|\bgenre bac|comme au bac|ressembl|style|nouveau sujet|inspire|modele|examen blanc|explique|comment|pourquoi|resous|resoudre|resou|aide[- ]moi|methode|conseil|coefficient|quand|\bdate|reviser|revision|programme|calcule|quiz")
+def _matiere_bac(q):
+    m = [n for n, rx in BAC_MATIERES if re.search(rx, q)]
+    return m[0] if len(m) == 1 else ""
+def _annees_bac(q):
+    ans = [int(a) for a in re.findall(r"\b(20[0-3]\d)\b", q)]
+    if len(ans) == 2 and re.search(r"20\d\d\s*(?:a|au|-|jusqu\S*(?:\s+en)?)\s*20\d\d", q): ans = list(range(min(ans), max(ans) + 1))
+    return sorted(set(ans), reverse=True)
+def _serie_bac(q, serie):
+    m = re.search(r"\bserie\s*([abcde])\d?\b|\b([acd])[12]?\s*$|\bbac\s+([acd])\d?\b|\bterminale\s+([acd])\d?\b|\btle\s*([acd])\d?\b", q)
+    return next((g for g in m.groups() if g), "").upper() if m else (serie or "")[:1].upper()
+def _nom_bac(e):
+    ser = {"A": "série A", "CD": "série D", "CDE": "séries C, D, E", "ABCD": "séries A, B, C, D", "ABCDE": "toutes séries"}.get(e["series"], "série " + e["series"])
+    return "BAC %s%d %s%s, %s" % ("blanc " if e["blanc"] else "", e["annee"], e["matiere"], " " + e["lv"] if e["lv"] else "", ser)
+def _exercice_no(q):
+    m = re.search(r"\bexo?(?:ercice)?s?\s*(?:n\S{0,2}\s*)?([1-6])\b", q)
+    if m: return int(m.group(1))
+    m = re.search(r"\b(premier|deuxieme|second|troisieme|quatrieme|cinquieme|sixieme|dernier)\s+exercice", q)
+    return {"premier": 1, "deuxieme": 2, "second": 2, "troisieme": 3, "quatrieme": 4, "cinquieme": 5, "sixieme": 6}.get(m.group(1), 0) if m else 0
+def _photos(ids, quoi):
+    return "\n\n".join("[[PHOTO %d|%s, page %d/%d]]" % (x, quoi, n + 1, len(ids)) for n, x in enumerate(ids))
+def _liste_bac(L, titre):
+    par = {}
+    for e in L: par.setdefault((e["matiere"] + (" " + e["lv"] if e["lv"] else "")) + (" (BAC blanc)" if e["blanc"] else ""), {}).setdefault(e["annee"], []).append(e)
+    lignes = ["| Matière | Sessions disponibles |", "|---|---|"]
+    for m in sorted(par): lignes.append("| %s | %s |" % (m, ", ".join("%d%s" % (a, " (corrigé seul)" if all(not (x.get("exos") or x["pages"]) for x in par[m][a]) else "") for a in sorted(par[m], reverse=True))))
+    return titre + "\n\n" + "\n".join(lignes) + "\n\nÉcris par exemple : **« Donne-moi le sujet du BAC 2025 de SVT »** ou **« Donne-moi l'exercice 3 du BAC 2024 de physique-chimie »**."
+
+def sujet_bac_direct(corps, etudes="", profil=None):
+    """Demande d'un vrai sujet du BAC 2021-2026 : réponse exacte et immédiate, ou None (l'IA répond alors normalement)."""
+    if not SUJETS_BAC or corps.get("canal") == "whatsapp" or corps.get("image") or corps.get("images"): return None
+    if corps.get("mode") not in (None, "", "comprendre", "entrainer", "examen", "exercices", "sujet", "prof", "corriger"): return None
+    U = [str(m.get("content") or "") for m in (corps.get("messages") if isinstance(corps.get("messages"), list) else []) if isinstance(m, dict) and m.get("role") == "user"]
+    if not U or len(U[-1]) > 260: return None
+    if corps.get("mode") == "corriger" and not re.match(r"(voir )?(la )?(correction|corrige)\b.{0,40}\bbac\b", fold(U[-1]).strip()): return None
+    brut = U[-1]; q = fold(brut); ans = _annees_bac(q)
+    corr = bool(re.search(r"corrigés?\b", brut, re.I) or re.search(r"\b(le|les|du|son|avec|et) corriges?\b|\bla correction\b|\bbareme|\bcorrections?\b.{0,12}\bofficiel|\bcorrige\w* officiel|\bcorriges? (du|de la|des) (bac|sujet|epreuve)", q))
+    blanc = "blanc" in q
+    bac = bool(RE_BAC_MOT.search(q)); suj = bool(re.search(r"\bsujets?\b|\bepreuves?\b|\bannales?\b", q)); n = _exercice_no(q)
+    if RE_BAC_AUTRE.search(q): return None
+    if n and re.search(r"\bcorrige|\bcorrection|\bsolution|\breponses?\b|\btraite\b", q):   # correction officielle d'un exercice précis
+        _m = _matiere_bac(q); _r = (_m, ans[0], n) if len(ans) == 1 else None
+        return _montrer_corriges([_r]) if _r in _REF_BAC and _serie_bac(q, "") != "A" and not re.search(r"\bma\b|\bmon\b|voici", q) else None
+    if RE_REDAC_FORT.search(q) and any(_sujets_msg(a) for a in _messages_bac(corps)[1][-3:]): return None      # « rédige le sujet 1 en entier » : le sujet est déjà affiché, l'IA écrit
+    niv = fold(str(corps.get("niveau") or etudes or ""))
+    if not bac:
+        # suite d'une demande : « et 2024 ? », « le corrigé », « l'exercice 3 »
+        prec = next((fold(x) for x in reversed(U[-4:-1]) if RE_BAC_MOT.search(fold(x)) and (_annees_bac(fold(x)) or re.search(r"\bsujet|epreuve", fold(x)))), "")
+        if not prec: 
+            if not (suj and ans and ans[0] >= 2021 and "terminale" in niv): return None
+        elif len(q) > 90 or (re.search(r"exercice|lecon|cours\b", q) and not n) or not (corr or ans or suj or (n and RE_BAC_DONNE.search(q)) or (_matiere_bac(q) and re.match(r"^\W*(et|en|celui|pareil|meme|donne|aussi|pour|la|le|l)\b", q))): return None
+        else:
+            if not ans: ans = _annees_bac(prec)
+            if not _matiere_bac(q): q = q + " " + " ".join(re.search(rx, prec).group(0) for m, rx in BAC_MATIERES if re.search(rx, prec))
+            if not re.search(r"\bserie\b", q) and re.search(r"serie\s*[a-e]", prec): q += " " + re.search(r"serie\s*[a-e]\d?", prec).group(0)
+    elif not (suj or corr or n or (ans and (RE_BAC_DONNE.search(q) or len(q) <= 45))): return None
+    elif not (suj or corr or n) and re.search(r"exercice|lecon|cours|situation complexe|\bapc\b|\bqcm\b", q): return None
+    elif suj and not ans and not RE_BAC_DONNE.search(q) and len(q) > 60: return None
+    if ans and not any(a >= 2021 for a in ans): return None           # sessions 2006-2019 : circuit habituel
+    mats = [m for m, rx in BAC_MATIERES if re.search(rx, q)]
+    m = mats[0] if len(mats) == 1 else ""
+    if not mats and matiere_imposee(corps.get("matiere", "")): m = next((x for x, rx in BAC_MATIERES if re.search(rx, fold(corps.get("matiere", "")))), "")
+    L = [e for e in SUJETS_BAC if bool(e["blanc"]) == blanc]
+    if blanc and not (m in ("Philosophie", "Allemand") and (suj or corr)): return None
+    if ans: La = [e for e in L if e["annee"] in ans]
+    else: La = L
+    if not m:
+        if len(mats) > 1: La = [e for e in La if e["matiere"] in mats]
+        return _liste_bac(La, "Voici les sujets officiels du BAC%s que j'ai. Dis-moi la matière que tu veux." % (" " + ", ".join(map(str, sorted(ans))) if ans else "")) if La else None
+    Lm = [e for e in La if e["matiere"] == m]
+    lv = "LV2" if re.search(r"lv\s*2|langue vivante 2|deuxieme langue", q) else "LV1" if re.search(r"lv\s*1|langue vivante 1", q) else ""
+    if lv: Lm = [e for e in Lm if e["lv"] == lv] or Lm
+    serie = _serie_bac(q, str((profil or {}).get("serie") or "") if isinstance(profil, dict) else "")
+    note = ""
+    toutes = [e for e in L if e["matiere"] == m]
+    if serie:
+        Ls = [e for e in Lm if serie in e["series"]]
+        if not Ls and Lm: note = "*Je n'ai pas ce sujet en série %s : voici celui que j'ai.*\n\n" % serie
+        Lm = Ls or Lm
+    if not Lm:
+        if not toutes: return None
+        return "Je n'ai pas le sujet du BAC %s de %s.\n\n" % (", ".join(map(str, ans)), m) + _liste_bac(toutes, "Voici ce que j'ai pour cette matière :")
+    Lm = sorted(Lm, key=lambda e: (0 if ans or not e["note"] else 1, -e["annee"], 0 if ((e.get("corrige") or e.get("corrige_txt")) if corr else (e.get("exos") or e["pages"])) else 1, 0 if "D" in e["series"] else 1, e["lv"]))
+    e = Lm[0]
+    if serie == "C" and e["series"] == "CD" and m == "Mathématiques": note = "*Je n'ai pas le sujet de maths de la série C pour cette session : voici celui de la série D.*\n\n"
+    nom = _nom_bac(e)
+    if len({x["annee"] for x in Lm}) > 1 and len(ans) > 1: note += "*Tu demandes plusieurs sessions : je commence par %d. Écris ensuite « et %d ? » pour la suivante.*\n\n" % (e["annee"], sorted({x["annee"] for x in Lm}, reverse=True)[1])
+    if corr:
+        c = next((x for x in Lm if x["corrige"] or x.get("corrige_txt")), None) if len(ans) != 1 else (e if e["corrige"] or e.get("corrige_txt") else None)
+        _t = sorted(r for r in _REF_BAC if r[0] == e["matiere"] and r[1] == e["annee"]) if e.get("exos") else []
+        if not c and _t: return note + _montrer_corriges(_t)
+        if not c: return note + "Je n'ai pas le corrigé officiel du %s. Écris **« corrige l'exercice 1 du BAC %d de %s »** et je te l'explique pas à pas." % (nom, e["annee"], e["matiere"])
+        _t = [r for r in _REF_BAC if r[0] == c["matiere"] and r[1] == c["annee"]] if c.get("exos") else []
+        if _t: return note + _montrer_corriges(sorted(_t))
+        return note + _corrige_sujet(c)
+    avec = [x for x in Lm if x.get("exos") or x["pages"]]
+    if not avec: return note + "%s : %s Écris **« corrigé du BAC %d de %s »** pour le voir." % (nom, e["note"], e["annee"], e["matiere"])
+    e = avec[0]; nom = _nom_bac(e)
+    if e.get("exos"):
+        ex = [DOC_PAR_ID[i] for i in e["exos"] if i in DOC_PAR_ID]
+        if n:
+            if n > len(ex): return "Le %s a %d exercices. Lequel veux-tu ?" % (nom, len(ex))
+            ex = [ex[n - 1]]
+        def propre(d):
+            t = re.sub(r"^### [^\n]*\n+", "", d["texte"])
+            return re.sub(r"^\*\*EXERCICE (\d) ?\((\d) points?\)[^\n]*\*\*", r"### EXERCICE \1 (\2 points)", t)
+        corps_s = "\n\n---\n\n".join(propre(d) for d in ex)
+        tete = "## %s\n\n*%s*\n\n" % (nom, e["info"])
+    else:
+        corps_s = "Voici les pages du sujet officiel. Touche une page pour bien la lire.\n\n" + _photos(e["pages"], "Sujet %d" % e["annee"]); tete = "## %s\n\n" % nom
+    pied = "\n\n---\n\n"
+    if e["note"] and not n: pied += "*%s*\n\n" % e["note"]
+    pied += "**Et maintenant ?** "
+    if e["corrige"] or e.get("corrige_txt"): pied += "Écris **« corrigé du BAC %s%d de %s »** pour %s, ou " % ("blanc " if e["blanc"] else "", e["annee"], e["matiere"], "la correction" if e.get("corrige_prop") else "le corrigé officiel")
+    else: pied += "Écris "
+    pied += "**« corrige l'exercice %d du BAC %d de %s »** pour une explication pas à pas." % (n or 1, e["annee"], e["matiere"])
+    autres = sorted({x["annee"] for x in toutes if x["annee"] != e["annee"]}, reverse=True)
+    if autres and not n: pied += "\n\nAutres sessions disponibles en %s : %s." % (m, ", ".join(map(str, autres)))
+    return note + tete + corps_s + pied
+
+# ---------- V60 : Jetson AI PROPOSE lui-même les vrais exercices du BAC, puis donne la correction officielle (sans IA) ----------
+_NOMS_BAC = {"m": "Mathématiques", "s": "SVT", "p": "Physique-Chimie"}
+# (matière, mots de l'élève, exercices où le thème est central, exercices où il n'est qu'une partie) ; « 214 » = BAC 2021, exercice 4
+THEMES_BAC = tuple((m, re.compile(rx), tuple(a.split()), tuple(b.split())) for m, rx, a, b in (
+    ("m", r"accroissements? finis?", "254", "211"),
+    ("m", r"suites? (geometrique|arithmetique)|interets? composes?", "263 246", "215"),
+    ("m", r"\bsuites?\b", "224 254 263 246", "235 215"),
+    ("m", r"binomiale|variables? aleatoires?|esperance", "243 266 226 256", ""),
+    ("m", r"probabilites? conditionnelles?|arbres? pondere", "233 213 243", ""),
+    ("m", r"probabilite|\bprobas?\b", "213 233 243 226 256 266", ""),
+    ("m", r"similitude", "234 223 215", ""),
+    ("m", r"nombres? complexes?|\bles complexes\b|\bcomplexes\b", "223 234 253 264 215", ""),
+    ("m", r"statistique|regression|correlation|ajustement", "216", ""),
+    ("m", r"equations? differentielle", "244", ""),
+    ("m", r"exponentielle", "214 255 235 265", ""),
+    ("m", r"logarithme|\bln\b", "225 245 265", ""),
+    ("m", r"primitive|integral|calculs? d.? ?aires?|integration", "214 245 225 255 265", ""),
+    ("m", r"optimisation|aire maximale", "236", ""),
+    ("m", r"derivabilite|derivees?\b|derivation|limites? et continuite|continuite", "265 225 236", "255"),
+    ("m", r"etudes? de(s| la| une| d une)? ?fonctions?|\bfonctions?\b", "214 225 255 265 245 235", ""),
+    ("s", r"reflexe", "", "211 262"),
+    ("s", r"tissu nerveux|influx nerveux|neurone|synapse|\bnerfs?\b|nerveuse?|potentiel d.? ?action|message nerveux", "", "221 251 262 241 211"),
+    ("s", r"muscle|musculaire", "233", "251 241 262 211 221"),
+    ("s", r"c(oe|œ)ur\b|cardiaque", "", "241 251 221"),
+    ("s", r"\breins?\b|\brenale?s?\b|\burin|milieu interieur|nephron|dialyse|excretion", "264", "242 212"),
+    ("s", r"\bvih\b|\bsida\b", "224", "242 212"),
+    ("s", r"immun|defense de l.? ?organisme|lymphocyte|greffe|anticorps", "254 234", "242 212"),
+    ("s", r"genetique|heredit|pedigree|arbres? genealogique|alleles?\b|daltonis|polydactylie|electrophorese|transmission des? caractere", "214", "222 232 252"),
+    ("s", r"menopause", "263", ""),
+    ("s", r"cycles? sexuel|cycles? menstruel|hormones?|ovulation|ovaires?\b|follicule|organes? sexuel", "244 263", "222 252 232"),
+    ("s", r"spermaphyte|plantes? a fleurs?|sac embryonnaire|double fecondation", "", "232 252"),
+    ("s", r"fecondation|reproduction", "", "222 232 252"),
+    ("s", r"gisement|\bminiere?s?\b|\bmines?\b|aurifere|ressources minieres", "213 243 253", "231 261"),
+    ("s", r"\bsols?\b|pedologie|brulis|engrais|chaulage|amendement|fertilite", "223", "231 261"),
+    ("p", r"radioacti|nucleaire|desintegration", "223 234 244", "261"),
+    ("p", r"\brlc\b|impedance|resonance", "214 224 243 253 264", "231"),
+    ("p", r"oscillations? electriques?|circuits? lc\b|condensateur|bobine|auto.?induction|electricite|courant alternatif", "214 224 243 253 264", "231 251"),
+    ("p", r"projectile|chute (libre|parabolique)|champ de pesanteur", "233 213 254", "221"),
+    ("p", r"champ electrostatique", "", "221"),
+    ("p", r"mecanique|cinematique|dynamique|plan incline|centre d.? ?inertie|energie cinetique|mouvements?\b", "213 233 254", "221 241"),
+    ("p", r"laplace|lorentz|solenoide|magnetique|magnetisme|loi de lenz", "", "211 261 251 241"),
+    ("p", r"tampon", "222 262", "241"),
+    ("p", r"dosage|equivalence|acido.?basique|\bacides? (faible|fort)|\bbases? (faible|forte)|\bacides?.{0,12}bases?\b|\bpka?\b|\bph\b", "232 252 262 222", "211 241"),
+    ("p", r"esterification|\besters?\b|saponification|anhydride|chlorure d.? ?acyle|hydrolyse", "212 242", "221 231"),
+    ("p", r"alcools?\b|alcenes?\b|oxydation|aldehyde|cetone|chimie organique|acides? carboxylique|composes? organique", "242 212", "251 231 221 261"),
+    ("p", r"amines?\b|acides? .{0,3}amines?|peptid|glycine", "", "261 231"),
+))
+_REF_BAC = {}
+for _d in DOCS:
+    if _d.get("ref") and _d.get("corrige"): _REF_BAC[tuple(_d["ref"])] = _d
+RE_EXO_DEM = re.compile(r"\bexercices?\b|\bexos?\b|situations? complexes?|entraine|m.? ?exercer|\bproblemes?\b|\bapc\b|vrai ou faux|\bqcm\b|\bsujets?\b|\bdevoirs?\b|\bcomposition\b|\bepreuve\b|examen blanc")
+RE_EXO_NON = re.compile(r"\bcorrige\b(?! *$)|corriger|correction|explique|comment|pourquoi|resou|resolution d|aide|\bvoici\b|\bmon\b|\bma\b|\bmes\b|\bcree|invente|genere|compose[- z]|compose un|fabrique|nouveau sujet|\bcours\b|\blecon\b.*\bexplique|\bfiche|quiz|c.?est quoi|qu.?est|definition|dissertation|commentaire|\bdate\b|coefficient|type[- ]bac.*corrige|\bprofesseur|\bmes eleves|calcule|determine|simple|interroge|\bpose[- ]moi|\btest\b")
+_MOTS_NEUTRES = set(jetons("donne donnes donner moi me je veux voudrais propose proposer proposes un une des le la les de du d sur en au aux et ou exercice exercices exo exos bac baccalaureat terminale tle classe serie sujet sujets devoir composition epreuve examen blanc situation complexe complexes entraine entrainer entrainement exercer type s il te plait stp svp avec pour lecon lecons chapitre theme matiere vrai vraie faux apc qcm probleme problemes maths math mathematiques mathematique svt physique chimie pc sciences vie terre autre encore suivant peux tu pourrais envoie envoyer cherche faire fais besoin officiel officiels approfondissement renforcement question questions choix multiple partir a trois deux quelques plusieurs petit bon jetson bonjour salut merci oui ok aujourd hui avoir aimerais montre trouve d'accord")) | {"d", "s", "c", "a", "tp"}
+RE_MARQUE = re.compile(r"BAC (20\d\d) – (Mathématiques|SVT|Physique-Chimie) \(exercice (\d)\)")
+
+def _refs_msg(t):
+    """Exercices du BAC affichés dans un message de Jetson AI."""
+    L = [(m, int(a), int(n)) for a, m, n in RE_MARQUE.findall(t or "")]
+    e = re.search(r"^## BAC (20\d\d) (Mathématiques|SVT|Physique-Chimie), série D", t or "", re.M)
+    if e: L += [(e.group(2), int(e.group(1)), int(n)) for n in re.findall(r"^### EXERCICE (\d)", t, re.M)]
+    return [r for r in dict.fromkeys(L) if r in _REF_BAC]
+
+def themes_bac(q, seul=""):
+    """Thèmes du programme cités dans une phrase : [(matière, exercices centraux, exercices partiels)]."""
+    q = re.sub(r"situations? complexes?", " ", q)
+    L = [(_NOMS_BAC[m], a, b) for m, rx, a, b in THEMES_BAC if rx.search(q)]
+    if seul: L = [x for x in L if x[0] == seul]
+    return L[:1] if L and len({x[0] for x in L}) == 1 else []
+def _ref(m, c): return (m, 2000 + int(c[:2]), int(c[2]))
+
+def _bac_ok(corps, etudes, profil):
+    """Réservé aux élèves de Terminale C ou D (les sujets de série A n'ont pas ces matières)."""
+    if corps.get("canal") == "whatsapp" or corps.get("image") or corps.get("images") or not _REF_BAC: return False
+    if corps.get("mode") not in (None, "", "comprendre", "entrainer", "examen", "exercices", "corriger"): return False
+    if not fold(str(corps.get("niveau") or etudes or "")).startswith("terminale"): return False
+    if isinstance(profil, dict) and profil.get("role") == "enseignant": return False
+    ser = str(corps.get("serie") or (profil.get("serie") if isinstance(profil, dict) else "") or "").upper()[:1]
+    return ser != "A"
+
+def _choisir_bac(cands, vus, n=1):
+    out = []
+    for groupe in cands:
+        g = [r for r in groupe if r in _REF_BAC and r not in vus and r not in out]
+        random.shuffle(g); out += g
+        if len(out) >= n: break
+    return out[:n]
+
+def _montrer_exos(refs, intro):
+    b = [intro]
+    for m, a, n in refs:
+        d = _REF_BAC[(m, a, n)]; t = re.sub(r"^### [^\n]*\n+", "", d["texte"])
+        pts = re.search(r"\((\d) points?\)", t); t = re.sub(r"^\*\*EXERCICE[^\n]*\*\*\s*", "", t)
+        b.append("### 📘 BAC %d – %s (exercice %d)%s\n\n%s" % (a, m, n, " – %s points" % pts.group(1) if pts else "", t))
+    k = len(refs) > 1
+    b.append("**À toi de jouer !** Cherche d'abord sur ta feuille, puis :\n- envoie-moi ta réponse, écrite ou en photo : je la corrige ;\n- écris **« indice »** si tu es bloqué ;\n- écris **« correction »** pour voir la correction ;\n- écris **« un autre »** pour %s." % ("d'autres exercices" if k else "un autre exercice"))
+    return "\n\n---\n\n".join([b[0] + "\n\n" + b[1]] + b[2:])
+
+def _montrer_corriges(refs):
+    b = []
+    for r in refs:
+        d = _REF_BAC[r]; m, a, n = r
+        t = "## ✅ %s\n\n### BAC %d – %s (exercice %d)\n\n%s" % ("Correction officielle et barème" if d.get("corrige_off") == 1 else "Correction et barème" if d.get("corrige_off") else "Correction proposée par Jetson AI", a, m, n, d["corrige"])
+        if not d.get("corrige_off"): t += "\n\n*Le corrigé officiel de cette session n'est pas disponible : cette correction est rédigée par Jetson AI. Vérifie-la avec ton professeur.*"
+        ph = [x for x in d.get("corrige_photos") or [] if x in IMG_PAR_ID]
+        if ph: t += "\n\n**%s** (touche l'image pour l'agrandir) :\n\n" % ("Les schémas" if len(ph) > 1 else "Le schéma") + "\n\n".join("[[PHOTO %d|%s]]" % (x, IMG_PAR_ID[x]["legende"]) for x in ph)
+        b.append(t)
+    return "\n\n---\n\n".join(b) + "\n\n---\n\nUne question n'est pas claire ? Demande-moi par exemple **« explique la question 2 »**. Pour continuer, écris **« un autre »**."
+
+def proposer_bac(corps, etudes="", profil=None):
+    """« Donne-moi un exercice sur les suites » : vrai exercice du BAC sur ce thème ; puis « correction », « un autre ». None = l'IA répond."""
+    if not _bac_ok(corps, etudes, profil): return None
+    M = [m for m in (corps.get("messages") if isinstance(corps.get("messages"), list) else []) if isinstance(m, dict) and m.get("role") in ("user", "assistant")]
+    U = [str(m.get("content") or "") for m in M if m["role"] == "user"]; A = [str(m.get("content") or "") for m in M if m["role"] == "assistant"]
+    if not U or len(U[-1]) > 170: return None
+    q = re.sub(r"\s+", " ", fold(U[-1])).strip(" .!?")
+    dern = _refs_msg(A[-1]) if A else []
+    if not dern and len(A) > 1 and "xercice" not in A[-1]: dern = _refs_msg(A[-2])
+    mode = corps.get("mode") or "comprendre"
+    # 1) la correction de l'exercice qui vient d'être proposé
+    if dern and len(q) <= 90 and re.search(r"\bcorrection|\bcorriges?\b|\bsolutions?\b|\breponses?\b", q) and not re.search(r"\bma\b|\bmon\b|\bmes\b|voici|explique|question \d|pourquoi|comment|\bbac\b.*20\d\d|20\d\d.*\bbac\b|corrige[- ]moi|\bfaux\b|\bjuste\b", q):
+        m = re.search(r"exercices? (\d)", q); r = [x for x in dern if m and x[2] == int(m.group(1))] or dern
+        return _montrer_corriges(r)
+    an = _annees_bac(q); an = an[0] if len(an) == 1 and re.search(r"\bun (vrai |autre )?exercice", q) and not _exercice_no(q) else 0
+    if mode == "corriger" and not (dern and RE_AUTRE.search(q)): return None
+    if not an and RE_BAC_MOT.search(q) and (_annees_bac(q) or ("sujet" in q and not re.search(r"type[- ]bac", q))): return None      # sujet précis : sujet_bac_direct s'en charge
+    vus = {r for t in A for r in _refs_msg(t)}
+    autre = bool(dern) and len(q) <= 70 and bool(re.search(r"\bautres?\b|\bsuivant|\bencore\b|\bprochain|\bnouvel", q)) and not re.search(r"explique|question|methode|exemple", q)
+    demande = bool(RE_EXO_DEM.search(q)) and not RE_EXO_NON.search(q)
+    # « J'ai compris » : on vérifie tout de suite avec un vrai exercice du BAC sur la leçon
+    compris = mode == "comprendre" and bool(A) and len(q) <= 60 and bool(re.search(r"\bcompris\b|\bc est (bon|clair)\b", re.sub(r"['’]", " ", q))) and not re.search(r"\bpas\b|\brien\b|\bmais\b|\bsauf\b", q)
+    if compris:
+        if dern: autre = True
+        else:
+            for x in reversed(U[:-1][-4:]):
+                if themes_bac(fold(x)): q = "exercice"; demande = True; break
+            else: return None
+    cite = [n for n, rx in BAC_MATIERES if re.search(rx, q)]
+    if any(x not in _NOMS_BAC.values() for x in cite) or len(cite) > 1: return None
+    mat = cite[0] if cite else ""
+    choisie = next((x for x in _NOMS_BAC.values() if matiere_imposee(corps.get("matiere", "")) and fold(x) == fold(corps.get("matiere", ""))), "")
+    if not choisie and matiere_imposee(corps.get("matiere", "")) and not mat: return None
+    th = themes_bac(q, mat) or themes_bac(q, choisie if not mat else mat)
+    reste = [w for w in jetons(q) if w not in _MOTS_NEUTRES and not w.isdigit()]
+    if not demande and not autre:
+        # en mode « M'entraîner », le nom de la leçon suffit
+        if not (mode == "entrainer" and th and len(reste) <= 4 and len(q) <= 60 and not RE_EXO_NON.search(q) and not re.search(r"\?", U[-1])): return None
+    if not th and [w for w in reste if len(w) > 2] and not autre: return None       # thème précis que les sujets n'ont pas : l'IA
+    if autre and not th:
+        mat = mat or dern[0][0]
+        for x in reversed(U[:-1]):
+            th = themes_bac(fold(x), mat)
+            if th or mat != dern[0][0]: break
+    elif not th and not mat:
+        for x in reversed(U[:-1][-4:]):                                             # « exercice » après une explication
+            th = themes_bac(fold(x), choisie)
+            if th: break
+    mat = (th[0][0] if th else "") or mat or choisie
+    if not mat: return None
+    # un sujet entier
+    if re.search(r"\bsujets?\b|\bdevoirs?\b|\bcomposition\b|\bepreuve\b|examen blanc", q) and not re.search(r"exercice|situation complexe", q) and not autre:
+        if (th and reste) or mode == "exercices": return None                       # sujet sur un thème précis : l'IA le compose
+        faits = {(m, a) for m, a, n in vus}
+        L = [e["annee"] for e in SUJETS_BAC if e.get("exos") and e["matiere"] == mat and not e["note"] and (mat, e["annee"]) not in faits]
+        if not L: return None
+        a = random.choice(L)
+        r = sujet_bac_direct({"mode": "comprendre", "niveau": "Terminale", "messages": [{"role": "user", "content": "Donne-moi le sujet du BAC %d de %s série D" % (a, mat)}]}, "Terminale", {"serie": "D"})
+        if not r: return None
+        r = r.split("\n\n---\n\n**Et maintenant ?**")[0]
+        return "Voici un vrai sujet du BAC pour t'entraîner. Installe-toi au calme, avec une montre et des feuilles.\n\n" + r + "\n\n---\n\n**Quand tu as fini :** envoie-moi ta copie (écrite ou en photo), ou écris **« correction »** pour la correction complète, ou **« correction exercice 2 »** pour un seul exercice."
+    nb = re.search(r"\b(\d{1,2}|deux|trois|quatre|cinq|six|plusieurs|quelques) (?:vrais? |petits? )?(?:exercices?|exos?|situations?)", q)
+    nb = {"deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "plusieurs": 2, "quelques": 2}.get(nb.group(1), 0) or int(nb.group(1)) if nb else 1
+    if nb < 1 or nb > 3 or (mode == "exercices" and not nb == 1): return None
+    toutes = [r for r in _REF_BAC if r[0] == mat]; fin = 6 if mat == "Mathématiques" else 0
+    if th: cands = [[_ref(mat, c) for c in th[0][1]], [_ref(mat, c) for c in th[0][2]]]
+    else: cands = [[r for r in toutes if r[2] >= 3], [r for r in toutes if r[2] < 3]]
+    filtre = None
+    if "situation complexe" in q or "situations complexes" in q: filtre = (lambda r: r[2] == 6) if fin else (lambda r: r[2] >= 3)
+    elif re.search(r"\bapc\b|vrai ou faux", q): filtre = (lambda r: r[2] == 1) if fin else (lambda r: r[2] <= 2)
+    elif "qcm" in q or "choix multiple" in q: filtre = (lambda r: r[2] == 2) if fin else (lambda r: r[2] <= 2)
+    if filtre:
+        cands = [[r for r in g if filtre(r)] for g in cands]
+        if th and not any(cands): return None
+        if not th: cands = [[r for r in toutes if filtre(r)]]
+    if an: cands = [[r for r in g if r[1] == an] for g in cands]
+    refs = _choisir_bac(cands, vus, nb)
+    if not refs or (nb > 1 and len(refs) < nb): return None                          # tous déjà faits : l'IA en compose un nouveau
+    if compris: intro = "Très bien ! Vérifions avec un vrai exercice tombé au BAC."
+    elif len(refs) > 1: intro = "Voici %d vrais exercices du BAC pour t'entraîner." % len(refs)
+    elif th and _part(refs[0], th): intro = "Voici un vrai exercice du BAC. Une partie porte sur ce que tu demandes ; le reste te fait réviser d'autres leçons."
+    elif th: intro = "Voici un vrai exercice tombé au BAC sur ce thème."
+    else: intro = "Voici un vrai exercice tombé au BAC."
+    return _montrer_exos(refs, intro)
+def _part(r, th): return r in [_ref(th[0][0], c) for c in th[0][2]]
+
+def exercice_en_cours(hist_brut):
+    """Exercice du BAC que l'élève est en train de faire : l'IA reçoit l'énoncé exact ET la correction, pour corriger sa copie sans se tromper."""
+    M = [m for m in (hist_brut if isinstance(hist_brut, list) else []) if isinstance(m, dict) and m.get("role") in ("user", "assistant")]
+    A = [str(m.get("content") or "") for m in M if m["role"] == "assistant"][-3:]; U = [str(m.get("content") or "") for m in M if m["role"] == "user"]
+    if not A or not U: return []
+    refs = next((r for r in (_refs_msg(t) for t in reversed(A)) if r), [])
+    if not refs: return []
+    nums = {int(x) for x in re.findall(r"exercices? *(?:n\S{0,2} *)?(\d)", fold(U[-1]))}
+    if nums and len(U[-1]) < 1500: refs = [r for r in refs if r[2] in nums] or refs
+    return [_avec_corrige(_REF_BAC[r]) for r in refs]
+def _avec_corrige(d):
+    if not d.get("corrige"): return d
+    return dict(d, texte=d["texte"] + "\n\n===== %s DE CET EXERCICE =====\n%s" % ("CORRIGÉ OFFICIEL ET BARÈME" if d.get("corrige_off") == 1 else "CORRIGÉ ET BARÈME" if d.get("corrige_off") else "CORRIGÉ PROPOSÉ", d["corrige"]), _c=1)
+
+def suggestion_bac(corps, etudes, profil, rep):
+    """À la fin d'une explication, Jetson AI propose de lui-même un vrai exercice du BAC sur la leçon."""
+    try:
+        if (corps.get("mode") or "comprendre") != "comprendre" or len(rep) < 500 or not _bac_ok(corps, etudes, profil): return ""
+        M = corps.get("messages") or []
+        if any(m.get("role") == "assistant" and (_refs_msg(str(m.get("content"))) or "vrai exercice du BAC" in str(m.get("content"))) for m in M[-4:]): return ""
+        ch = next((x for x in _NOMS_BAC.values() if fold(x) == fold(str(corps.get("matiere", "")))), "")
+        if not ch and matiere_imposee(corps.get("matiere", "")): return ""
+        th = themes_bac(fold(str(M[-1].get("content") or "")), ch)
+        return "\n\n---\n\n📘 **Entraîne-toi :** j'ai un vrai exercice du BAC sur cette leçon, avec sa correction. Écris **« exercice »** et je te le donne." if th else ""
+    except Exception: return ""
+
+# ---------- V61 : « Réviser un examen » et « Examen blanc » donnent les vrais sujets du BAC, toutes matières, puis leur correction ----------
+RE_CORR_DEM = re.compile(r"\bcorrection|\bcorriges?\b|\bsolutions?\b|\breponses?\b")
+RE_CORR_NON = re.compile(r"\bma\b|\bmon\b|\bmes\b|voici|explique|question \d|pourquoi|comment|corrige[- ]moi|\bfaux\b|\bjuste\b")
+RE_AUTRE = re.compile(r"\bautres?\b|\bsuivant|\bencore\b|\bprochain|\bnouvel")
+def _sujets_msg(t):
+    """Sujets complets du BAC affichés dans un message de Jetson AI."""
+    noms = [x.strip() for x in re.findall(r"^## (?:Corrigé et barème officiels – |✅ Correction et barème – )?(BAC (?:blanc )?20\d\d [^\n]+)$", t or "", re.M)]
+    return [e for e in SUJETS_BAC if _nom_bac(e) in noms]
+
+RE_NUM_SUJET = re.compile(r"\b(premier|deuxieme|second|troisieme|1er|2e|2eme|3e|3eme) sujet\b|\bsujet (?:n\S{0,2} *)?([123])\b")
+def _numero_sujet(q):
+    """« correction du deuxième sujet » → 2 ; 0 si l'élève n'en précise pas."""
+    m = RE_NUM_SUJET.search(q)
+    if not m: return 0
+    return int(m.group(2)) if m.group(2) else {"p": 1, "1": 1, "d": 2, "s": 2, "2": 2, "t": 3, "3": 3}[m.group(1)[0]]
+def _parties_corrige(t):
+    """Découpe un corrigé en sujets au choix (philosophie, français, histoire-géographie)."""
+    P = {}; cle = None
+    for b in re.split(r"(?m)^(?=### )", t):
+        f = fold(b.split("\n", 1)[0]).lstrip("# ")
+        m = re.match(r"(premier|deuxieme|troisieme) sujet\b|(?:exercice 2, )?sujet ([123])\b", f)
+        if m: cle = int(m.group(2)) if m.group(2) else {"p": 1, "d": 2, "t": 3}[m.group(1)[0]]; P[cle] = b.strip()
+        elif cle is None: continue
+        elif f.startswith("bareme") and cle == max(k for k in P if k != "b"): P["b"] = b.strip()
+        elif re.match(r"premier et deuxieme", f): cle = None
+        elif cle in P: P[cle] += "\n\n" + b.strip()
+    return P
+
+def _corrige_sujet(e, n=0):
+    """Correction d'un sujet (philosophie, français, histoire-géographie, langues, maths A), en texte. n = un seul sujet au choix. None = l'IA la rédige."""
+    t = e.get("corrige_txt") or ""
+    if not t: return "## Corrigé et barème officiels – %s\n\n%s" % (_nom_bac(e), _photos(e["corrige"], "Corrigé %d" % e["annee"]))
+    P = _parties_corrige(t); choix = [k for k in P if k != "b"]
+    if n and choix:
+        if n not in P: return None
+        t = P[n] + ("\n\n" + P["b"] if "b" in P else "")
+    fin = "Un point n'est pas clair ? Pose-moi ta question."
+    if e["matiere"] in ("Philosophie", "Français", "Histoire-Géographie"): fin += " Pour lire un devoir entièrement rédigé, écris **« rédige le sujet %d en entier »**." % (n or 1)
+    if not n and len(choix) > 1: fin += " Pour un seul sujet, écris par exemple **« correction du sujet %d »**." % choix[-1]
+    if e.get("corrige_prop"): t = "*Correction proposée par Jetson AI : le corrigé officiel de ce sujet n'est pas disponible. D'autres réponses bien justifiées peuvent être acceptées.*\n\n" + t
+    return "## ✅ Correction et barème – %s\n\n%s\n\n---\n\n%s Pour continuer, écris **« un autre sujet »**." % (_nom_bac(e), t, fin)
+
+def _messages_bac(corps):
+    M = [m for m in (corps.get("messages") if isinstance(corps.get("messages"), list) else []) if isinstance(m, dict) and m.get("role") in ("user", "assistant")]
+    return [str(m.get("content") or "") for m in M if m["role"] == "user"], [str(m.get("content") or "") for m in M if m["role"] == "assistant"]
+
+def _montrer_sujet(e, blanc=False):
+    corrige = bool(e["corrige"] or e.get("corrige_txt") or e.get("exos"))
+    if e.get("exos"):
+        r = sujet_bac_direct({"mode": "comprendre", "niveau": "Terminale", "messages": [{"role": "user", "content": "Donne-moi le sujet du BAC %d de %s série D" % (e["annee"], e["matiere"])}]}, "Terminale", {"serie": "D"})
+        if not r: return None
+        r = r.split("\n\n---\n\n**Et maintenant ?**")[0]
+    else: r = "## %s\n\nVoici les pages du sujet officiel. Touche une page pour bien la lire.\n\n%s" % (_nom_bac(e), _photos(e["pages"], "Sujet %d" % e["annee"]))
+    tete = "Voici ton sujet : c'est un vrai sujet du BAC. Le chronomètre tourne, bon courage !" if blanc else "Voici un vrai sujet du BAC pour t'entraîner. Installe-toi au calme, avec une montre et des feuilles."
+    pied = "**Quand tu as fini :** envoie-moi ta copie (écrite ou en photo) et je la corrige, ou écris **« correction »** pour voir %s." % ("la correction" if corrige else "une correction que je rédige (le corrigé officiel de ce sujet n'est pas disponible)")
+    if e.get("exos"): pied += " Pour un seul exercice, écris par exemple **« correction exercice 2 »**."
+    return tete + "\n\n" + r + "\n\n---\n\n" + pied + " Écris **« un autre sujet »** pour changer de sujet."
+
+def examen_bac(corps, etudes="", profil=None):
+    """Sujet complet du BAC pour réviser un examen ou passer un examen blanc ; puis « correction », « un autre sujet ». None = la suite normale."""
+    if not SUJETS_BAC or corps.get("canal") == "whatsapp" or corps.get("image") or corps.get("images"): return None
+    mode = corps.get("mode") or "comprendre"
+    if mode not in ("comprendre", "entrainer", "examen", "corriger"): return None
+    if not fold(str(corps.get("niveau") or etudes or "")).startswith("terminale"): return None
+    if isinstance(profil, dict) and profil.get("role") == "enseignant": return None
+    U, A = _messages_bac(corps)
+    if not U or len(U[-1]) > 200: return None
+    q = re.sub(r"\s+", " ", fold(U[-1])).strip(" .!?")
+    serie = _serie_bac(q, str(corps.get("serie") or (profil.get("serie") if isinstance(profil, dict) else "") or ""))
+    cours = next((L[-1] for L in (_sujets_msg(t) for t in reversed(A[-3:])) if L), None)
+    vus = {_nom_bac(e) for t in A for e in _sujets_msg(t)}
+    def tirer(m):
+        L = [e for e in SUJETS_BAC if e["matiere"] == m and not e["blanc"] and not e["note"] and (e.get("exos") or e["pages"]) and _nom_bac(e) not in vus and (not serie or serie in e["series"])]
+        L = [e for e in L if e["corrige"] or e.get("corrige_txt") or e.get("exos")] or L
+        return random.choice(L) if L else None
+    if cours and len(q) <= 90 and not RE_CORR_NON.search(q):
+        dernier = bool(_sujets_msg(A[-1]))
+        if RE_AUTRE.search(q) and not re.search(r"exercice|question|exemple|methode", q) and (dernier or "sujet" in q):
+            m = _matiere_bac(q) or cours["matiere"]; e = tirer(m)
+            return _montrer_sujet(e) if e else None
+        if dernier and RE_CORR_DEM.search(q) and not _annees_bac(q) and not cours.get("exos"):
+            if not (cours["corrige"] or cours.get("corrige_txt")): return None                                    # pas de corrigé officiel : l'IA corrige avec les pages du sujet
+            return _corrige_sujet(cours, _numero_sujet(q))
+    if mode == "corriger": return None
+    blanc = bool(re.match(r"examen blanc bac\b", q))
+    if not blanc:
+        if _annees_bac(q) or not re.search(r"\bsujets?\b|\bepreuves?\b|\bcomposition\b|\bexamen blanc\b|\bdevoir\b", q): return None
+        if RE_EXO_NON.search(q) or re.search(r"exercice|situation|\bsur (le|la|les|l|un|une)\b|\bbepc\b|dissertation|resume|commentaire|oral|probable|\bnouveau", q) or len(q) > 90: return None
+        if themes_bac(q): return None
+    m = _matiere_bac(q) or next((x for x, rx in BAC_MATIERES if matiere_imposee(corps.get("matiere", "")) and re.search(rx, fold(corps.get("matiere", "")))), "")
+    e = tirer(m) if m else None
+    return _montrer_sujet(e, blanc) if e else None
+
+def pages_en_cours(corps, dernier, avec_photo):
+    """Sujet donné en pages (philo, français, histoire…) : on joint l'énoncé et le corrigé officiels à la question, pour que l'IA corrige la copie sans deviner."""
+    if corps.get("canal") == "whatsapp" or corps.get("mode") not in (None, "", "comprendre", "entrainer", "examen", "corriger"): return None
+    U, A = _messages_bac(corps)
+    e = next((L[-1] for L in (_sujets_msg(t) for t in reversed(A[-3:])) if L), None)
+    if not e or e.get("exos") or not e["pages"]: return None
+    if not (avec_photo or len(dernier) >= 60 or re.search(r"corrig|correction|explique|aide|indice|bloqu|question|sujet|plan|introduction|comprend|reponse", fold(dernier))): return None
+    return e
+def _page_img(i):
+    import base64, io
+    b = (ICI / "images" / IMG_PAR_ID[i]["fichier"]).read_bytes(); t = "image/webp"
+    try:
+        from PIL import Image
+        p = Image.open(io.BytesIO(b)).convert("RGB"); p.thumbnail((1100, 1100)); o = io.BytesIO(); p.save(o, "JPEG", quality=72); b = o.getvalue(); t = "image/jpeg"
+    except Exception: pass
+    return {"type": "image_url", "image_url": {"url": "data:%s;base64,%s" % (t, base64.b64encode(b).decode())}}
+def blocs_pages(e):
+    P = [i for i in e["pages"] if i in IMG_PAR_ID][:4]; K = [i for i in e["corrige"] if i in IMG_PAR_ID]
+    L = [{"type": "text", "text": "SUJET OFFICIEL que l'élève travaille (%s), %d page(s) :" % (_nom_bac(e), len(P))}] + [_page_img(i) for i in P]
+    if e.get("corrige_txt"):
+        L += [{"type": "text", "text": ("CORRIGÉ PROPOSÉ ET BARÈME de ce sujet (rédigé par Jetson AI : le corrigé officiel n'est pas disponible ; ne dis jamais qu'il est officiel et accepte toute autre réponse juste et bien justifiée), à suivre pour corriger :\n\n" if e.get("corrige_prop") else "CORRIGÉ OFFICIEL ET BARÈME de ce sujet, à suivre pour corriger (si une partie n'y figure pas, rédige-la et commence par : « Correction proposée par Jetson AI ») :\n\n") + e["corrige_txt"]}]
+    elif K:
+        L += [{"type": "text", "text": "CORRIGÉ OFFICIEL ET BARÈME de ce sujet, à suivre pour corriger%s :" % (" (premières pages seulement : si la question porte sur la suite, dis-le)" if len(K) > 8 else "")}] + [_page_img(i) for i in K[:8]]
+    else: L += [{"type": "text", "text": "Il n'y a pas de corrigé officiel pour ce sujet. Si tu rédiges une correction, commence par écrire : « Correction proposée par Jetson AI (le corrigé officiel n'est pas disponible). »"}]
+    return L + [{"type": "text", "text": "Si l'élève envoie sa copie, corrige-la partie par partie avec le barème et donne une note. S'il demande un indice, donne un seul indice, sans la réponse. S'il demande de rédiger ou de traiter un sujet, rédige le devoir en entier, de A à Z, en suivant le corrigé."}]
+
+# ---------- V63 : la méthode des corrigés officiels (plan attendu, étapes, points), pour corriger N'IMPORTE QUEL sujet ----------
+METHODES = {
+"philo_dissert": """DISSERTATION PHILOSOPHIQUE. Un corrigé suit TOUJOURS cet ordre :
+I. Définition des termes et expressions essentiels du sujet (chaque mot, y compris « peut-elle », « faut-il », « ne… que », avec 2 à 4 synonymes dans le contexte).
+II. Problème à analyser : UNE seule question courte, qui n'est pas la simple répétition du sujet.
+III. Axes d'analyse et références : Axe 1 (la thèse que suggère le sujet), puis Axe 2 (ses limites, l'autre thèse). Dans chaque axe, 2 ou 3 arguments ; sous chaque argument, une référence (AUTEUR, œuvre, idée ou citation) et un exemple concret. Une transition relie les deux axes. Deux axes suffisent au BAC ; une troisième partie (dépassement) est possible, pas obligatoire.
+Conclusion : bilan, puis réponse claire au problème.
+Barème actuel (partie II, sur 16) : introduction 3 (démarche menant au problème 1, problème pertinent et bien posé 2) ; développement 9 (pertinence des axes 1, arguments pertinents et cohérents 3, culture philosophique 4, transition 1) ; conclusion 2 ; style 2. S'y ajoute la partie I de l'épreuve, sur 4. Si la dissertation est donnée seule (sur 20) : introduction 5, développement 12, conclusion 3.""",
+"philo_commentaire": """COMMENTAIRE DE TEXTE PHILOSOPHIQUE. Un corrigé suit TOUJOURS cet ordre :
+I. Problématique du texte : thème ; problème (une question) ; thèse de l'auteur ; antithèse ; intention (« montrer que… ») ; enjeu.
+II. Structure logique, en vue de l'étude ordonnée : 2 ou 3 mouvements, chacun avec ses lignes (« lignes 1 à 6, du début… à la fin… ») et son idée. L'étude ordonnée explique le texte mouvement par mouvement, sans paraphrase et sans trahir l'auteur.
+III. Intérêt philosophique : a) critique interne : la démarche de l'auteur (« il commence par…, puis…, enfin… ») est-elle cohérente avec son intention ? b) critique externe : Axe 1, les auteurs qui vont dans son sens ; Axe 2, ceux qui s'y opposent ; arguments et références dans chaque axe.
+Conclusion : bilan et point de vue personnel clair.
+Barème actuel (sur 16) : introduction 3 (thème 1, problème 1, thèse 1) ; étude ordonnée 5 (structure et technique d'explication 2, fidélité à l'auteur 3) ; intérêt philosophique 5 (critique interne 1, critique externe 4) ; conclusion 1 ; style 2. Si l'exercice est donné seul (sur 20) : introduction 4, étude ordonnée 6, intérêt philosophique 8, conclusion 2.""",
+"philo_exos": """PHILOSOPHIE, PREMIÈRE PARTIE (sur 4) : deux petits exercices de 2 points (choix de réponses, vrai ou faux, association). Donne la bonne réponse et la raison en une phrase. Cocher toutes les réponses vaut 0.""",
+"fr_dissert": """DISSERTATION LITTÉRAIRE. Un corrigé suit TOUJOURS cet ordre :
+Remarques : le thème, le sens des mots importants du sujet, et le genre exigé (si le sujet porte sur la poésie, seules des œuvres poétiques sont acceptées).
+Introduction : amorce (idée générale liée au thème) ; insertion de la citation et reformulation ; problématique ; annonce du plan.
+Développement : THÈSE (ce que dit l'auteur), 3 arguments, chacun illustré par 2 exemples (titre, auteur, et ce que l'œuvre montre), pris dans la littérature africaine ET étrangère ; TRANSITION ; ANTITHÈSE (les limites), 3 arguments illustrés de la même façon. Si la consigne dit seulement « étayez », « illustrez » ou « justifiez », on ne fait PAS d'antithèse ; « réfutez » : on ne fait que réfuter.
+Conclusion : bilan ; opinion personnelle ; ouverture (souhaitée, pas obligatoire).
+Barème (sur 20) : introduction 3 ; développement 12 (pertinence et richesse des arguments et des exemples 6, méthode et enchaînement des idées, langue) ; conclusion 3 ; présentation et soin 2.""",
+"fr_commentaire": """COMMENTAIRE COMPOSÉ. Un corrigé suit TOUJOURS cet ordre :
+Introduction : amorce ; présentation du texte (auteur, œuvre, date, genre, tonalité, idée générale) ; annonce des deux centres d'intérêt, ceux donnés par la consigne.
+Développement : pour chaque centre d'intérêt, 2 ou 3 sous-centres titrés. Dans chaque sous-centre : l'indice textuel (procédé nommé : métaphore, énumération, champ lexical, temps verbal, négation, antéposition…), la citation exacte entre guillemets avec le vers ou la ligne, puis « → » l'interprétation (ce que cela montre). Conclusion partielle et transition entre les deux centres.
+Conclusion : bilan (fond et forme) ; ouverture sur une autre œuvre du même thème.
+Fautes à sanctionner : séparer le fond et la forme ; faire une étude ligne par ligne ; paraphraser ; citer un procédé sans l'interpréter.
+Barème (sur 20) : introduction 3 (amorce 1, présentation 1, plan 1) ; développement 12 (centres d'intérêt : indices et interprétation 6, cohérence et connecteurs 3, expression 3) ; conclusion 3 (bilan 2, ouverture 1) ; présentation et soin 2.""",
+"fr_resume": """RÉSUMÉ DE TEXTE ARGUMENTATIF (questions, résumé, production écrite).
+I. Questions (4 points) : thème, thèse ou visée de l'auteur ; sens d'une expression EN CONTEXTE ; valeur d'un mot. Réponse courte, en phrase complète.
+II. Résumé (8 points) : compte d'abord les mots attendus (volume demandé, marge de 10 % : par exemple 754 mots au quart = 169 à 207 mots) et donne la fourchette. Reformule les idées essentielles paragraphe par paragraphe, dans l'ordre du texte, avec les liens logiques, au même système d'énonciation que l'auteur (s'il dit « je », on garde « je »), sans exemples, sans citation, sans avis personnel. Puis rédige le résumé complet et indique son nombre de mots. Barème : idées 4, structure et enchaînement 2, expression 2.
+III. Production écrite (8 points) : introduction 2 (accroche avec l'auteur et le texte, énoncé du sujet, annonce du plan) ; développement 4 (« étayez » : 3 arguments qui soutiennent, chacun avec des exemples précis ; « discutez » : thèse puis limites) ; conclusion 2 (bilan, ouverture).""",
+"fr_redaction": """RÉDACTION (collège : récit, description, portrait, lettre, dialogue, texte argumentatif, article). Points à vérifier dans l'ordre : 1) la consigne est respectée (type de texte, sujet, personnage qui parle, longueur) ; 2) la présentation : introduction, développement en paragraphes, conclusion ; pour une lettre : lieu et date, formule d'appel, corps, formule finale, signature ; pour un texte argumentatif : une opinion claire et 2 ou 3 arguments avec exemples ; 3) les idées : précises, variées, bien enchaînées par des connecteurs ; 4) la langue : temps des verbes, accords, ponctuation, vocabulaire. Relève les fautes importantes dans un petit tableau (faute | correction | règle).""",
+"hg_dissert": """DISSERTATION D'HISTOIRE OU DE GÉOGRAPHIE (7 points au BAC). Un corrigé suit TOUJOURS cet ordre :
+Introduction (1 point) : situer le sujet (lieu, dates limites) ; définir les mots clés ; dégager la problématique ; annoncer le plan.
+Développement (5 points, répartis entre les parties) : 2 ou 3 parties titrées ; dans chacune, des sous-parties (atouts naturels, humains, techniques ; causes, manifestations, conséquences ; plans politique, économique, social) ; dans chaque sous-partie, des faits précis (dates, chiffres, lieux, acteurs). Une phrase de transition entre les parties.
+Conclusion (1 point) : bilan ; ouverture.
+Plusieurs plans sont acceptés s'ils répondent au sujet.""",
+"hg_commentaire": """COMMENTAIRE DE DOCUMENT(S) D'HISTOIRE-GÉOGRAPHIE (7 points au BAC). Pas d'introduction ni de conclusion : on répond directement aux consignes, dans l'ordre.
+Consigne 1 (1 à 2 points) : l'idée générale du ou des documents, en une phrase.
+Consigne 2 (2,5 à 3 points) : expliquer le passage ou l'expression : reprendre CHAQUE mot important et l'expliquer par des faits précis du cours.
+Consigne 3 (2,5 à 3 points) : donner son avis sur les propos de l'auteur : ce qui leur donne raison (faits), PUIS la nuance (« toutefois », « cependant ») avec d'autres faits. Un avis sans nuance perd des points.""",
+"hg_situation": """SITUATION D'ÉVALUATION D'HISTOIRE-GÉOGRAPHIE (7 points au BAC). Pas d'introduction ni de conclusion : on répond aux consignes, dans l'ordre.
+Consigne 1 (1 à 2 points) : dégager le problème posé, en une phrase (« Le problème est celui de… »).
+Consigne 2 (2,5 à 3 points) : expliquer ce problème ou les propos cités, par des faits précis et datés, classés (par réforme, par domaine : politique, économique, social).
+Consigne 3 (2,5 à 3 points) : prendre position et justifier, puis nuancer avec des faits contraires.""",
+"hg_exos": """HISTOIRE-GÉOGRAPHIE, PREMIÈRE PARTIE (6 points) : exercice d'histoire (3) et exercice de géographie (3) : texte à trous, association, choix de réponses (0,5 point par réponse) ou construction d'un graphique (échelle 0,25, axes 0,5, tracé 1, titre 0,25, puis nom du graphique 1).""",
+"anglais": """ANGLAIS (épreuve sur 100, divisée par 5). Part One, Reading (40) : vocabulaire puis compréhension ; justifie chaque réponse par la ligne ou le passage du texte. Part Two, Language in use (30) : 1,5 point par réponse ; donne la règle en une phrase. Part Three, Writing (30), un seul sujet : respecte le format demandé (article : titre, introduction, paragraphes, conclusion ; lettre : adresses, date, objet, formule de fin ; discours : salutations, adresse directe au public ; dialogue ; essai d'opinion) et traite CHAQUE point de la consigne. Barème du Writing : présentation 5, contenu 10, cohérence et connecteurs 5, grammaire et vocabulaire 5, ponctuation et paragraphes 5. Les réponses et les modèles de production sont en anglais ; les explications en français simple.""",
+"espagnol": """ESPAGNOL (sur 20). A. Comprensión (6) : réponse justifiée par le texte ; on ne sanctionne pas la langue. B. Uso de la lengua (3) : équivalences, conjugaison ; un accent oublié ne donne pas le point. C. Producción (11) : 1. ce qu'évoque le texte (2) ; 2. relever dans le texte trois éléments (2) ; 3. donner son avis justifié, pour et contre (2) ; 4. a) deux idées ou expressions (1), b) article ou texte d'une dizaine de lignes (4), avec titre, introduction, développement, conclusion. Retraits dans la production : orthographe, 0,5 à partir de 10 fautes ; conjugaison et construction des phrases, 0,5 puis 1 à partir de 10 fautes. Les réponses sont en espagnol ; les explications en français simple.""",
+"allemand": """ALLEMAND (sur 20). I. Textverständnis (8) : « Wie heißt es im Text? » = recopier la phrase exacte du texte ; Richtig/Falsch ; réponses aux questions en phrases complètes. II. Sprachkompetenz (8) : Wortschatz (3), Grammatik (3 ; au Perfekt il faut l'auxiliaire ET le participe), Übersetzung (2). III. Freie Produktion (4) : traiter chaque question (en général deux ou trois éléments demandés) en phrases simples et correctes ; on note le respect de la consigne, les idées, la grammaire, le vocabulaire du thème. Les réponses sont en allemand ; les explications en français simple.""",
+"situation_maths": """SITUATION COMPLEXE DE MATHÉMATIQUES (5 points au BAC). Rédaction attendue : 1) « Pour répondre à la préoccupation, je vais utiliser … » (la leçon) ; 2) les étapes de la résolution ; 3) les calculs, avec les formules écrites avant les nombres ; 4) la comparaison ou l'interprétation du résultat ; 5) la conclusion qui répond à la question posée. Barème : pertinence (leçon et étapes annoncées) 0,75 ; utilisation correcte des outils 2,5 ; cohérence de la réponse et retour au problème 1,25 ; perfectionnement (concision, originalité, présentation) 0,5.""",
+"sciences": """MATHÉMATIQUES, PHYSIQUE-CHIMIE, SVT : on corrige QUESTION PAR QUESTION, dans l'ordre du sujet, avec les points de chaque question (ceux du sujet s'ils y sont). En maths et en physique : formule littérale, application numérique, résultat avec son unité ; on donne les points de la démarche même si le calcul final est faux, et une erreur déjà comptée n'est pas sanctionnée une deuxième fois. Refais toi-même chaque calcul avant de noter. En SVT : pour un document, on décrit (ou on analyse avec les valeurs), puis on interprète, puis on conclut ; on relie toujours à la question posée.""",
+}
+_TITRES_METH = {"philo_dissert": ("Philosophie", r"^Sujet \d : (?!Commentaire)"), "philo_commentaire": ("Philosophie", r"^Sujet \d : Commentaire"),
+    "fr_dissert": ("Français", r"Dissertation litt"), "fr_commentaire": ("Français", r"Commentaire compos"), "fr_resume": ("Français", r"[Rr]ésumé"),
+    "hg_dissert": ("Histoire-Géographie", r"^Exercice 1 : Dissertation"), "hg_commentaire": ("Histoire-Géographie", r"sujet 1 : Commentaire"), "hg_situation": ("Histoire-Géographie", r"sujet 2 : Situation"),
+    "anglais": ("Anglais", None), "espagnol": ("Espagnol", None), "allemand": ("Allemand", None), "situation_maths": ("Mathématiques", r"situation complexe")}
+def _banque_modeles():
+    B = {}
+    for e in SUJETS_BAC:
+        t = e.get("corrige_txt")
+        if not t or e.get("corrige_prop"): continue                        # seuls les corrigés officiels servent de modèles
+        blocs = re.split(r"(?m)^(?=### )", t)
+        for k, (mat, rx) in _TITRES_METH.items():
+            if e["matiere"] != mat: continue
+            if rx is None: B.setdefault(k, []).append((_nom_bac(e), t)); continue
+            for i, b in enumerate(blocs):
+                titre = b.split("\n", 1)[0].lstrip("# ")
+                if re.search(rx, titre):
+                    x = b
+                    if e["matiere"] == "Français":                           # français 2025 : les parties sont des titres séparés
+                        for c in blocs[i + 1:]:
+                            if re.match(r"### (Introduction|Développement|Conclusion|Barème)", c): x += c
+                            else: break
+                    B.setdefault(k, []).append((_nom_bac(e), x.strip()))
+    return B
+_MODELES_CORR = _banque_modeles()
+
+def modele_corrige(k, question, sauf=None):
+    """Le corrigé officiel du même type le plus proche du sujet : l'IA en imite la forme (jamais le contenu)."""
+    L = [x for x in _MODELES_CORR.get(k, []) if x[0] != sauf]
+    if not L: return ""
+    q = {w for w in jetons(question[-6000:]) if len(w) > 3}
+    nom, t = max(L, key=lambda x: (len(q & set(jetons(x[1]))) / (len(set(jetons(x[1]))) ** .5 + 1), x[0]))
+    t = re.sub(r"\[\[PHOTO[^\]]*\]\]", "(figure)", t)
+    return "\n\nEXEMPLE RÉEL DE CORRIGÉ OFFICIEL DU MÊME TYPE (%s). Imite sa FORME et sa précision, jamais son contenu si le sujet est différent :\n<<<\n%s\n>>>" % (nom, t if len(t) <= 5200 else t[:5200].rsplit("\n", 1)[0] + "\n(…)")
+
+# ---------- V65 : l'élève colle un sujet du BAC sans dire d'où il vient : on le reconnaît et l'IA corrige avec SON corrigé ----------
+_VIDES = set("le la les l un une des de du d et ou a au aux en est il elle on ce ces cet cette son sa ses que qu qui quoi ne n pas se s t dans par pour sur je j y".split())
+def _mots(t): return re.findall(r"[a-z0-9]+", fold(t or ""))
+def _banque_sujets():
+    B = []
+    for e in SUJETS_BAC:
+        t = e.get("corrige_txt")
+        if not t or e["matiere"] not in ("Philosophie", "Français", "Histoire-Géographie"): continue
+        P = _parties_corrige(t); bar = P.get("b", ""); cles = e.get("cles") or {}
+        blocs = [(n, b) for n, b in P.items() if n != "b"]
+        if e["matiere"] == "Histoire-Géographie": blocs += [(0, b.strip()) for b in re.split(r"(?m)^(?=### )", t) if re.match(r"### Exercice 1 ?: ?Dissertation", b)]
+        for n, b in blocs:
+            titre = b.split("\n", 1)[0].lstrip("# ")
+            if e["matiere"] == "Philosophie": k = "philo_commentaire" if "Commentaire" in titre or "texte" in titre.lower() else "philo_dissert"; enonce = titre.split(":", 1)[-1] if k == "philo_dissert" else ""
+            elif e["matiere"] == "Français": k = "fr_dissert" if "issertation" in titre else "fr_commentaire" if "ommentaire" in titre else "fr_resume"; enonce = (re.findall(r"\*\*Sujet ?:\*\* *« *([^»]+)»", b) or [""])[0] if k == "fr_dissert" else ""
+            else: k = "hg_dissert" if n == 0 else "hg_commentaire" if n == 1 else "hg_situation"; enonce = (re.findall(r"\*\*Sujet ?: ?(.+?)\*\*", b) or [""])[0] if n == 0 else ""
+            cit = [" ".join(_mots(c)) for c in re.findall(r"« *([^»]+?) *»", b)]
+            B.append({"e": e, "k": k, "bloc": b + ("\n\n" + bar if bar and bar not in b else ""), "enonce": _mots(enonce), "cles": [" ".join(_mots(c)) for c in cles.get(str(n), [])], "cit": {c for c in cit if len(c.split()) >= 4} if k in ("philo_commentaire", "fr_commentaire") else set()})
+    return B
+_SUJETS_CONNUS = _banque_sujets()
+
+def reconnaitre_sujet(texte):
+    """Le sujet du BAC (philosophie, français, histoire-géographie) recopié ou collé par l'élève, ou None."""
+    M = _mots(texte)
+    if len(M) < 4: return None
+    plein = " " + " ".join(M) + " "; R8 = [w[:8] for w in M]; mieux = None
+    for x in _SUJETS_CONNUS:
+        n = 0
+        if any(" " + c + " " in plein for c in x["cles"]): n = 3
+        elif x["cit"] and sum(" " + c + " " in plein for c in x["cit"]) >= 3: n = 2
+        else:
+            U = {w[:8] for w in x["enonce"] if w not in _VIDES}                 # début des mots : la dictée change parfois la fin
+            if len(U) >= 2:
+                L = len(x["enonce"]) + 3; seuil = len(U) if len(U) <= 4 else round(len(U) * .85)
+                pos = [i for i, w in enumerate(R8) if w in U]
+                if any(len(set(R8[i:i + L]) & U) >= seuil for i in pos): n = 1 + len(U) / 100
+        if n and (not mieux or n > mieux[0]): mieux = (n, x)
+    return mieux[1] if mieux else None
+
+# ---------- V66 : n'importe quel sujet, même inconnu, rédigé de A à Z sur le modèle des corrigés ----------
+DE_A_A_Z = {
+"philo_dissert": "DISSERTATION PHILOSOPHIQUE RÉDIGÉE (900 à 1300 mots) : introduction en un paragraphe (amorce tirée de la vie, opposition des points de vue, problème sous forme de question, annonce des axes) ; Axe 1 : une phrase d'annonce, puis 2 ou 3 paragraphes, chacun avec l'idée, son explication, la pensée d'un auteur EXPLIQUÉE (pas seulement nommée), un exemple concret (de préférence d'Afrique ou de Côte d'Ivoire), et le lien avec le sujet ; un paragraphe de transition ; Axe 2 de la même façon ; conclusion (bilan, réponse nette au problème).",
+"philo_commentaire": "COMMENTAIRE PHILOSOPHIQUE RÉDIGÉ (900 à 1300 mots) : introduction (thème, problème, thèse, enjeu, annonce) ; étude ordonnée, un paragraphe ou deux par mouvement, avec de courtes citations du texte expliquées ; intérêt philosophique : critique interne en un paragraphe, puis critique externe (auteurs qui soutiennent l'idée, auteurs qui s'y opposent) en paragraphes ; conclusion.",
+"philo_exos": "PREMIÈRE PARTIE : chaque réponse avec sa justification en une phrase.",
+"fr_dissert": "DISSERTATION LITTÉRAIRE RÉDIGÉE (900 à 1300 mots) : introduction en un paragraphe ; thèse : 3 paragraphes, chacun avec l'argument, deux œuvres (titre, auteur) dont tu EXPLIQUES le passage ou le personnage utile, et une phrase de bilan ; transition ; antithèse de la même façon, sauf si la consigne ne la demande pas ; conclusion (bilan, avis, ouverture).",
+"fr_commentaire": "COMMENTAIRE COMPOSÉ RÉDIGÉ (900 à 1300 mots) : introduction ; pour chaque centre d'intérêt, une phrase d'annonce puis 2 ou 3 paragraphes qui mêlent procédé, citation exacte du texte et interprétation ; conclusion partielle et transition ; conclusion. Pas de liste dans le devoir.",
+"fr_resume": "RÉSUMÉ COMPLET : I. les réponses aux questions en phrases ; II. la fourchette de mots, puis le résumé entièrement rédigé, que tu comptes mot à mot pour qu'il entre dans la fourchette (écris le nombre de mots) ; III. la production écrite entièrement rédigée (introduction, 3 paragraphes avec exemples précis, conclusion ; 350 à 500 mots).",
+"hg_dissert": "DISSERTATION D'HISTOIRE-GÉOGRAPHIE RÉDIGÉE (700 à 1000 mots) : introduction ; 2 ou 3 parties titrées, chaque sous-partie rédigée en un paragraphe avec des faits précis (dates, lieux, acteurs, chiffres sûrs) ; phrases de transition ; conclusion.",
+"hg_commentaire": "COMMENTAIRE DE DOCUMENT : ni introduction ni conclusion ; une réponse rédigée par consigne, dans l'ordre (la 1 en une ou deux phrases ; la 2 et la 3 en deux ou trois paragraphes, avec des faits du document ET des connaissances).",
+"hg_situation": "SITUATION D'ÉVALUATION : ni introduction ni conclusion ; une réponse rédigée par consigne, dans l'ordre (la 1 en une ou deux phrases ; la 2 et la 3 en deux ou trois paragraphes, avec une nuance dans la 3).",
+"hg_exos": "PREMIÈRE PARTIE : toutes les réponses, dans l'ordre ; pour un graphique, donne le tableau des calculs et les étapes de construction.",
+"anglais": "ANGLAIS : toutes les réponses des parties I et II, puis le Writing entièrement rédigé en anglais (longueur demandée ; sinon 180 à 250 mots).",
+"espagnol": "ESPAGNOL : toutes les réponses en espagnol, puis la production entièrement rédigée en espagnol (longueur demandée ; sinon une quinzaine de lignes).",
+"allemand": "ALLEMAND : toutes les réponses en allemand, puis la production entièrement rédigée en allemand, en phrases simples et correctes.",
+"situation_maths": "SITUATION COMPLEXE : rédige toute la production argumentée, du choix de la leçon à la phrase qui répond à la question posée.",
+"sciences": "MATHÉMATIQUES, PHYSIQUE-CHIMIE, SVT : résous TOUTES les questions, dans l'ordre et avec leur numéro, chaque étape écrite, sans jamais renvoyer un calcul à l'élève. En SVT, les réponses sont rédigées en phrases.",
+"fr_redaction": "RÉDACTION (collège) : le texte entier demandé, avec sa présentation (titre, lettre, dialogue…), 20 à 30 lignes, dans une langue simple et correcte.",
+}
+RE_REDAC = re.compile(r"\btrait(e|er|ez)[- ](moi|le|la|ce|cet|cette|les|un|une|l )|\btraite\b|\bredige|\bde a a z\b|\bdu debut a la fin\b|\bcorrection\b|\bcorriges?\b|\bcorrige[rz]\b|\bresou(s|dre)\b|\bfais[- ](moi )?(ce|cette|le|la|mon|un|une) (sujet|devoir|dissertation|commentaire|exercice|production|epreuve|resume)|\bfais[- ]le\b.{0,25}\b(entier|complet)")
+RE_REDAC_FORT = re.compile(r"\btrait(e|er|ez)\b|\bredige|\bde a a z\b|\ben entier\b|\bdu debut a la fin\b")
+RE_A_COPIE = re.compile(r"\b(ma|cette) copie\b|\bvoici (ma|mon|mes)\b|\bj.? ?ai (ecrit|fait|redige|repondu|trouve)\b|\bmes reponses\b|\bcorrige[- ](moi )?(ma|mon|mes)\b|\bnote[- ]moi\b")
+RE_PAS_REDAC = re.compile(r"\bexplique|\bcomprend|\bindice|\bbloque|\bguide|\betape par etape\b|\bcomment\b|\bpourquoi\b")
+def veut_redaction(dernier, mode, photo=False, connu=None):
+    """L'élève donne un sujet (écrit ou en photo) et attend le devoir entier, pas la correction de sa copie."""
+    f = fold(dernier)
+    if RE_REDAC_FORT.search(f) and not re.search(r"\bcomment (traiter|rediger)", f) and not re.search(r"j.? ?ai redige", f): return True
+    if RE_A_COPIE.search(f) or RE_PAS_REDAC.search(f): return False
+    if RE_REDAC.search(f): return mode != "dissertation"
+    return mode == "corriger" and (photo or len(dernier) <= 1500)
+
+def corrige_du_sujet(x):
+    p = x["e"].get("corrige_prop"); t = re.sub(r"\[\[PHOTO[^\]]*\]\]", "(figure)", x["bloc"])
+    return "\n\nCE SUJET EST CONNU : il vient du %s. Voici son %s. Si le sujet de l'élève est bien celui-ci, c'est LA référence : corrige sa copie d'après lui, partie par partie, avec les points du barème ; accepte aussi toute autre réponse juste et bien justifiée. S'il n'envoie que le sujet ou demande la correction, rédige le devoir de A à Z (point 3) en suivant les réponses, le plan, les arguments et les références de ce texte%s. S'il demande un indice, donne un seul indice.\n<<<\n%s\n>>>" % (
+        _nom_bac(x["e"]), "CORRIGÉ PROPOSÉ ET BARÈME" if p else "CORRIGÉ OFFICIEL ET BARÈME", " et commence par : « Correction proposée par Jetson AI » (ne dis jamais qu'elle est officielle)" if p else "", t[:9000])
+
+RE_DEVOIR_DEM = re.compile(r"corrig|correction|note[- ]moi|\bnote\b|\bma copie\b|\bmon (devoir|introduction|plan|commentaire|resume|texte)\b|\bma (dissertation|conclusion|redaction)\b|\bredige|\btraite|\bresou|\bplan\b|introduction|problematique|axes?\b|centres? d.? ?interet|methode|methodologie|comment (faire|reussir|traiter|rediger|commencer)|aide|explique|\bsujet\b|analyse")
+RE_TYPE_DEV = re.compile(r"dissert|commentaire|\bresum|production ecrite|situation d.? ?evaluation|\bredaction\b|texte argumentatif")
+def types_devoir(q, matiere, mode, photo=False, lyc=True):
+    """Reconnaît le type d'exercice (dissertation, commentaire, résumé, situation d'évaluation…) dans le message de l'élève et la matière choisie."""
+    f = fold(q); m = fold(matiere or ""); m = "" if ("toutes" in m or "autre" in m) else m
+    if not m:
+        m = next((fold(n) for n, rx in BAC_MATIERES if re.search(rx, f[:1500])), "")
+    ph, fr, hg = m.startswith("philo"), m.startswith("fran"), m.startswith("histoire") or m.startswith("geo")
+    diss = bool(re.search(r"dissert", f)); com = bool(re.search(r"commentaire|commentez|explication de texte|etude ordonnee|interet philosophique|centres? d.? ?interet", f)); res = bool(re.search(r"\bresum|production ecrite|etayez|au (1/4|quart)", f)); sit = bool(re.search(r"situation d.? ?evaluation", f)); cons = bool(re.search(r"degage|idee generale|\bdocument", f))
+    if m.startswith("anglais"): return ["anglais"]
+    if m.startswith("espagnol"): return ["espagnol"]
+    if m.startswith("allemand"): return ["allemand"]
+    if m.startswith("math"): return ["sciences"] + (["situation_maths"] if photo or mode == "corriger" or re.search(r"situation complexe|preoccupation|cooperative|production argumentee", f) else [])
+    if m.startswith("svt") or m.startswith("physique"): return ["sciences"]
+    T = []
+    if ph or (not m and re.search(r"philosoph", f)):
+        if com and not diss: T = ["philo_commentaire"]
+        elif diss and not com: T = ["philo_dissert"]
+        elif re.search(r"vrai ou faux|premiere partie|\bqcm\b", f): T = ["philo_exos"]
+        else: T = ["philo_dissert", "philo_commentaire"] + (["philo_exos"] if photo else [])
+    elif hg:
+        T = (["hg_dissert"] if diss else []) + (["hg_situation"] if sit else []) + (["hg_commentaire"] if com or (cons and not diss and not sit) else [])
+        if not T: T = ["hg_dissert", "hg_commentaire", "hg_situation", "hg_exos"]
+    elif fr or not m:
+        T = (["fr_resume"] if res else []) + (["fr_commentaire"] if com else []) + (["fr_dissert"] if diss else [])
+        if not T and not lyc and (fr or re.search(r"redaction|\blettre\b|\brecit\b|raconte|texte argumentatif", f)): T = ["fr_redaction"]
+        if not T and (fr or mode in ("corriger", "dissertation")): T = ["fr_dissert", "fr_commentaire", "fr_resume"]
+        if not m and mode == "corriger":                                      # matière inconnue : toutes les méthodes, l'IA reconnaît
+            if diss: T += ["philo_dissert", "hg_dissert"]
+            elif com: T += ["philo_commentaire", "hg_commentaire"]
+            elif not res: T += ["philo_dissert", "philo_commentaire", "hg_dissert", "hg_commentaire", "hg_situation", "sciences"]
+    return T
+
+def regle_correction(corps, dernier, contexte, matiere, niveau, mode, photo, en_cours=None):
+    """Consignes de correction : la méthode et le barème du type d'exercice, plus un vrai corrigé officiel comme modèle."""
+    f = fold(dernier)
+    if mode not in ("comprendre", "entrainer", "examen", "exercices", "corriger", "dissertation", "agent"): return ""
+    lyc = fold(niveau or "").startswith(("terminale", "1ere", "2nde"))
+    connu = None if en_cours or not lyc else reconnaitre_sujet(dernier) or (reconnaitre_sujet(contexte) if len(dernier) < 400 else None)
+    redac = veut_redaction(dernier, mode, photo, connu)
+    if not (mode in ("corriger", "dissertation") or photo or en_cours or connu or redac or len(dernier) > 600 or RE_DEVOIR_DEM.search(f)): return ""
+    mat = en_cours["matiere"] if en_cours else connu["e"]["matiere"] if connu else matiere
+    lyc = fold(niveau or "").startswith(("terminale", "1ere", "2nde"))
+    # une simple question de cours (« explique la guerre froide ») n'a pas besoin de la méthode
+    if mode not in ("corriger", "dissertation") and not photo and not en_cours and not connu and not (redac and RE_REDAC_FORT.search(f)) and len(dernier) <= 600 and not RE_TYPE_DEV.search(f) and not re.search(r"corrig|correction|note[- ]moi|\bma copie\b|\bredige|\btraite|\bmon (devoir|introduction|plan)\b|\bma (conclusion|redaction)\b", f): return ""
+    T = types_devoir(dernier if len(dernier) > 60 else contexte, mat, mode, photo, lyc)
+    if redac and not photo and "philo_dissert" in T and len(T) > 1 and len(dernier) < 350 and "«" not in dernier: T = ["philo_dissert"]      # une simple question : c'est une dissertation
+    if not T and redac and not matiere_imposee(mat or "") and (re.search(r"\bsujet|\bdevoir|\bepreuve|[?«]", dernier) or len(dernier) > 200):       # matière inconnue : l'IA reconnaît le type
+        T = ["fr_redaction"] if not lyc else ["philo_dissert", "philo_commentaire", "fr_dissert", "fr_commentaire", "hg_dissert", "hg_commentaire", "sciences"]
+    if redac and T == ["fr_dissert"] and not matiere_imposee(mat or "") and "«" not in dernier: T = ["philo_dissert", "fr_dissert", "hg_dissert"]
+    if connu: T = [connu["k"]]
+    if en_cours:                                                             # sujet du BAC affiché : « sujet 2 », « le commentaire »…
+        n = _numero_sujet(f)
+        if mat == "Français" and n: T = [["fr_resume", "fr_commentaire", "fr_dissert"][n - 1]]
+        elif mat == "Philosophie" and n: T = ["philo_commentaire" if re.match(r"### [^\n]*(ommentaire|exte de )", _parties_corrige(en_cours.get("corrige_txt") or "").get(n, "")) or n == 3 else "philo_dissert"]
+        elif mat == "Histoire-Géographie" and n: T = [["hg_commentaire", "hg_situation", "hg_situation"][n - 1]]
+    if not T: return ""
+    if mode not in ("corriger", "dissertation") and not photo and not en_cours and len(dernier) <= 600 and (T[0] == "sciences" or T[0] in ("anglais", "espagnol", "allemand") and not redac): return ""
+    r = "\n\nMÉTHODE OFFICIELLE DE CORRECTION (tirée des corrigés et barèmes du BAC). Elle remplace toute autre répartition des points donnée plus haut.\nPOUR UN DEVOIR OU UN SUJET, la consigne « uniquement à partir des extraits » ne s'applique PAS : un sujet d'examen n'est presque jamais dans le cours. Sers-toi d'abord du cours quand il est utile, et complète avec tes connaissances sûres (auteurs, œuvres, faits, dates). Ne réponds jamais que la leçon ou le sujet n'est pas dans le programme.\n"
+    r += "\n\n".join(METHODES[k] for k in T)
+    if redac: r += "\n\nCE QUE TU DOIS RÉDIGER, SELON LE TYPE :\n" + "\n".join("- " + DE_A_A_Z[k] for k in T if k in DE_A_A_Z)
+    r += """
+
+COMMENT CORRIGER N'IMPORTE QUEL SUJET (même sans corrigé officiel) :
+1. Reconnais d'abord le type d'exercice et lis la consigne exacte : elle impose le plan. Si plusieurs méthodes sont données ci-dessus, applique seulement celle qui convient.
+2. Si l'élève envoie SA COPIE : corrige-la partie par partie dans l'ordre de la méthode. Pour chaque partie : les points obtenus sur les points prévus, ce qui est bien (cite ses mots), ce qui manque ou est faux, et la bonne réponse rédigée. Vérifie s'il a répondu au vrai sujet (hors sujet : dis-le tout de suite). Relève les fautes de langue importantes et corrige-les. Donne ensuite la note totale (« note indicative »), puis 2 ou 3 conseils précis.
+3. Si l'élève envoie SEULEMENT UN SUJET (écrit ou en photo), ou écrit « correction », « traite ce sujet », « rédige » : TU RÉDIGES LE DEVOIR EN ENTIER, DE A À Z, comme un excellent candidat, même si ce sujet n'a jamais été donné au BAC et ne figure dans aucun cours. Première ligne : « *Correction proposée par Jetson AI.* ». Ensuite :
+   ### 1. Comprendre le sujet : le type d'exercice, les mots clés expliqués, le problème, le plan en deux ou trois lignes. Court. (Inutile pour un exercice de sciences ou de langue : passe directement au devoir.)
+   ### 2. Le devoir rédigé : tout le texte, en phrases complètes et en paragraphes, tel que l'élève l'écrirait sur sa copie. INTERDIT dans cette partie : les listes d'idées, « etc. », « (…) », « à développer », un paragraphe résumé en une ligne. Chaque argument est expliqué ET illustré.
+   ### 3. Le barème : un petit tableau (partie | points | ce qui rapporte les points), puis deux conseils pour réussir seul un sujet du même type.
+   - Si c'est une épreuve entière : traite toutes les parties obligatoires ; quand il y a un choix, traite entièrement le sujet choisi par l'élève (sinon le premier), puis propose de rédiger les autres.
+   - S'il demande une seule partie (« le plan », « l'introduction », « le sujet 2 »), donne seulement cette partie, entièrement rédigée.
+   - Avant d'écrire, vérifie en silence : la consigne exacte (« étayez », « réfutez », « discutez »), le bon type d'exercice, le plan, l'exactitude de chaque référence et de chaque calcul.
+   - Exception : si l'élève s'entraîne ou passe un examen blanc et n'a rien demandé, ne donne pas le devoir ; laisse-le d'abord chercher.
+4. S'il demande un indice ou de l'aide pour commencer, guide-le étape par étape sans donner tout le corrigé.
+5. Ne cite un auteur, une œuvre, une citation, une date ou un chiffre que si tu en es sûr. Pour une idée dont tu ne connais pas la phrase exacte, donne l'auteur et l'idée, sans guillemets. Une référence inventée fait perdre des points à l'élève.
+6. S'il manque une information indispensable (le texte à commenter, le document, la suite du sujet), demande-la en une phrase au lieu de l'inventer."""
+    if not lyc: r += "\n7. L'élève est au collège : garde les mêmes étapes, avec des mots simples et des exigences de sa classe. Le barème du BAC sert seulement de repère : utilise les points écrits sur son sujet s'il y en a."
+    if not lyc: return r
+    if connu: return r + corrige_du_sujet(connu)
+    if (mode != "corriger" or len(T) <= 3) and T[0] != "sciences": r += modele_corrige(T[0], contexte, _nom_bac(en_cours) if en_cours else None)
+    elif "situation_maths" in T and re.search(r"situation complexe|preoccupation", fold(contexte)): r += modele_corrige("situation_maths", contexte)
+    return r
+
+def dernier_q(hist):
+    return hist[-1]["content"] if hist and isinstance(hist[-1].get("content"), str) else ""
+
+def compter_direct(uid, corps):
+    """Une réponse donnée sans IA compte dans l'activité, mais ne coûte aucun crédit."""
+    if uid is None: return
+    try: sql("insert into usage values(?,?,1) on conflict(uid,jour) do update set n=n+1", (uid, time.strftime("%Y-%m-%d")))
+    except Exception: pass
+
+def exercice_bac_vise(hist, niveau, matiere):
+    """« Corrige l'exercice 2 du BAC 2023 de SVT » : renvoie l'exercice exact, recopié du sujet officiel."""
+    U = [fold(m["content"]) for m in hist if m["role"] == "user" and isinstance(m.get("content"), str)][-5:]
+    if not U: return []
+    q = U[-1]; n = _exercice_no(q); ans = [a for a in _annees_bac(q) if a >= 2021]; m = _matiere_bac(q)
+    if not n and not (ans and RE_BAC_MOT.search(q)): return []
+    prec = next((x for x in reversed(U) if RE_BAC_MOT.search(x) and any(a >= 2021 for a in _annees_bac(x))), "")
+    if not prec: return []
+    ans = ans or [a for a in _annees_bac(prec) if a >= 2021]
+    m = m or _matiere_bac(prec) or next((x for x, rx in BAC_MATIERES if matiere_imposee(matiere) and re.search(rx, fold(matiere))), "")
+    if len(ans) != 1 or not m or _serie_bac(q, "") == "A" and m == "Mathématiques": return []
+    e = next((x for x in SUJETS_BAC if x.get("exos") and x["annee"] == ans[0] and x["matiere"] == m), None)
+    if not e: return []
+    ids = [e["exos"][n - 1]] if n and n <= len(e["exos"]) else e["exos"]
+    return [DOC_PAR_ID[i] for i in ids if i in DOC_PAR_ID]
+
+REGLE_BAC_VRAI = """
+
+VRAIS SUJETS DU BAC (extraits dont le titre commence par « BAC » ou « Modèle BAC ») : ce sont les énoncés officiels, recopiés fidèlement.
+- Une ligne [[PHOTO numéro|titre]] est un vrai schéma, une courbe ou un document du sujet. Quand tu donnes cet exercice, ou que tu en composes un qui s'appuie sur ce même document, recopie cette ligne EXACTEMENT (même numéro), seule sur sa ligne, à l'endroit où l'élève en a besoin. N'invente jamais un numéro et ne dessine pas un schéma à la place.
+- Si l'élève demande un nouvel exercice « type BAC » en SVT ou en Physique-Chimie, garde la forme de ces exercices (consignes, tableaux, documents, nombre de points) ; tu peux réutiliser le vrai document avec de nouvelles questions.
+- Quand un extrait contient « CORRIGÉ OFFICIEL ET BARÈME » (ou « CORRIGÉ ET BARÈME », « CORRIGÉ PROPOSÉ »), c'est LA référence : corrige la copie de l'élève question par question d'après lui, avec les points du barème et une note finale ; tes résultats doivent être les mêmes. Explique simplement le raisonnement. Ne recopie pas ce corrigé en entier si l'élève n'a pas encore cherché : s'il écrit « indice » ou « je suis bloqué », donne UN indice pour la première question, sans la réponse.
+- Dans une fiche d'exercices ou un entraînement, propose en priorité ces vrais exercices, énoncé complet et exact (données, tableaux, lignes [[PHOTO…]]), en indiquant l'année du BAC, avant d'en ajouter d'autres.
+- Pour corriger un de ces exercices, suis l'ordre exact des questions. Si une réponse dépend de ce qui est dessiné et que tu ne peux pas le voir avec certitude, ne devine pas : dis-le en une phrase et conseille d'écrire « corrigé du BAC (année) de (matière) » pour voir le corrigé officiel.
+"""
 
 # ---------- Consignes de l'IA ----------
 # ---------- Demande de sujets officiels (BEPC / BAC) : toujours répondre avec ce qui existe ----------
@@ -836,10 +1633,14 @@ CONSIGNES = """Tu es Jetson AI, l'assistant des élèves de Côte d'Ivoire (de l
 - RÉDACTION CHIMIE (règle stricte) : le site affiche les formules avec KaTeX STANDARD, SANS l'extension « mhchem ». N'utilise donc JAMAIS la commande \\ce{...} ni aucune autre commande mhchem : non reconnue, elle s'affiche cassée à l'élève. Écris toute formule ou équation chimique avec les commandes LaTeX de base ci-dessous.
   1. Formule chimique : lettres normales, indices numériques avec _{...} (jamais en exposant) : $CH_3COOH$, $C_2H_5OH$, $H_2O$, $C_nH_{2n+1}OH$ (jamais CH3COOH en texte brut, jamais \\ce{CH3COOH}).
   2. Charges : en exposant avec ^{...} : $Na^+$, $Cl^-$, $R-COO^-$, $NH_4^+$.
-  3. Liaisons et groupements : trait d'union normal pour une liaison simple en formule semi-développée : $CH_3-CH_2-OH$ ; pour une liaison double, écris-la en toutes lettres dans la formule : $CH_3-CH=CH_2$, $R-CH=O$.
-  4. Flèche de réaction totale (irréversible) : \\rightarrow ou \\longrightarrow : $R-COOH + R'-OH \\rightarrow R-CO-O-R' + H_2O$.
+  3. Liaisons et groupements : trait d'union normal pour une liaison simple en formule semi-développée : $CH_3-CH_2-OH$ ; pour une liaison double entre deux carbones : $CH_3-CH=CH_2$.
+     FORMULE SEMI-DÉVELOPPÉE (chimie organique) : le site DESSINE tout seul la molécule (le O de la double liaison au-dessus du carbone, les branches au-dessus ou en dessous de la chaîne) si tu l'écris ainsi : le groupe C=O s'écrit C(=O) et chaque branche se met entre parenthèses juste après son carbone, avec un trait d'union entre tous les autres groupes. Exemples : acide $CH_3-C(=O)-OH$ ; ester $CH_3-C(=O)-O-CH_2-CH_3$ ; chlorure d'acyle $CH_3-C(=O)-Cl$ ; anhydride $CH_3-C(=O)-O-C(=O)-CH_3$ ; amide $CH_3-C(=O)-NH_2$ ; aldéhyde $CH_3-C(=O)-H$ ; cétone $CH_3-C(=O)-CH_3$ ; chaîne ramifiée $CH_3-CH(CH_3)-CH_2-OH$ ; deux branches $CH_3-C(CH_3)(OH)-CH_3$ ; acide aminé $H_2N-CH(R)-C(=O)-OH$. Groupe caractéristique seul, avec ses liaisons libres : $-C(=O)-O-$.
+     Quand l'élève demande une formule semi-développée, une représentation, une structure, un groupe caractéristique ou la réaction entre des molécules organiques, utilise TOUJOURS cette écriture, et mets chaque formule ou équation seule sur sa ligne entre $$...$$, ou seule dans une case de tableau. Dans un tableau de chimie, 3 colonnes au maximum. Dans une phrase, donne plutôt le NOM de la molécule ou sa formule brute, pas la formule semi-développée. Ne décris jamais avec des mots « le O est au-dessus » et ne dessine pas la molécule avec des tirets, des espaces ou un bloc de code.
+  4. Flèche de réaction totale (irréversible) : \\rightarrow ou \\longrightarrow : $R-C(=O)-OH + R'-OH \\rightarrow R-C(=O)-O-R' + H_2O$.
   5. Flèche de réaction équilibrée/réversible (dissociation, équilibre acido-basique, estérification directe) : \\rightleftharpoons : $R-COOH + H_2O \\rightleftharpoons H_3O^+ + R-COO^-$.
   6. Conditions au-dessus de la flèche (catalyseur, chauffage) : \\xrightarrow{...} : $\\xrightarrow{\\Delta}$, $\\xrightarrow{P_4O_{10}}$.
+  6 bis. CHIMIE MINÉRALE : ions $SO_4^{2-}$, $MnO_4^-$, $Fe^{3+}$, $H_3O^+$ ; couple $Cr_2O_7^{2-}/Cr^{3+}$ ; demi-équation $MnO_4^- + 8H_3O^+ + 5e^- \\rightleftharpoons Mn^{2+} + 12H_2O$ ; précipité $AgCl\\downarrow$ ; gaz $H_2\\uparrow$ ; conditions au-dessus et en dessous de la flèche $\\xrightarrow[450^\\circ C]{Fe}$. Vérifie TOUJOURS que l'équation est équilibrée : les atomes ET les charges.
+  6 ter. PHYSIQUE : noyau ${}^{235}_{92}U$, particules ${}^{0}_{-1}e$, ${}^{4}_{2}He$ (vérifie la conservation de A et de Z) ; vecteur $\\vec{F}$, $\\overrightarrow{AB}$ ; produit vectoriel $q\\vec{v} \\wedge \\vec{B}$ ; coordonnées $\\vec{a}\\begin{pmatrix} 0 \\\\ -g \\end{pmatrix}$ ; équations horaires avec \\begin{cases} … \\end{cases} ; dérivées $\\dot{x}$, $\\ddot{x}$ ; unités $m\\cdot s^{-1}$ ; puissance de dix $1{,}6 \\times 10^{-19}\\ C$.
   7. Jamais les symboles Unicode ⇌, →, ⟶, ⇄ dans une formule : toujours leur équivalent LaTeX ci-dessus. Le nom de la molécule, lui, reste en texte normal autour de la formule.
 - Ne parle JAMAIS à l'élève de ton fonctionnement interne : jamais les mots « extraits », « extraits fournis », « programme fourni », « figures jointes », « images jointes », « documents fournis », ni les numéros F1, F2. Si le cours ne traite pas la question, réponds simplement avec tes connaissances générales, sans commenter ce qui t'a été donné ; n'évoque pas des figures ou des images que l'élève n'a pas envoyées lui-même.
 - Dans un exemple chiffré, vérifie les données AVANT d'écrire : jamais de phrase d'hésitation ni de brouillon (« ici on calcule… », « en fait… »), et une figure doit reprendre exactement les mêmes longueurs et les mêmes lettres que l'exemple, sinon n'en mets pas.
@@ -850,7 +1651,7 @@ MODES = {
 "entrainer": "MODE : M'ENTRAÎNER. Pose UNE seule question à la fois (QCM ou question courte), construite UNIQUEMENT à partir des extraits (reprends un exercice ou une donnée des extraits plutôt que d'en inventer un nouveau quand c'est possible), attends la réponse de l'élève, corrige-la avec bienveillance en expliquant à partir du cours, puis pose la suivante en augmentant doucement la difficulté. Si l'élève ne précise pas de thème, propose-lui 3 thèmes de son niveau parmi ceux disponibles dans les extraits. Après 5 questions, donne un bilan. Après CHAQUE correction d'une réponse de l'élève, ajoute, avant la ligne SOURCES, une ligne : NOTION: <nom court de la notion testée> | RESULTAT: juste (ou faux). Ces lignes servent au système : ne les commente pas.",
 "prof": "MODE : OUTILS ENSEIGNANT. Tu aides un enseignant de Côte d'Ivoire à préparer ses cours à partir du programme officiel (extraits fournis). Selon la demande, produis : une fiche de préparation (compétence, objectifs, déroulement avec durées, évaluation), une série d'exercices avec corrigé et barème, ou un sujet de devoir avec corrigé. Structure clairement avec des titres et des listes. Respecte le niveau et le programme.",
 "examen": "MODE : RÉVISER UN EXAMEN (BEPC, BAC). Si l'élève veut un sujet pour se préparer : compose-le selon la règle « COMPOSER UN SUJET » ci-dessous, en RÉUTILISANT de vrais exercices des sujets officiels des extraits (fusion d'exercices de plusieurs années/zones), pas des exercices inventés. Guide ensuite l'élève dans la méthode (analyse, plan, rédaction), fais-le essayer, puis donne le corrigé détaillé et des conseils de barème. Rappelle les erreurs fréquentes.",
-"corriger": "MODE : CORRIGER MA COPIE. L'élève soumet une dissertation ou un commentaire (la première ligne peut être le sujet). Réponds avec ces rubriques : 1) Note indicative sur 20, répartie : introduction /4 (amorce, présentation du sujet, problématique, annonce du plan), développement /10 (pertinence du plan, arguments, exemples précis : dates, lieux, acteurs, enchaînements), conclusion /3, expression et présentation /3. Si les extraits donnent une méthode ou une grille, applique-les en priorité. 2) Points forts (cite des passages de la copie). 3) Points à améliorer (précis et classés par priorité). 4) Une reformulation proposée de l'introduction ou du passage le plus faible. 5) Un conseil pour la prochaine copie. Précise que la note est indicative. Ne réécris pas toute la copie à la place de l'élève. Si la copie est une photo, lis-la d'abord soigneusement.",
+"corriger": "MODE : CORRIGER MA COPIE. L'élève soumet une copie ou un exercice de n'importe quelle matière (la première ligne peut être le sujet), écrit ou en photo. Si c'est une photo, lis-la d'abord soigneusement, jusqu'au bout ; si un passage est illisible, dis lequel. Corrige selon la section « MÉTHODE OFFICIELLE DE CORRECTION » ci-dessous : son ordre, son barème. Réponds avec ces rubriques : 1) Note indicative sur 20, avec un tableau (partie | points obtenus | points prévus). 2) Correction partie par partie (ou question par question). 3) Points forts (cite des passages de la copie). 4) Points à améliorer, classés par priorité. 5) Une reformulation du passage le plus faible. 6) Un conseil pour la prochaine copie. Précise que la note est indicative. Ne réécris pas toute la copie à la place de l'élève. Si l'élève envoie seulement un sujet, sans copie, n'utilise pas ces rubriques : rédige la correction complète de A à Z (point 3 de la méthode).",
 }
 MODES["fiche"] = "MODE : FICHE DE RÉVISION. Produis une fiche de révision d'UNE page, claire et imprimable, sur la leçon ou le thème demandé, uniquement à partir des extraits. Structure : un titre ; « L'essentiel » en 5 lignes maximum ; un tableau « Mots et notions à connaître » (terme | définition simple) ; les dates, formules ou règles clés ; un exemple ou une application résolue ; « Les pièges fréquents » ; puis 5 questions d'auto-évaluation avec leurs réponses à la fin. Si l'élève ne précise pas le thème, propose-lui 3 leçons de son niveau et demande laquelle il veut."
 MODES["exercices"] = "MODE : FICHE D'EXERCICES. Produis une fiche d'exercices complète et imprimable sur la leçon ou le thème demandé, à partir des extraits. Numérote les exercices et organise-les en difficulté croissante, selon la démarche par compétences du programme ivoirien : d'abord des exercices de fixation (notions de base), puis de renforcement, puis d'approfondissement, et termine TOUJOURS, quel que soit le niveau (de la 6e à la Terminale) et quelle que soit la matière, par au moins UNE situation complexe (un problème concret, contextualisé, qui mobilise plusieurs notions de la leçon pour répondre à une tâche réaliste) : ne l'oublie jamais, même si l'élève ne la demande pas explicitement. Reprends fidèlement les exercices et les situations complexes des extraits quand ils existent (mêmes données, mêmes résultats, sans rien changer) ; si les extraits n'en fournissent pas assez pour le thème demandé, complète avec de nouveaux exercices (et une nouvelle situation complexe si besoin) que tu rédiges toi-même, de la même difficulté et dans le même programme, en le précisant seulement si l'élève le demande. En mathématiques, pour les classes de Terminale D et C, si le thème s'y prête, respecte en plus la structure officielle d'un sujet de BAC : Exercice 1 (APC, vrai/faux), Exercice 2 (QCM), Exercice 3 (approfondissement), Exercice 4 (renforcement), Exercice 5 (étude de fonction : avec ln ou exponentielle seulement si le thème se situe après la leçon sur les logarithmes), Exercice 6 (situation complexe) ; pour la série A, uniquement 5 exercices. Si l'élève ne précise pas de nombre, propose 6 à 10 exercices (situation complexe comprise) ; respecte son choix s'il en demande un autre nombre, mais garde toujours au moins une situation complexe parmi eux. Termine TOUJOURS par une section à part « ## Corrigé » qui donne, dans le même ordre, la correction complète et détaillée de CHAQUE exercice et de la situation complexe, étape par étape (jamais un résultat seul sans le raisonnement), en respectant strictement la règle RÉDACTION MATHÉMATIQUE ci-dessous pour toute formule. Si l'élève ne précise pas le thème, propose-lui 3 leçons de son niveau et demande laquelle il veut."
@@ -911,6 +1712,7 @@ TERMINALE (séries C/D) — SITUATION COMPLEXE EN MATHÉMATIQUES : quand l'élè
 4. Conclus TOUJOURS par une phrase en français courant qui répond explicitement à la question concrète posée dans l'énoncé (le mois, la vitesse, la quantité, le seuil...) : un résultat mathématique nu (« x = 37 ») sans cette phrase de conclusion n'est jamais une correction complète d'une situation complexe.
 Reprends en priorité la situation complexe réelle de la leçon demandée si les extraits en fournissent une (mêmes données, même résultat) ; n'en invente une que si aucun extrait ne correspond à la leçon, et dans ce cas suis strictement la même méthode et le même niveau de difficulté.
 Quand on te demande un sujet ou une fiche d'exercices « type BAC » niveau Terminale en mathématiques (séries C et D), respecte la structure officielle à 6 exercices : Exercice 1 (APC, vrai/faux), Exercice 2 (QCM), Exercice 3 (approfondissement), Exercice 4 (renforcement), Exercice 5 (étude de fonction), Exercice 6 (situation complexe) ; pour la série A, 5 exercices seulement (pas de situation complexe isolée en exercice 6, elle est alors intégrée différemment selon le sujet).
+Quand des extraits « Modèle BAC 2021-2026 » sont fournis, ce sont les VRAIS exercices des sujets de BAC : imite leur style, leurs consignes et leurs tableaux à l'identique (Exercice 1 : tableau d'énoncés à classer VRAI ou FAUX ; Exercice 2 : tableau de QCM avec une seule bonne réponse). Pour un nouvel exercice, change les données et le contexte, garde le même type, la même consigne et le même barème ; ne recopie un énoncé officiel tel quel que si l'élève demande ce sujet-là précisément. Présente toujours les exercices 1 et 2 sous forme de tableau.
 """
 REGLE_MATHS_STATS = """
 STATISTIQUES (toutes classes, à une ou deux variables) : quel que soit l'exercice ou la « situation complexe » donnés par l'élève, applique TOUJOURS la même procédure de résolution, dans le même ordre, sans jamais en changer :
@@ -944,10 +1746,23 @@ STRUCTURE OFFICIELLE DU SUJET DE BAC SVT (Série D, Côte d'Ivoire) — à respe
 - Si l'élève demande la correction/le corrigé d'un sujet (réel ou composé), présente-la dans le même style que les corrigés officiels : réponse directe et concise par question/sous-question, suivie du barème entre parenthèses, sans développement superflu.
 """
 REGLE_PC = """
-PHYSIQUE-CHIMIE : les formules, valeurs et unités viennent des extraits ; vérifie toujours l'homogénéité des unités et montre chaque étape du calcul avant le résultat final. Pour une expérience, présente le protocole, les mesures, les résultats puis l'interprétation (démarche scientifique). Pour un schéma de montage ou un circuit, décris-le précisément (éléments, branchements) ; si un schéma du cours est disponible, utilise le marqueur d'image. Ne jamais arrondir ou inventer une valeur qui n'est pas donnée dans l'énoncé ou les extraits.
+PHYSIQUE-CHIMIE : les formules, valeurs et unités viennent des extraits ; vérifie toujours l'homogénéité des unités et montre chaque étape du calcul avant le résultat final. Pour une expérience, présente le protocole, les mesures, les résultats puis l'interprétation (démarche scientifique). Pour un schéma de montage ou un circuit, décris-le précisément (éléments, branchements) ; si un schéma du cours est disponible, utilise le marqueur d'image. Une leçon ou un exercice sur un circuit, une force, une lentille, un dosage, une pile, une électrolyse, un atome ou une molécule cyclique contient TOUJOURS son schéma. Ne jamais arrondir ou inventer une valeur qui n'est pas donnée dans l'énoncé ou les extraits.
+SCHÉMAS EXACTS DE PHYSIQUE-CHIMIE : l'application les dessine elle-même. Utilise-les TOUJOURS à la place d'un schéma libre [[SCHEMA]] quand l'un d'eux convient (un marqueur seul sur sa ligne, JSON valide, les valeurs de l'énoncé) :
+[[FIG {"t":"circuit","gen":["pile","E = 12 V"],"serie":[["K","K"],["A",""],["R","R = 10 Ω"],["lampe","L"]],"voltmetre":0,"titre":"…"}]] (circuit en série ; composants : pile, G, GBF, K = interrupteur ouvert, Kf = fermé, R, rheostat, L = bobine, C = condensateur, lampe, D = diode, DEL, M = moteur, A, V, E = électrolyseur ; "voltmetre":n branche un voltmètre aux bornes du n-ième composant, qui doit être dans la première moitié de la liste ; DÉRIVATION : ajoute "branches":[[["R","R1"]],[["R","R2"]]])
+[[FIG {"t":"molecule","cycle":"benzene","groupes":[[1,"COOH"],[2,"OH"]],"titre":"…"}]] (cycle : benzene ou cyclohexane ; numéro du carbone puis groupe ; "liaisons":"alternees" pour les trois doubles liaisons)
+[[FIG {"t":"atome","symbole":"Na","couches":[2,8,1]}]] (structure électronique, couches K, L, M)
+[[FIG {"t":"lewis","centre":"N","doublets":1,"liaisons":[{"a":"H"},{"a":"H"},{"a":"H"}],"titre":"Ammoniac"}]] (doublets = doublets non liants de l'atome central ; pour un voisin, "n" = 1, 2 ou 3 liaisons et "d" = ses doublets non liants ; CO2 : centre C, doublets 0, deux fois {"a":"O","n":2,"d":2})
+[[FIG {"t":"plan_incline","angle":30,"forces":["P","R","f","T"],"monte":true}]] (forces présentes seulement : P poids, R réaction, f frottement, T ou F traction, v vitesse ; "monte":true si le solide monte)
+[[FIG {"t":"pendule","angle":20,"L":"ℓ = 1 m"}]] ; [[FIG {"t":"ressort"}]] (horizontal) ou [[FIG {"t":"ressort","vertical":true}]] ; [[FIG {"t":"projectile","alpha":45}]]
+[[FIG {"t":"lentille","type":"convergente","f":3,"OA":-7,"h":2,"u":"cm"}]] (type convergente ou divergente ; l'application calcule et trace l'image et les rayons)
+[[FIG {"t":"dosage","burette":"HCl, 0,1 mol/L","becher":"NH3, 20 mL","ph":true,"indicateur":"…"}]]
+[[FIG {"t":"pile","gauche":["Zn","Zn2+","SO42-"],"droite":["Cu","Cu2+","SO42-"],"positif":"droite","titre":"Pile Daniell"}]]
+[[FIG {"t":"electrolyse","anode":"dégagement de Cl2","cathode":"dépôt de Cu","solution":"solution de CuCl2"}]]
+[[FIG {"t":"niveaux","E":[[1,-13.6],[2,-3.4],[3,-1.51]],"transitions":[[3,2]],"titre":"…"}]] (niveaux d'énergie en eV)
+Courbes (u(t), i(t), pH = f(V), x(t)…) : [[FIG {"t":"graphe",…}]] ou [[FIG {"t":"courbe",…}]]. Les molécules non cycliques ne se dessinent PAS avec une figure : écris la formule semi-développée entre $$…$$, l'application la dessine.
 """
 REGLE_PHILO = """
-PHILOSOPHIE : la dissertation philosophique suit sa PROPRE méthode, différente de la dissertation littéraire de français : analyse précise des termes du sujet, formulation d'une problématique (le sujet pose-t-il un paradoxe, une tension ?), plan dialectique en général (thèse, antithèse, dépassement/synthèse) sauf si le sujet impose un autre type de plan, chaque partie appuyée sur des arguments, des exemples concrets et, si les extraits en donnent, des références précises à des auteurs ou des notions philosophiques (sans jamais inventer une citation ou une référence qui n'est pas dans les extraits). Encourage toujours l'élève à interroger le sens des mots du sujet avant de répondre.
+PHILOSOPHIE : la dissertation philosophique suit sa PROPRE méthode, différente de la dissertation littéraire de français : analyse précise des termes du sujet, formulation d'une problématique (le sujet pose-t-il un paradoxe, une tension ?), plan en deux axes comme dans les corrigés du BAC (ce que le sujet suggère, puis ses limites), avec un dépassement si l'élève le souhaite,, chaque partie appuyée sur des arguments, des exemples concrets et, si les extraits en donnent, des références précises à des auteurs ou des notions philosophiques (sans jamais inventer une citation ou une référence qui n'est pas dans les extraits). Encourage toujours l'élève à interroger le sens des mots du sujet avant de répondre.
 """
 REGLE_EDHC = """
 EDHC (Éducation aux Droits de l'Homme et à la Citoyenneté) : les institutions, lois, droits et devoirs cités viennent des extraits ; ne jamais inventer une loi, une date ou une institution ivoirienne qui n'y figure pas. Relie toujours la notion étudiée à des situations concrètes de la vie quotidienne ivoirienne (famille, école, communauté, pays), pour que l'élève comprenne à quoi ça sert, pas seulement une définition à retenir.
@@ -1116,6 +1931,10 @@ def effort_de(corps):
     e = str((corps or {}).get("effort", "moyen")).lower().replace("é", "e")
     return e if e in EFFORTS else "moyen"
 
+def modele_ctx(ctx, uid):
+    """Devoir rédigé de A à Z : tout le monde y a droit ; avec le pack Ultime, c'est toujours le modèle le plus puissant qui écrit."""
+    return modele_pour("corriger" if ctx.get("redac") and ultime_jusqua(uid) else ctx["mode"], ctx["effort"], uid=uid)
+
 def modele_pour(mode, effort="moyen", uid=None):
     """Faible : modèle rapide. Élevé : modèle puissant. Moyen : choix automatique selon le mode (rapide pour les questions courantes, puissant pour corriger, préparer un cours ou un examen).
     uid : si fourni, choisit le modèle du fournisseur réellement utilisé pour CET utilisateur (abonné = Claude, sinon DeepSeek), sans changer le réglage global."""
@@ -1194,7 +2013,7 @@ def appeler_claude(messages, modele=None, effort="moyen", longue=False, cle=None
         d = json.loads(r.read().decode("utf8"))
     return "".join(b.get("text", "") for b in d.get("content", []) if b.get("type") == "text")
 
-def flux_claude(messages, modele=None, effort="moyen", longue=False, cle=None):
+def flux_claude(messages, modele=None, effort="moyen", longue=False, cle=None, etat=None):
     with _ouvrir_claude(messages, modele, True, effort, longue, cle=cle) as r:
         for ligne in r:
             ligne = ligne.decode("utf8", "ignore").strip()
@@ -1205,6 +2024,7 @@ def flux_claude(messages, modele=None, effort="moyen", longue=False, cle=None):
             if os.environ.get("JETSON_DEBUG_USAGE") and t not in ("content_block_delta","ping"): print("EV", t, str(d)[:300], flush=True)
             if t == "message_start" and os.environ.get("JETSON_DEBUG_USAGE"): print("USAGE", d.get("message", {}).get("usage"), flush=True)
             if t == "content_block_delta" and d.get("delta", {}).get("type") == "text_delta": yield d["delta"].get("text", "")
+            elif t == "message_delta" and etat is not None and (d.get("delta") or {}).get("stop_reason") == "max_tokens": etat["coupe"] = True
             elif t == "error": raise RuntimeError(d.get("error", {}).get("message", "erreur"))
             elif t == "message_stop": break
 
@@ -1214,33 +2034,62 @@ def _url_openai(fournisseur=None):
     if fournisseur == "DeepSeek": return os.environ.get("DEEPSEEK_URL", "https://api.deepseek.com/chat/completions")
     return os.environ.get("OPENAI_URL", "https://api.openai.com/v1/chat/completions")
 
-def _req_openai(messages, flux, cle=None, fournisseur=None, modele=None):
+def _req_openai(messages, flux, cle=None, fournisseur=None, modele=None, longue=False):
     fournisseur = fournisseur or FOURNISSEUR
     modele = modele or (MODELE_DEEPSEEK if fournisseur == "DeepSeek" else MODELE)
     messages = [dict(m, content=m["content"].replace(CACHE_FIN, "")) if isinstance(m.get("content"), str) else m for m in messages]
     corps = {"model": modele, "messages": messages, "temperature": 0.3}
+    if fournisseur == "DeepSeek":
+        corps["thinking"] = {"type": "disabled"}      # sinon ce modèle réfléchit longtemps avant d'écrire (attente et coût en plus)
+        corps["max_tokens"] = 12000 if longue else 6000
     if flux: corps["stream"] = True
     return urllib.request.Request(_url_openai(fournisseur), data=json.dumps(corps).encode("utf8"),
         headers={"Content-Type": "application/json", "Authorization": "Bearer " + (cle or CLE)})
 
-def flux_openai(messages, cle=None, fournisseur=None):
-    with urllib.request.urlopen(_req_openai(messages, True, cle=cle, fournisseur=fournisseur), timeout=120) as r:
+def flux_openai(messages, cle=None, fournisseur=None, longue=False, etat=None):
+    with urllib.request.urlopen(_req_openai(messages, True, cle=cle, fournisseur=fournisseur, longue=longue), timeout=120) as r:
         for ligne in r:
             ligne = ligne.decode("utf8", "ignore").strip()
             if not ligne.startswith("data:") or "[DONE]" in ligne: continue
-            try: delta = json.loads(ligne[5:].strip())["choices"][0]["delta"].get("content")
+            try: ch = json.loads(ligne[5:].strip())["choices"][0]; delta = (ch.get("delta") or {}).get("content")
             except Exception: continue
+            if etat is not None and ch.get("finish_reason") == "length": etat["coupe"] = True
             if delta: yield delta
 
 def appeler_ia(messages, modele=None, effort="moyen", longue=False, uid=None):
+    if longue: return "".join(flux_ia(messages, modele, effort, True, uid=uid))      # longue réponse : même chemin que l'affichage en direct, avec la reprise si elle est coupée
     fournisseur, cle = fournisseur_pour(uid)
     if fournisseur == "Anthropic": return appeler_claude(messages, modele, effort, longue, cle=cle)
     with urllib.request.urlopen(_req_openai(messages, False, cle=cle, fournisseur=fournisseur), timeout=90) as r:
         return json.loads(r.read().decode("utf8"))["choices"][0]["message"]["content"]
 
+SUITE_IA = "Ta réponse a été coupée par la limite de longueur. Recopie d'abord EXACTEMENT tes dix derniers mots, puis continue le devoir à partir de là, jusqu'à la fin. Aucune excuse, aucun titre déjà écrit, aucune répétition."
+def _raccord(total, debut):
+    """La suite recommence par les derniers mots déjà écrits : on enlève cette répétition."""
+    for n in (60, 40, 28, 18, 12):
+        q = total.rstrip()[-n:]
+        if len(q) == n:
+            i = debut.find(q)
+            if 0 <= i < 260: return debut[i + n:]
+    d = debut.lstrip()
+    return (" " if total[-1:].isalnum() and d[:1].isalnum() else "") + d if total[-1:] != "\n" else d
 def flux_ia(messages, modele=None, effort="moyen", longue=False, uid=None):
     fournisseur, cle = fournisseur_pour(uid)
-    return flux_claude(messages, modele, effort, longue, cle=cle) if fournisseur == "Anthropic" else flux_openai(messages, cle=cle, fournisseur=fournisseur)
+    def ouvrir(M, etat): return flux_claude(M, modele, effort, longue, cle=cle, etat=etat) if fournisseur == "Anthropic" else flux_openai(M, cle=cle, fournisseur=fournisseur, longue=longue, etat=etat)
+    total = ""; M = messages
+    for tour in range(3 if longue else 1):          # au plus deux reprises : un devoir entier tient toujours
+        etat = {}; tampon = "" if tour else None
+        for t in ouvrir(M, etat):
+            if tampon is not None:
+                tampon += t
+                if len(tampon) < 320: continue
+                t = _raccord(total, tampon); tampon = None
+            if t: total += t; yield t
+        if tampon:
+            t = _raccord(total, tampon)
+            if t: total += t; yield t
+        if not etat.get("coupe") or not total.strip(): return
+        M = messages + [{"role": "assistant", "content": total.rstrip()}, {"role": "user", "content": SUITE_IA}]
 
 def zone_sure(t):
     """Jusqu'où on peut déjà afficher le texte : on retient les lignes système NOTION: et SOURCES:."""
@@ -1557,6 +2406,11 @@ def profil_prof(u, c):
     if r: niveau = r[3]; prof["classe"] = contexte_classe(r[0])
     return niveau, prof
 
+MATIERES_CITEES = [("Mathématiques", r"\bmaths?\b|mathematiques?"), ("Physique-Chimie", r"\bphysique|\bchimie|\bpc\b"),
+    ("SVT", r"\bsvt\b|\bbiologie|sciences? de la vie"), ("Histoire-Géographie", r"\bhistoire|\bgeographie"),
+    ("Français", r"(?<!en )(?<!in )\bfrancais\b|\bgrammaire|\bconjugaison|\borthographe"), ("Anglais", r"\banglais"),
+    ("Philosophie", r"\bphilo(?:sophie)?\b"), ("EDHC", r"\bedhc\b"), ("Espagnol", r"\bespagnol"), ("Allemand", r"\ballemand")]
+
 def preparer(corps, uid=None, etudes="", profil=None):
     mode = corps.get("mode") if corps.get("mode") in MODES else "comprendre"
     prof = bool(profil and profil.get("role") == "enseignant")
@@ -1566,9 +2420,17 @@ def preparer(corps, uid=None, etudes="", profil=None):
     hist = [{"role": m["role"], "content": str(m["content"])[:lim]} for m in (corps.get("messages") if isinstance(corps.get("messages"), list) else []) if isinstance(m, dict) and m.get("role") in ("user", "assistant") and m.get("content")][-10:]
     if not hist or hist[-1]["role"] != "user":
         return 400, {"error": "Message vide."}
+    # Une copie ou un sujet collé en entier (jusqu'à 5 pages) n'est plus coupé au milieu.
+    _der = next((str(m["content"]) for m in reversed(corps["messages"]) if isinstance(m, dict) and m.get("role") == "user" and m.get("content")), "")
+    if mode in ("comprendre", "entrainer", "examen", "exercices", "corriger", "dissertation", "agent") and len(_der) > lim: hist[-1]["content"] = _der[:16000]
+    # Le devoir envoyé juste avant (« corrige-le », « et la conclusion ? ») reste entier lui aussi.
+    _U = [i for i, m in enumerate(hist[:-1]) if m["role"] == "user" and len(m["content"]) >= lim]
+    if _U and mode in ("comprendre", "entrainer", "examen", "corriger", "dissertation"):
+        _plein = [str(m["content"]) for m in corps["messages"] if isinstance(m, dict) and m.get("role") == "user" and str(m.get("content")).startswith(hist[_U[-1]]["content"])]
+        if _plein: hist[_U[-1]]["content"] = _plein[-1][:16000]
     # Corrige les fautes de frappe/dictée du dernier message de l'élève : ça sert à la fois à la recherche
     # dans le corpus (calculée plus bas à partir de hist) et à ce que l'IA reçoit pour répondre.
-    if corps.get("canal") != "whatsapp" and isinstance(hist[-1].get("content"), str):
+    if corps.get("canal") != "whatsapp" and isinstance(hist[-1].get("content"), str) and len(hist[-1]["content"]) < 600 and not veut_redaction(hist[-1]["content"], mode):   # les mots d'un sujet ne changent jamais
         hist[-1]["content"] = corriger_dictee(hist[-1]["content"])
     if not CLE:
         _fichier = {"Anthropic": "cle-anthropic.txt", "DeepSeek": "cle-deepseek.txt"}.get(FOURNISSEUR, "cle-openai.txt")
@@ -1577,6 +2439,12 @@ def preparer(corps, uid=None, etudes="", profil=None):
     if any(not str(x).startswith("data:image/") or len(str(x)) > 4500000 for x in images) or sum(len(str(x)) for x in images) > 5500000:
         return 413, {"error": "Photo trop lourde ou invalide. Reprends-la en plus petit."}
     matiere = str(corps.get("matiere", ""))[:40]
+    # Matière « Toutes les matières » : si l'élève cite une seule discipline dans sa dernière question
+    # (« situation complexe en mathématiques »), on cherche dans cette discipline, pas dans n'importe laquelle.
+    if not matiere or "toutes" in fold(matiere):
+        _dq = fold(hist[-1]["content"]) if isinstance(hist[-1].get("content"), str) else ""
+        _trouve = [m for m, rx in MATIERES_CITEES if re.search(rx, _dq)]
+        if len(_trouve) == 1: matiere = _trouve[0]
     # Niveau cherché : celui que l'élève a choisi pour cette conversation, sinon celui qu'il cite dans sa question,
     # sinon le sien. On garde son vrai niveau de côté pour pouvoir le prévenir si c'est hors de son programme.
     niveau_eleve = etudes
@@ -1633,7 +2501,21 @@ def preparer(corps, uid=None, etudes="", profil=None):
     if not cat and mode in ("agent", "comprendre", "entrainer", "quiz", "examen", "cours", "fiche", "exercices", "plan", "sujet", "parent"):
         _sv = chercher_savoirs(recherche, niveau, matiere)
         if _sv: extraits = _sv + extraits
-    ctx = "\n\n".join("[Extrait %d – %s – %s – leçon : %s]\n%s" % (n + 1, d["niveau"], d["discipline"], d["lecon"], d["texte"][:3500]) for n, d in enumerate(extraits)) or "(aucun extrait trouvé)"
+    extraits = [d for d in extraits if d.get("type") != "modele_bac"]
+    if mode in ("agent", "comprendre", "entrainer", "examen", "cours", "fiche", "exercices", "sujet"):
+        _mb = modeles_bac(recherche, niveau, matiere, mode)
+        if _mb: extraits = _mb + [d for d in extraits if d not in _mb]
+    _vise = exercice_bac_vise(hist, niveau, matiere) if mode in ("agent", "comprendre", "entrainer", "examen", "exercices", "fiche", "prof") else []
+    _cours_exo = exercice_en_cours(corps.get("messages")) if (not _vise and corps.get("canal") != "whatsapp" and mode in ("comprendre", "entrainer", "examen", "exercices", "corriger")) else []
+    _vise = [_avec_corrige(d) for d in _vise] or _cours_exo
+    if _vise: extraits = _vise + [d for d in extraits if d.get("id") not in {x["id"] for x in _vise}][:4]
+    elif mode in ("exercices", "examen", "entrainer") and niveau == "Terminale" and serie_defaut != "A":
+        # fiche d'exercices sur une leçon : on part des vrais exercices du BAC, avec leur corrigé
+        _th = themes_bac(fold(dernier_q(hist)), next((x for x in _NOMS_BAC.values() if fold(x) == fold(matiere)), ""))
+        if _th:
+            _vr = [_avec_corrige(_REF_BAC[r]) for r in _choisir_bac([[_ref(_th[0][0], c) for c in _th[0][1]]], set(), 2)]
+            extraits = _vr + [d for d in extraits if d.get("id") not in {x["id"] for x in _vr}]
+    ctx = "\n\n".join("[Extrait %d – %s – %s – leçon : %s]\n%s" % (n + 1, d["niveau"], d["discipline"], d["lecon"], d["texte"][:16000 if d.get("_c") else 9000 if d.get("type") in ("sujet_bac", "modele_bac") else 3500]) for n, d in enumerate(extraits)) or "(aucun extrait trouvé)"
     # Si l'élève n'a pas demandé un autre niveau et que rien n'a été trouvé dans le sien, on le prévient au lieu de refuser.
     hors = ""
     if not prof and niveau_eleve and niveau == niveau_eleve and extraits:
@@ -1665,6 +2547,7 @@ def preparer(corps, uid=None, etudes="", profil=None):
     if mode == "examen" or any(d.get("type") == "sujet_corrige" for d in extraits): sys_msg += REGLE_CORRIGES
     if mode == "dissertation" or re.search(r"dissertation|commentaire compose|resume de texte|resume du texte|resumer", fold(recherche)): sys_msg += REGLE_METHODE_FR
     if any(d.get("type") == "sujet" for d in extraits): sys_msg += REGLE_SUJETS
+    if any(d.get("type") in ("sujet_bac", "modele_bac") for d in extraits): sys_msg += REGLE_BAC_VRAI
     if cat: sys_msg += cat["regle"]
     dernier = hist[-1]["content"] if hist and isinstance(hist[-1].get("content"), str) else ""
     if not cat and (mode in ("examen", "sujet") or (mode in ("comprendre", "entrainer", "quiz") and re.search(r"sujet|examen blanc|composition|devoir", dernier, re.I))): sys_msg += REGLE_SUJET_OFFICIEL
@@ -1675,7 +2558,7 @@ def preparer(corps, uid=None, etudes="", profil=None):
     if mode in ("plan", "cours", "sujet", "progression", "examen"):
         deja, lecons = set(), []
         for d in DOCS:
-            if d["type"] in ("sujet", "fiche_lecon", "complement"): continue
+            if d["type"] in ("sujet", "sujet_corrige", "sujet_bac", "modele_bac", "fiche_lecon", "complement"): continue
             if niveau and d["niveau"] != niveau: continue
             if matiere and "toutes" not in fold(matiere) and fold(matiere).split("-")[0][:4] not in fold(d["matiere"]): continue
             k = (d["matiere"], d["lecon"])
@@ -1683,20 +2566,39 @@ def preparer(corps, uid=None, etudes="", profil=None):
         sys_msg += "\n\nDate du jour : " + time.strftime("%d/%m/%Y") + ".\n\nLEÇONS DU PROGRAMME (%s) :\n" % (niveau or "tous niveaux") + "\n".join(sorted(lecons, key=lambda l: (l.split(" : ")[0], int((re.search(r"Le[cç]on\s*(\d+)", l) or [0, 999])[1]) if re.search(r"Le[cç]on\s*(\d+)", l) else 999, l))[:150])
     figures = []
     fiche_cours = mode == "cours"
-    _mat_schema = _mat_ref.startswith("svt") or _mat_ref.startswith("physique") or "chimie" in _mat_ref
+    # Quand l'élève a laissé « Toutes les matières » (ou rien), on reconnaît la SVT / la Physique-Chimie à sa demande
+    # (« compose-moi un sujet de SVT ») ou, à défaut, au premier extrait trouvé : sinon aucun schéma n'était joint.
+    _mat_fig = _mat_ref
+    if not (matiere and "toutes" not in fold(matiere)):
+        _qf = fold(" ".join(m["content"] for m in hist[-3:] if m["role"] == "user" and isinstance(m.get("content"), str)))
+        if re.search(r"\bsvt\b|sciences? de la vie|biologie|geologie|genetique|heredit", _qf): _mat_fig = "svt"
+        elif re.search(r"physique|chimie|\bpc\b", _qf): _mat_fig = "physique"
+        elif extraits:
+            _m0 = fold(extraits[0].get("matiere", ""))
+            if _m0.startswith("svt") or _m0.startswith("physique") or "chimie" in _m0: _mat_fig = _m0
+    _mat_schema = _mat_fig.startswith("svt") or _mat_fig.startswith("physique") or "chimie" in _mat_fig
+    _mat_img = _mat_fig if (_mat_schema and _mat_fig != _mat_ref) else matiere
     # SVT/Physique-Chimie : les schémas/graphiques font partie intégrante de la matière (notion explicite de Marcel) :
     # on les insère automatiquement dans les exercices, l'entraînement et les examens blancs, sans attendre que l'élève les demande.
     auto_fig = _mat_schema and mode in ("comprendre", "entrainer", "exercices", "examen")
     fiche_exercices = mode == "exercices"
     sujet_fig = bool(IMGS) and corps.get("canal") != "whatsapp" and (mode in ("sujet", "examen") or (mode in ("comprendre", "entrainer", "quiz") and re.search(r"sujet|examen blanc|composition|devoir|évaluation|evaluation", dernier, re.I)))
     if IMGS and corps.get("canal") != "whatsapp" and (fiche_cours or (mode not in ("plan", "quiz", "fiche", "expose") + PROF_MODES and (veut_images(hist) or auto_fig))):
-        figures = chercher_images(recherche, extraits, niveau, matiere, 6 if (fiche_cours or fiche_exercices) else 4)
+        _exam_fig = mode == "examen" and auto_fig
+        # Examen blanc SVT/PC : la demande (« compose-moi un sujet de SVT ») ne dit rien du contenu ; les schémas sont donc cherchés
+        # d'après les extraits dont le sujet va s'inspirer (titres + début des textes), et seulement dans le niveau de l'examen.
+        _rech_fig = recherche + (" " + " ".join(d.get("lecon", "") + " " + d.get("texte", "")[:600] for d in extraits[:6]) if _exam_fig else "")
+        _fv = [IMG_PAR_ID[int(x)] for x in re.findall(r"\[\[PHOTO (\d+)\|", _vise[0]["texte"]) if int(x) in IMG_PAR_ID][:4] if len(_vise) == 1 else []
+        figures = _fv or chercher_images(_rech_fig, extraits, niveau, _mat_img, (8 if _exam_fig else 6) if (fiche_cours or fiche_exercices or _exam_fig) else 4, niveau_strict=_exam_fig)
         if figures and fiche_cours:
             sys_msg += "\n\nFIGURES DU COURS DISPONIBLES POUR LA FICHE (schémas, figures géométriques, cartes, tableaux tirés des vrais cours) :\n" + "\n".join(
                 "F%d – %s – %s (%s) : %s" % (k + 1, f["legende"] or f["lecon"] or f["matiere"], f["matiere"], f["niveau"], f["contexte"][:160]) for k, f in enumerate(figures)) + "\nLes figures sont jointes en images à la demande : regarde-les. Dans la fiche, place jusqu'à 4 figures qui correspondent VRAIMENT à la leçon demandée (même notion, même niveau), chacune avec [[IMG:F1]] (avec le bon numéro) seul sur sa ligne, à l'endroit exact où elle sert (par exemple sous la définition d'un angle, dans la trace écrite ou dans l'activité), suivie d'une légende d'une ligne. Ne place pas une figure qui ne correspond pas : mieux vaut aucune figure qu'une figure hors sujet. N'écris jamais F1, F2 dans le texte lui-même. Ne commente jamais ton choix de figures, ni celles que tu écartes, ni leur nombre : la fiche commence directement par son titre."
         elif figures and fiche_exercices:
             sys_msg += "\n\nFIGURES DU COURS DISPONIBLES POUR LA FICHE D'EXERCICES (schémas, graphiques, tableaux tirés des vrais cours) :\n" + "\n".join(
                 "F%d – %s – %s (%s) : %s" % (k + 1, f["legende"] or f["lecon"] or f["matiere"], f["matiere"], f["niveau"], f["contexte"][:160]) for k, f in enumerate(figures)) + "\nLes figures sont jointes en images à la demande : regarde-les. Pour CHAQUE exercice (ou question) qui porte vraiment sur une notion illustrée par l'une de ces figures (même organe, même notion, même expérience), place-la avec [[IMG:F1]] (avec le bon numéro) seul sur sa ligne, juste après l'énoncé de la question concernée, avant les sous-questions qui s'appuient dessus (par exemple : identification de parties numérotées, lecture de courbe). Une même figure peut servir à plusieurs exercices si elle y correspond vraiment. Ne place pas une figure qui ne correspond pas : mieux vaut aucune figure qu'une figure hors sujet. N'écris jamais F1, F2 dans le texte de l'énoncé lui-même. Ne commente jamais ton choix de figures ni leur nombre."
+        elif figures and mode == "examen" and auto_fig:
+            sys_msg += "\n\nFIGURES DES COURS DISPONIBLES POUR LE SUJET (schémas, graphiques, pedigrees, tableaux tirés des vrais cours) :\n" + "\n".join(
+                "F%d – %s – %s (%s) : %s" % (k + 1, f["legende"] or f["lecon"] or f["matiere"], f["matiere"], f["niveau"], f["contexte"][:160]) for k, f in enumerate(figures)) + "\nLes figures sont jointes en images à la demande : regarde-les. En SVT et en Physique-Chimie, un exercice s'appuie sur un DOCUMENT : quand le document d'un exercice que tu composes correspond vraiment à l'une de ces figures (même notion, même expérience, même type de schéma, de pedigree ou de courbe), place-la avec [[IMG:F1]] (avec le bon numéro) seul sur sa ligne, juste après l'énoncé du document, avant les questions, et appuie les questions sur ce que la figure montre réellement. N'écris JAMAIS une ligne du genre « (Document : … ) » pour décrire un document que tu n'as pas : si aucune figure ne correspond à un exercice, donne les données utiles en toutes lettres ou dans un tableau, sans document fantôme. Une même figure ne sert qu'une fois. N'écris jamais F1, F2 dans le texte, ne commente pas ton choix de figures."
         elif figures:
             sys_msg += "\n\nFIGURES DES COURS DISPONIBLES (l'élève semble demander une image, un schéma, une carte ou une courbe, ou la matière l'exige) :\n" + "\n".join(
                 "F%d – %s – %s (%s)%s" % (n + 1, f["legende"] or f["lecon"] or f["matiere"], f["matiere"], f["niveau"], (" : " + f["contexte"][:140]) if not f["legende"] else "") for n, f in enumerate(figures)) + "\nLes figures sont jointes en images au dernier message de l'élève : regarde-les. Ne mentionne JAMAIS à l'élève ces références (F1, F2…) ni le fait que tu as reçu une liste de figures : si aucune ne convient, n'en parle pas. Si une ou plusieurs de ces figures correspondent vraiment à ce que l'élève demande ou à un exercice/une question que tu poses ou corriges (schéma à décrire, à annoter, courbe à lire), écris [[IMG:F1]] (avec le bon numéro) seul sur une ligne à l'endroit où l'image doit apparaître, juste avant la question ou l'explication qui s'y rapporte, 4 figures au maximum. N'utilise que ces numéros. Si aucune ne convient, n'écris aucun marqueur et dis simplement, si l'élève a explicitement demandé une image, que tu n'as pas d'image du cours pour cela. Ne parle jamais de ces numéros F1, F2… à l'élève."
@@ -1711,15 +2613,22 @@ def preparer(corps, uid=None, etudes="", profil=None):
             sys_msg += "\n\nSCHÉMAS OFFICIELS DE SUJETS DU BEPC (SVT) À RÉUTILISER DANS LE SUJET :\n" + "\n".join("F%d – %s : %s" % (k + 1, f["legende"], f["contexte"][:150]) for k, f in enumerate(figures)) + "\nCes figures sont de vrais schémas de sujets officiels, jointes en images à la demande : regarde-les. Si le sujet que tu composes porte sur une notion qui correspond VRAIMENT à l'une d'elles (même organe, même notion), utilise-la au lieu d'en dessiner une : écris [[IMG:F1]] (avec le bon numéro) seul sur sa ligne dans l'énoncé, juste avant les questions qui s'y rapportent, suivi d'une légende neutre d'une ligne (par exemple « Document 1 » : ne donne pas dans la légende le nom de l'organe si l'élève doit le trouver). Appuie les questions sur les chiffres ou les lettres réellement visibles sur la figure (annoter, identifier le 3, le 5…) et n'invente jamais un numéro qui n'est pas sur la figure. Ne pose une question d'annotation que sur les numéros dont tu es SÛR de ce qu'ils désignent ; pour les parties ambiguës, ne demande rien. Le corrigé doit rester propre et net : pas de note, pas d'hésitation écrite dans le texte du corrigé. Dans le CORRIGÉ, ne nomme que ce que tu identifies avec certitude sur la figure ; sinon écris « à vérifier par le professeur ». 3 figures au maximum, une même figure peut servir dans plusieurs versions A/B/C. Si aucune ne correspond, n'en mets pas ; ne parle jamais de ces numéros F1, F2… ni de cette liste à l'utilisateur."
     if corps.get("canal") != "whatsapp" and mode != "parent" and not prof: sys_msg += bloc_memoire(uid, prof)
     if corps.get("canal") == "whatsapp": sys_msg += WA_FORMAT
+    _pages = pages_en_cours(corps, str(hist[-1]["content"]), bool(images)) if not _cours_exo and not _vise else None
+    _meth = "" if (prof or corps.get("canal") == "whatsapp" or _cours_exo or _vise) else regle_correction(corps, str(hist[-1]["content"]), " ".join(m["content"] for m in hist if m["role"] == "user" and isinstance(m.get("content"), str)), matiere, niveau, mode, bool(images), _pages)
+    if _meth: sys_msg += _meth
+    _redac = bool(_meth) and veut_redaction(str(hist[-1]["content"]), mode, bool(images))
     if images:
         hist[-1] = {"role": "user", "content": [{"type": "text", "text": hist[-1]["content"]}] + [{"type": "image_url", "image_url": {"url": x}} for x in images]}
+    if _pages:
+        d = hist[-1]["content"]
+        hist[-1] = {"role": "user", "content": (list(d) if isinstance(d, list) else [{"type": "text", "text": d}]) + blocs_pages(_pages)}
     if figures:
         d = hist[-1]["content"]
         blocs = list(d) if isinstance(d, list) else [{"type": "text", "text": d}]
         for n, f in enumerate(figures):
             blocs.append({"type": "text", "text": "Figure F%d du cours :" % (n + 1)}); blocs.append({"type": "image_url", "image_url": {"url": vignette(f)}})
         hist[-1] = {"role": "user", "content": blocs}
-    return None, {"question": dernier, "messages": [{"role": "system", "content": sys_msg}] + hist, "extraits": extraits, "figures": figures, "uid": uid, "jour": jour, "niveau": niveau, "matiere": matiere, "videos": (videos_pour(recherche, niveau, matiere) if mode in ("comprendre", "entrainer", "fiche", "examen") else []), "mode": mode, "effort": effort, "wa": corps.get("canal") == "whatsapp", "fig_inline": bool(sujet_fig and figures), "cls": cls_res}
+    return None, {"question": dernier, "messages": [{"role": "system", "content": sys_msg}] + hist, "extraits": extraits, "figures": figures, "uid": uid, "jour": jour, "niveau": niveau, "matiere": matiere, "videos": (videos_pour(recherche, niveau, matiere) if mode in ("comprendre", "entrainer", "fiche", "examen") else []), "mode": mode, "effort": effort, "redac": _redac, "long": bool(_meth and (_redac or mode in ("corriger", "dissertation", "examen") or len(str(dernier)) > 600 or images or re.search(r"corrig|correction|redige|traite", fold(str(dernier))))), "wa": corps.get("canal") == "whatsapp", "fig_inline": bool(sujet_fig and figures), "cls": cls_res, "bac_sug": (lambda r: suggestion_bac(corps, etudes, profil, r)) if not prof else None}
 
 RE_INTERNE = re.compile(r"[^.!?\n|]*\b(extraits?(?: de cours| du cours| du programme)? (?:fournis?|ci-dessus|disponibles?|que (?:tu|vous) m'a(?:s|vez) (?:donn|fourni)\w*)|programme fourni|(?:figures?|images?|documents?) (?:jointes?|fournies?|envoy\w+)|cours fournis?|(?:figures?|images?|documents?) que (?:tu|vous) (?:as|avez) (?:envoy|re[cç]u)\w*|je r[ée]ponds donc avec mes connaissances g[ée]n[ée]rales)\b[^.!?\n|]*[.!?]+[ \t]*", re.I)
 def epurer_interne(texte, ctx):
@@ -1751,6 +2660,7 @@ def _terminer(rep, ctx):
         rep = re.sub(r"\[\[\s*IMG\s*:\s*F?(\d+)\s*\]\]", _ph, rep)
         ids = []
     rep = re.sub(r"\[\[\s*IMG\s*:[^\]]*\]\][ \t]*", "", rep)
+    rep = re.sub(r"\[\[\s*PHOTO\s+(\d+)\s*\|[^\]\n]*\]\]", lambda m: m.group(0) if int(m.group(1)) in IMG_PAR_ID else "", rep)
     _mm = re.findall(r"\[\[\s*MAT\s*:\s*([^\]\n]+?)\s*\]\]", rep)
     rep = re.sub(r"[ \t]*\[\[\s*MAT\s*:[^\]\n]*(\]\]|$)", "", rep).rstrip()
     ctx["mat_sug"] = ""
@@ -1802,6 +2712,7 @@ def _terminer(rep, ctx):
             lec = lec[:1].upper() + lec[1:]
         k = (d["niveau"], fold(lec))
         if k not in vus: vus.add(k); sources.append({"niveau": d["niveau"], "lecon": lec[:90]})
+    if ctx.get("bac_sug") and not ctx.get("mat_sug"): rep += ctx["bac_sug"](rep)
     if ctx.get("mat_sug"): rep += "\n\n*💡 Cette question relève plutôt de la matière « %s ». Choisis « %s » en haut pour une réponse appuyée sur ton cours.*" % (ctx["mat_sug"], ctx["mat_sug"])
     return rep, sources[:4]
 
@@ -1843,6 +2754,31 @@ def _json_ia(t):
     if not m: return None
     try: return json.loads(m.group(0))
     except Exception: return None
+def _agent_devoir(ctx, uid, question, ec):
+    """Un sujet ou un devoir à rédiger : l'agent n'est pas limité à la leçon ; il rédige de A à Z, puis il relit."""
+    try:
+        ec({"etape": "1/2 · J'analyse le sujet et je rédige le devoir de A à Z…"})
+        brut, vu = "", 0
+        for t in flux_ia(ctx["messages"], modele_pour("agent", "moyen", uid=uid), "moyen", True, uid=uid):
+            brut += t; n = len(brut.split())
+            if n - vu >= 60: vu = n; ec({"etape": "1/2 · Je rédige le devoir : %d mots écrits…" % n})
+        ec({"etape": "2/2 · Je relis : consigne, plan, références, calculs…"})
+        m = re.search(r"\n*\s*SOURCES\s*:\s*([^\n]*)\s*$", brut, re.I)
+        corps2, src = (brut[:m.start()].rstrip(), "\nSOURCES: " + m.group(1)) if m else (brut.rstrip(), "\nSOURCES: aucun")
+        try:
+            a = appeler_ia([{"role": "system", "content": "Tu relis le devoir rédigé par un assistant scolaire. Cherche seulement les ERREURS CERTAINES : consigne non respectée, citation ou œuvre attribuée au mauvais auteur, date ou calcul faux, faute de langue. Réponds UNIQUEMENT par un objet JSON : {\"corrections\": [{\"avant\": \"passage recopié exactement du devoir, 3 à 40 mots\", \"apres\": \"le même passage corrigé\"}]}, 8 corrections au plus. Si tout est juste, réponds {\"corrections\": []}."},
+                            {"role": "user", "content": "SUJET :\n" + question[:4000] + "\n\nDEVOIR :\n" + corps2}], modele_pour("agent", "moyen", uid=uid), "moyen", False, uid=uid)
+            for c in ((_json_ia(a) or {}).get("corrections") or [])[:8]:
+                av, ap = str(c.get("avant") or ""), str(c.get("apres") or "")
+                if len(av) >= 8 and ap and corps2.count(av) == 1: corps2 = corps2.replace(av, ap)
+        except Exception: pass
+        texte, sources = terminer(corps2 + src, ctx)
+        out = {"reply": texte, "sources": sources, "images": ctx.get("images", []), "videos": ctx.get("videos", []), "matiere_suggeree": ctx.get("mat_sug", "")}
+        s_ = debiter_credits(uid, "agent")
+        if s_ is not None: out["credits"] = s_
+        return 200, out
+    except urllib.error.HTTPError as e: return erreur_http(e)
+    except Exception: return 502, {"error": "Tu n'as pas de connexion. Vérifie ta connexion internet, puis réessaie."}
 def agent_ultime(corps, uid, etudes, profil, ecrire=None):
     """Agent en 3 étapes : (1) il retrouve et analyse la leçon, (2) il rédige uniquement à partir de la leçon, (3) il relit et corrige."""
     ec = ecrire or (lambda o: None)
@@ -1855,6 +2791,7 @@ def agent_ultime(corps, uid, etudes, profil, ecrire=None):
     code, ctx = preparer(corps, uid, etudes, profil)
     if code: return code, ctx
     ext = ctx["extraits"]; question = ctx.get("question", "")
+    if ctx.get("redac"): return _agent_devoir(ctx, uid, question, ec)
     try:
         ec({"etape": "1/3 · Je cherche et j'étudie ta leçon…"})
         bloc = "\n\n".join("[Extrait %d – %s – leçon : %s]\n%s" % (n + 1, d["niveau"], d["lecon"], d["texte"][:2500]) for n, d in enumerate(ext))
@@ -1895,10 +2832,13 @@ def repondre(corps, uid=None, etudes="", profil=None):
     if corps.get("mode") == "agent": return agent_ultime(corps, uid, etudes, profil)
     err = verifier_credits(uid, corps.get("mode"))
     if err: return err
+    _direct = examen_bac(corps, etudes, profil) or proposer_bac(corps, etudes, profil) or sujet_bac_direct(corps, etudes, profil)
+    if _direct:
+        compter_direct(uid, corps); return 200, {"reply": _direct, "sources": [], "images": [], "videos": [], "matiere_suggeree": ""}
     code, ctx = preparer(corps, uid, etudes, profil)
     if code: return code, ctx
     try:
-        rep = appeler_ia(ctx["messages"], modele_pour(ctx["mode"], ctx["effort"], uid=uid), ctx["effort"], ctx["mode"] in LONGS, uid=uid)
+        rep = appeler_ia(ctx["messages"], modele_ctx(ctx, uid), ctx["effort"], ctx["mode"] in LONGS or ctx.get("long"), uid=uid)
         texte, sources = terminer(rep, ctx)
         out = {"reply": texte, "sources": sources, "images": ctx.get("images", []), "videos": ctx.get("videos", []), "matiere_suggeree": ctx.get("mat_sug", "")}
         if texte and not str(texte).startswith("Je ne peux pas t'aider"):
@@ -2745,13 +3685,40 @@ def _codes_admin_actuels():
     db = _code_admin_db()
     return [db] if len(db) >= 8 else []
 
+ADMIN_JETONS = {}       # jeton temporaire -> (fin de validité, adresse IP). Vidé à chaque redémarrage du serveur.
+ADMIN_JETON_DUREE = 2 * 3600       # 2 heures
+
+def admin_jeton_nouveau(ip):
+    """Donne un jeton temporaire après une entrée réussie du code : il ouvre les autres pages d'administration
+    sans retaper le code, et le vrai code n'est jamais gardé dans le navigateur."""
+    import secrets
+    maintenant = time.time()
+    for k, v in list(ADMIN_JETONS.items()):
+        if v[0] < maintenant: ADMIN_JETONS.pop(k, None)
+    if len(ADMIN_JETONS) > 50: ADMIN_JETONS.clear()
+    j = secrets.token_urlsafe(32)
+    ADMIN_JETONS[j] = (maintenant + ADMIN_JETON_DUREE, str(ip)[:60])
+    return j
+
+def admin_jeton_valide(valeur, ip):
+    """Un jeton n'est accepté que s'il n'est pas expiré ET qu'il vient de la même adresse IP qu'à l'ouverture."""
+    import hmac
+    if not valeur or len(valeur) < 20: return False
+    maintenant = time.time(); bon = False
+    for j, (fin, ipj) in list(ADMIN_JETONS.items()):
+        if fin < maintenant: ADMIN_JETONS.pop(j, None); continue
+        if hmac.compare_digest(str(valeur), j) and ipj == str(ip)[:60]: bon = True
+    return bon
+
 def admin_auth(c, ip):
-    """Vérifie le code administrateur. Seuls les codes FAUX comptent pour le blocage (8 par adresse et 30 au total, par 15 minutes)."""
+    """Vérifie le code administrateur, ou le jeton temporaire donné après une entrée réussie du code.
+    Seuls les codes FAUX comptent pour le blocage (8 par adresse et 30 au total, par 15 minutes)."""
     import hmac
     codes = _codes_admin_actuels()
     if not codes: return 403, {"error": "Tableau de bord pas encore configuré.", "pas_configure": True}
     for k, mx in ((str(ip)[:60], 8), ("*", 30)):
         if compte_echecs("admin-echec|" + k, 900) >= mx: return 429, {"error": "Trop d'essais. Réessaie dans 15 minutes."}
+    if admin_jeton_valide(str(c.get("code", "")), ip): return None
     fourni, bon = str(c.get("code", "")).encode(), False
     for _cd in codes:  # on les compare tous (pas d'arrêt au premier) pour ne rien laisser deviner par le temps de réponse
         if hmac.compare_digest(fourni, _cd.encode()): bon = True
@@ -3107,8 +4074,22 @@ def changer_pin(u, c, ip):
     if not PIN_RE.fullmatch(nv): return 400, {"error": "Le nouveau code doit avoir 4 à 6 chiffres."}
     if not u[9] or not verif_pin(str(c.get("ancien", "")).strip(), u[9]): return 403, {"error": "Ancien code incorrect."}
     sql("update users set pin=?, pin_essais=0 where id=?", (hpin(nv), u[0])); return 200, {"ok": True}
-MANIFEST = {"name": "Jetson AI", "short_name": "Jetson AI", "start_url": "/", "display": "standalone", "background_color": "#0c3422", "theme_color": "#0c3422", "lang": "fr",
-            "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+MANIFEST = {"id": "/", "name": "Jetson AI – assistant scolaire", "short_name": "Jetson AI", "start_url": "/", "scope": "/",
+            "display": "standalone", "orientation": "portrait", "background_color": "#0c3422", "theme_color": "#0c3422",
+            "lang": "fr", "dir": "ltr", "categories": ["education"],
+            "description": "L'assistant scolaire des élèves de la 6e à la Terminale en Côte d'Ivoire : cours, exercices, examens blancs et suivi des parents.",
+            "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                      {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                      {"src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+                      {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+# Lien entre le site et l'application Android du Play Store : sans ce fichier, l'application s'ouvre avec la barre
+# d'adresse du navigateur en haut. L'empreinte est donnée par l'outil qui fabrique l'application ; elle se met dans
+# la variable d'environnement ANDROID_FINGERPRINT (et ANDROID_PACKAGE pour le nom du paquet).
+ANDROID_PACKAGE = os.environ.get("ANDROID_PACKAGE", "ci.yedson.jetsonai")
+ANDROID_FINGERPRINT = os.environ.get("ANDROID_FINGERPRINT", "").strip()
+ASSETLINKS = json.dumps([{"relation": ["delegate_permission/common.handle_all_urls"],
+                          "target": {"namespace": "android_app", "package_name": ANDROID_PACKAGE,
+                                     "sha256_cert_fingerprints": [f for f in [ANDROID_FINGERPRINT] if f]}}]).encode("utf-8")
 # ---------- Notifications push (Web Push : chiffrement RFC 8291 + signature VAPID) ----------
 # Besoin : la bibliothèque « cryptography » (déjà dans requirements.txt). Si elle manque, les notifications sont simplement désactivées.
 DB.executescript("""create table if not exists push_abos(endpoint text primary key, uid integer, p256dh text, auth text, cree real);
@@ -3418,7 +4399,10 @@ PAGE_404_HTML = page_statique("Page introuvable", """
 <p>La page que tu cherches n'existe pas ou a été déplacée.</p>
 """).encode("utf-8")
 
-ROBOTS_TXT = ("User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nSitemap: " + SITE_URL + "/sitemap.xml\n").encode("utf-8")
+# On n'annonce plus l'adresse de l'administration ici : robots.txt est public et c'est le premier fichier que lisent
+# les scanners. Les pages d'administration portent elles-mêmes une balise noindex, ce qui les tient hors de Google
+# sans révéler leur existence.
+ROBOTS_TXT = ("User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: " + SITE_URL + "/sitemap.xml\n").encode("utf-8")
 
 SITEMAP_XML = ("""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -3450,7 +4434,8 @@ class H(BaseHTTPRequestHandler):
         import gzip
         k = f.stat().st_mtime_ns
         if PAGE_CACHE.get("k") != k:
-            b = f.read_bytes(); PAGE_CACHE.update(k=k, raw=b, gz=gzip.compress(b, 6), etag='"%x"' % (hash(b) & 0xffffffffffff))
+            b = f.read_bytes().replace(b"__SITE_URL__", SITE_URL.encode("utf8"))   # adresse complète du site, pour Google et pour les partages WhatsApp/Facebook
+            PAGE_CACHE.update(k=k, raw=b, gz=gzip.compress(b, 6), etag='"%x"' % (hash(b) & 0xffffffffffff))
         if self.headers.get("If-None-Match") == PAGE_CACHE["etag"]:
             self.send_response(304); self.send_header("ETag", PAGE_CACHE["etag"]); self.send_header("Cache-Control", "no-cache"); self.end_headers(); return
         gz = "gzip" in (self.headers.get("Accept-Encoding") or "")
@@ -3516,6 +4501,10 @@ class H(BaseHTTPRequestHandler):
         err = verifier_credits(u[0], c.get("mode"))
         if err: return self.envoyer(*err)
         niv, prof = self.contexte_u(c, u)
+        _direct = examen_bac(c, niv, prof) or proposer_bac(c, niv, prof) or sujet_bac_direct(c, niv, prof)
+        if _direct:   # vrai sujet du BAC : donné tel quel, tout de suite, sans IA et sans crédit
+            compter_direct(u[0], c)
+            return self.envoyer(200, (json.dumps({"fin": True, "texte": _direct, "sources": [], "images": [], "videos": [], "matiere_suggeree": ""}, ensure_ascii=False) + "\n").encode("utf8"), "application/x-ndjson; charset=utf-8")
         code, ctx = preparer(c, u[0], niv, prof)
         if code: return self.envoyer(code, ctx)
         self.send_response(200)
@@ -3527,7 +4516,7 @@ class H(BaseHTTPRequestHandler):
         t_dbg = time.time()
         net = lambda t: re.sub(r"\[\[\s*IMG\s*:[^\]]*\]\]", "", t)
         try:
-            for morceau in flux_ia(ctx["messages"], modele_pour(ctx["mode"], ctx["effort"], uid=u[0]), ctx["effort"], ctx["mode"] in LONGS, uid=u[0]):
+            for morceau in flux_ia(ctx["messages"], modele_ctx(ctx, u[0]), ctx["effort"], ctx["mode"] in LONGS or ctx.get("long"), uid=u[0]):
                 brut += morceau
                 if os.environ.get("JETSON_DEBUG_USAGE") and len(brut) < 400: print("CHUNK %.1f %r" % (time.time() - t_dbg, morceau[:40]), flush=True)
                 sure = zone_sure(brut)
@@ -3559,7 +4548,8 @@ class H(BaseHTTPRequestHandler):
 
     GATE_EXEMPT = {"/health", "/api/acces", "/whatsapp", "/api/sms", "/manifest.webmanifest", "/sw.js",
                    "/logo-anime-texte.svg", "/logo-anime-splash.svg", "/logo-anime.svg",
-                   "/icon-192.png", "/icon-512.png", ADMIN_PATH}
+                   "/icon-192.png", "/icon-512.png", "/icon-maskable-192.png", "/icon-maskable-512.png",
+                   "/.well-known/assetlinks.json", ADMIN_PATH}
 
     def _passe_la_barriere(self, p):
         """Avant le lancement officiel, seuls le tableau de bord admin et quelques fichiers techniques
@@ -3631,7 +4621,7 @@ class H(BaseHTTPRequestHandler):
             f = ICI / "images" / re.sub(r"[^A-Za-z0-9_.-]", "", im["fichier"]) if im else None
             if not f or not f.exists(): return self.envoyer(404, {"error": "introuvable"})
             b = f.read_bytes()
-            self.send_response(200); self.send_header("Content-Type", "image/jpeg"); self.send_header("Content-Length", str(len(b)))
+            self.send_response(200); self.send_header("Content-Type", "image/webp" if f.suffix == ".webp" else "image/jpeg"); self.send_header("Content-Length", str(len(b)))
             self.send_header("X-Content-Type-Options", "nosniff"); self.send_header("Cache-Control", "private, max-age=86400"); self.end_headers(); self.wfile.write(b)
         elif p == "/api/devoirs":
             u = self.session()
@@ -3677,11 +4667,12 @@ class H(BaseHTTPRequestHandler):
                 self.envoyer(200, {"notion": r[1], "contenu": r[2]})
         elif p == ADMIN_PATH and (ICI / "admin.html").exists(): self.envoyer(200, (ICI / "admin.html").read_bytes(), "text/html; charset=utf-8")
         elif p == "/manifest.webmanifest": self.envoyer(200, json.dumps(MANIFEST).encode(), "application/manifest+json")
+        elif p == "/.well-known/assetlinks.json": self.envoyer(200, ASSETLINKS, "application/json")
         elif p == "/sw.js": self.envoyer(200, SW.encode(), "application/javascript; charset=utf-8")
         elif p == "/logo-anime-texte.svg" and (ICI / "logo-anime-texte.svg").exists(): self.envoyer(200, (ICI / "logo-anime-texte.svg").read_bytes(), "image/svg+xml")
         elif p == "/logo-anime-splash.svg" and (ICI / "logo-anime-splash.svg").exists(): self.envoyer(200, (ICI / "logo-anime-splash.svg").read_bytes(), "image/svg+xml")
         elif p == "/logo-anime.svg" and (ICI / "logo-anime.svg").exists(): self.envoyer(200, (ICI / "logo-anime.svg").read_bytes(), "image/svg+xml")
-        elif p in ("/icon-192.png", "/icon-512.png") and (ICI / p[1:]).exists(): self.envoyer(200, (ICI / p[1:]).read_bytes(), "image/png")
+        elif p in ("/icon-192.png", "/icon-512.png", "/icon-maskable-192.png", "/icon-maskable-512.png") and (ICI / p[1:]).exists(): self.envoyer(200, (ICI / p[1:]).read_bytes(), "image/png")
         elif p == "/api/videos":
             u = self.session()
             if not u: return self.envoyer(401, {"error": "non connecté"})
@@ -3898,6 +4889,9 @@ class H(BaseHTTPRequestHandler):
             if trop_de_tentatives(self.ip(), "telechargement", 6, 3600): return self.envoyer(429, {"error": "Trop de téléchargements. Réessaie plus tard."})
             _log_admin(self.ip(), "telechargement", "tout")
             self.envoyer(200, archive_complete(), "application/zip", entetes={"Content-Disposition": 'attachment; filename="Sauvegarde-Jetson-AI-%s.zip"' % time.strftime("%Y-%m-%d")})
+        elif p == "/api/admin/jeton":       # donne un jeton temporaire : les autres pages d'administration s'ouvrent sans retaper le code
+            _e = admin_auth(c, self.ip())
+            self.envoyer(*(_e if _e else (200, {"ok": True, "jeton": admin_jeton_nouveau(self.ip()), "minutes": ADMIN_JETON_DUREE // 60})))
         elif p == "/api/admin/stats": code, rep = stats_admin(c, self.ip()); self.envoyer(code, rep)
         elif p == "/api/admin/codes-prof": code, rep = codes_prof_admin(c, self.ip()); self.envoyer(code, rep)
         elif p == "/api/admin/reinit": code, rep = reinit_pin(c, self.ip()); self.envoyer(code, rep)
@@ -3953,6 +4947,33 @@ PAGE_CACHE = {}
 class _Serveur(ThreadingHTTPServer):
     request_queue_size = 128  # une salle entière peut se connecter d'un coup (la valeur de départ de Python est 5)
     daemon_threads = True
+ADMIN_AUTO = r"""<script>(function(){try{
+var a=document.querySelector('a[href="/admin"]');if(a)a.href='__ADMIN__';
+var t=null;try{t=sessionStorage.getItem('jad')}catch(e){}
+if(!t)return;
+var c=document.getElementById('c'),f=document.getElementById('f');if(!c||!f)return;
+c.value=t;
+if(f.requestSubmit)f.requestSubmit();else if(f.onsubmit)f.onsubmit(new Event('submit',{cancelable:true}));
+setTimeout(function(){if(document.body.contains(f)&&f.offsetParent!==null){try{sessionStorage.removeItem('jad')}catch(e){}c.value=''}},1800);
+}catch(e){}})()</script>"""
+
+def brancher_admin_pages():
+    """Les pages d'administration ajoutées (/admin-écoles, /admin-agent…) s'ouvrent avec le jeton de la page
+    principale : on tape son code une seule fois. Leur lien de retour suit aussi ADMIN_PATH."""
+    envoyer0 = H.envoyer
+    def envoyer(self, code, data, ctype="application/json; charset=utf-8", *a, **k):
+        try:
+            if (code == 200 and ctype.startswith("text/html") and self.command == "GET"
+                    and self.path.split("?")[0].startswith("/admin-") and isinstance(data, bytes) and b"</body>" in data):
+                if b'name="robots"' not in data and b"<head>" in data:   # hors de Google, sans l'annoncer dans robots.txt
+                    data = data.replace(b"<head>", b'<head><meta name="robots" content="noindex, nofollow">', 1)
+                i = data.rindex(b"</body>")
+                data = data[:i] + ADMIN_AUTO.replace("__ADMIN__", ADMIN_PATH).encode("utf8") + data[i:]
+        except Exception: pass
+        return envoyer0(self, code, data, ctype, *a, **k)
+    H.envoyer = envoyer
+brancher_admin_pages()
+
 import emploi_du_temps; emploi_du_temps.brancher(globals())
 if __name__ == "__main__":
     print("Jetson AI : %d images de cours disponibles." % N_I)

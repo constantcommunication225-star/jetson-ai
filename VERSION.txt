@@ -318,3 +318,90 @@ V53 — Schémas dans les examens blancs de SVT / Physique-Chimie, même avec «
 V54 — Inscription élève réparée : (1) le choix Public / Privé est rétabli, donc la liste des écoles apparaît après Région puis Ville ; (2) le champ Série, quand il est caché (élèves avant la 2nde), ne bloque plus le bouton Enregistrer. Fichier modifié : jetson-ai.html
 
 V55 — Espace visiteur : les suggestions de l’accueil tiennent compte du niveau choisi (Préscolaire et Primaire reçoivent des sujets simples, plus ceux du lycée). Fichier modifié : jetson-ai.html
+
+V56 — Matière citée dans la question : avec « Toutes les matières », si l’élève écrit une seule discipline (« situation complexe en mathématiques »), la recherche se fait dans cette discipline (avant : n’importe laquelle, ex. SVT ou Français). Fichier modifié : jetson_server.py
+
+V57 — Légendes des schémas de 1ère SVT : 125 images sans légende décrites une par une (séismes, plaques, sols, gamétogenèse, fécondation, synthèse des protéines, photosynthèse, digestion, réflexes) ; 1 image vide retirée. Fichier modifié : images.jsonl
+
+V58 — Modèle du BAC de mathématiques 2021 à 2026 (séries C/D) : les 36 exercices réels des sujets de série D (APC vrai/faux ou phrases incomplètes en tableau, QCM en tableau, approfondissement, renforcement, étude de fonction/problème, situation complexe) sont recopiés tels quels dans la base, avec la structure officielle en 6 exercices. Quand un élève de Terminale demande un exercice ou un sujet « type BAC », un APC, un QCM, une situation complexe ou un exercice d’approfondissement, l’IA reçoit les vrais exercices du type demandé et en imite style, consignes et tableaux. Fichiers modifiés : corpus.jsonl, jetson_server.py, VERSION.txt.
+
+V59 — Vrais sujets du BAC 2021 à 2026 : quand un élève demande un sujet (« sujet du BAC 2023 de SVT », « l’exercice 3 du BAC 2025 de physique-chimie », « corrigé du BAC 2025 de SVT »), Jetson AI donne le sujet officiel tout de suite, sans appeler l’IA et sans retirer de crédit. SVT, Physique-Chimie et Mathématiques série D : texte recopié avec 44 schémas à leur place. Autres matières et maths A1 : pages du sujet officiel. Corrigés officiels en pages quand ils existent. « Corrige l’exercice 2 du BAC 2023 de SVT » : l’IA reçoit l’énoncé exact et ses schémas. L’ancien texte illisible de ces sujets (187 extraits) est retiré. Affichage : listes numérotées qui ne repartent plus à 1, racines, accolades et symboles φ ↦ ℓ ⇌ ℝ corrigés, images qu’on touche pour agrandir. Cinq formules des sujets de maths de la V58 corrigées. Fichiers : corpus.jsonl, images.jsonl, sujets_bac.json (nouveau), jetson_server.py, jetson-ai.html, VERSION.txt, dossier images (517 nouvelles images bac_…).
+
+
+V60 - Jetson AI propose lui-même les vrais exercices du BAC (28/12/2026)
+- Terminale C et D : quand l'élève demande un exercice (« un exercice sur les suites », « entraîne-moi en maths », « exercice de SVT »), Jetson AI donne de lui-même un vrai exercice du BAC 2021 à 2026, avec ses schémas. Puis « correction » affiche la correction avec le barème, « un autre » donne un autre exercice. Réponse directe, sans crédit.
+- 83 corrections recopiées en texte (Mathématiques, SVT, Physique-Chimie). SVT 2023 : correction proposée par Jetson AI, car le corrigé officiel manque.
+- Quand l'élève envoie sa réponse, l'IA reçoit l'énoncé et la correction pour le corriger.
+- Après l'explication d'une leçon tombée au BAC, Jetson AI propose l'exercice. Suggestion « Donne-moi un vrai exercice du BAC en … » à l'accueil.
+Fichiers : corpus.jsonl, jetson_server.py, jetson-ai.html, VERSION.txt. (La V59 doit être installée avant.)
+
+
+V61 - Les vrais sujets du BAC dans « Réviser un examen » et « Examen blanc », avec les corrections (28/12/2026)
+- « Réviser un examen » (Terminale) : choix de la matière et de l'année, puis « Un vrai sujet du BAC, avec la correction » ou « Un seul exercice du BAC ». Toutes les matières de la série.
+- « Examen blanc » : donne un vrai sujet du BAC avec le chronomètre. SVT, Physique-Chimie, Espagnol et Allemand ajoutés. Corrigé : le choix BAC / BEPC n'était pas transmis à Jetson AI.
+- Boutons sous la réponse : Voir la correction, Un indice, Un autre exercice, Un autre sujet, Explique-moi cette correction.
+- « Comprendre » : quand l'élève écrit « j'ai compris », Jetson AI vérifie avec un vrai exercice du BAC sur la leçon.
+- Philosophie, Français, Histoire-Géographie, langues : l'IA reçoit les pages du sujet et du corrigé pour corriger la copie.
+- Corrigé (V60) : « Propose-moi un exercice… » ne donnait pas le vrai exercice. Longues formules qui sortaient de l'écran : elles se font glisser du doigt.
+Fichiers : corpus.jsonl, jetson_server.py, jetson-ai.html, VERSION.txt. (Remplace la V60 ; la V59 doit être installée avant.)
+
+
+V62 - Toutes les corrections du BAC en texte, plus de pages en photo (28/12/2026)
+- Philosophie, Français, Histoire-Géographie, Anglais, Espagnol, Allemand et Maths série A : les 26 corrigés sont recopiés en texte, avec le barème.
+- Maths, SVT, Physique-Chimie : la page scannée du corrigé est remplacée par un schéma ou une courbe redessinés au propre.
+- « correction du sujet 2 » : donne la correction d'un seul sujet au choix (philosophie, français).
+- L'IA reçoit le corrigé en texte au lieu de photos : corrections plus sûres et moins chères.
+- L'historique garde les longues corrections en entier.
+Fichiers : corpus.jsonl, images.jsonl, sujets_bac.json, jetson_server.py, jetson-ai.html, VERSION.txt, dossier images (26 images bac_corr_…). (Remplace la V61 ; la V59 doit être installée avant.)
+
+
+V63 - Jetson AI corrige n'importe quel sujet avec la méthode des corrigés officiels (28/12/2026)
+- La méthode et le barème des corrigés du BAC sont donnés à l'IA pour chaque type d'exercice : dissertation et commentaire de philosophie, dissertation littéraire, commentaire composé, résumé et production écrite, dissertation, commentaire de documents et situation d'évaluation d'histoire-géographie, anglais, espagnol, allemand, situation complexe de maths, SVT, physique-chimie, rédaction au collège.
+- L'IA reçoit aussi un vrai corrigé du même type comme modèle de présentation.
+- « Corriger ma copie » : toutes les matières ; la note suit le barème du type d'exercice.
+- Une longue copie n'est plus coupée (jusqu'à 16 000 caractères) et la réponse peut être plus longue.
+- Corrigé (V62) : « correction du sujet 3 » du BAC 2025 de français ne donnait que le début.
+Fichiers : jetson_server.py, jetson-ai.html, VERSION.txt. (La V62 doit être installée avant.)
+
+
+V64 - Onze nouvelles corrections du BAC, proposées par Jetson AI (28/12/2026)
+- Philosophie série A et séries C, D, E : BAC 2022, BAC 2023, BAC blanc régional 2026.
+- Français : BAC 2021, 2024, 2026. Histoire-Géographie : BAC 2022, 2026.
+- L'élève les obtient avec « correction » (ou « corrigé du BAC 2024 de français »), sans IA et sans crédit. En haut, il est écrit que la correction est proposée par Jetson AI et que le corrigé officiel n'est pas disponible.
+- Nouvelle figure : diagramme en bandes des touristes (Histoire-Géographie 2026).
+Fichiers : sujets_bac.json, images.jsonl, jetson_server.py, VERSION.txt, dossier images (1 image bac_corr_…). (La V63 doit être installée avant.)
+
+
+V65 - Jetson AI reconnaît le sujet et corrige avec son corrigé (28/12/2026)
+- Quand l'élève recopie ou colle un sujet du BAC 2021-2026 (Philosophie, Français, Histoire-Géographie), avec ou sans sa copie, Jetson AI le reconnaît tout seul et corrige avec la correction et le barème de CE sujet. Avant, il fallait d'abord afficher le sujet.
+- Valable pour les 11 nouvelles corrections de la V64 et pour les corrigés officiels déjà présents.
+Fichiers : sujets_bac.json, jetson_server.py, VERSION.txt. (Ce zip contient aussi les fichiers de la V64 ; la V63 doit être installée avant.)
+
+
+V66 - N'importe quel sujet rédigé de A à Z, pour tous les élèves (28/12/2026)
+- L'élève envoie un sujet, écrit ou en photo, même jamais donné au BAC : Jetson AI rédige le devoir en entier (introduction, développement, conclusion ou toutes les réponses) sur le modèle des corrigés, avec le barème. Philosophie, Français, Histoire-Géographie, langues, sciences ; rédaction au collège.
+- Pour tous, avec ou sans pack. Avec le pack Ultime : le modèle le plus puissant écrit, et l'Agent IA rédige lui aussi les devoirs (avant, il s'arrêtait si le sujet n'était pas dans une leçon) puis relit.
+- Une longue réponse coupée reprend toute seule là où elle s'est arrêtée.
+- Après une correction du BAC : bouton « Le devoir rédigé en entier ».
+- Corrigé : pour un devoir, l'IA pouvait refuser parce que le sujet n'était pas dans le cours.
+- Corrigé (important) : le modèle « deepseek-chat » n'existe plus chez DeepSeek depuis le 24/07/2026 ; Jetson AI utilise « deepseek-flash », qui lit aussi les photos.
+Fichiers : jetson_server.py, jetson-ai.html, VERSION.txt. (Ce zip contient aussi les fichiers des V64 et V65 ; la V63 doit être installée avant.)
+
+
+V67 - Les formules de chimie sont dessinées (28/12/2026)
+- Les formules semi-développées ne sont plus écrites sur une seule ligne avec C(=O) : Jetson AI dessine la molécule (réponses, tableaux, réactions, fiches, PDF et Word).
+
+V68 - Toute la physique-chimie revue : écritures et schémas (28/12/2026)
+- Chimie minérale : ions, couples, demi-équations, précipités, gaz, flèches avec conditions. L'indice et la charge sont l'un au-dessus de l'autre. Les formules écrites en texte simple (H2SO4, SO42-, Fe3+) sont mises en forme toutes seules.
+- Physique : flèches des vecteurs (elles étaient coupées), noyaux, coordonnées de vecteurs, systèmes d'équations, unités, résultat encadré. Plus de mots comme « downarrow » ou « boxed » dans les réponses.
+- 13 schémas exacts dessinés par l'application : circuit (série et dérivation), molécule cyclique (benzène, cyclohexane), atome, représentation de Lewis, plan incliné, pendule, ressort, lentille, dosage, pile, électrolyse, projectile, niveaux d'énergie.
+- Ces écritures passent aussi dans le PDF et le Word. Les fractions et les racines y sont corrigées (dans le Word, « 1/2 mv² » pouvait devenir « 12mv² »).
+Fichiers : jetson-ai.html, jetson_server.py, VERSION.txt. (Ce zip contient aussi les fichiers des V64 à V67 ; la V63 doit être installée avant.)
+
+
+V69 - Réunion des deux conversations : ajouts A47 à A50 (29/12/2026)
+- A47 : l'école est obligatoire à l'inscription de l'élève, aussi côté serveur.
+- A49 : emploi du temps d'étude de la 6e à la Terminale selon les coefficients officiels ; l'élève choisit sa classe, les matières sortent toutes seules. Mêmes coefficients pour les moyennes et les révisions.
+- A50 : 25 crédits offerts à l'inscription (enseignant 40) ; packs 500 F = 80, 1 000 F = 160, 2 000 F = 320, 3 000 F = 480, 5 000 F = 800, 10 000 F = 1 600 ; Agent IA dès 2 000 F (30, 30, 60 ou 90 jours). Des prix déjà enregistrés dans l'administration restent comme ils sont.
+- Écrans de paiement (élève et parent) : tous les packs à partir de 2 000 F sont marqués « Ultime », avec le bon nombre de jours.
+- Gardé : la fenêtre qui redemandait l'école après la connexion reste supprimée ; tout le contenu, les corrigés et les schémas des V60 à V68.

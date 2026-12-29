@@ -39,8 +39,7 @@ def matieres(u): return E.matieres_de(u) + ["Conduite"]
 def coefs(u, R=None):
     """Coefficients proposés pour la classe et la série, corrigés par l'élève."""
     n = E.niveau_de(u); K = {m: 1 for m in matieres(u)}
-    if n in ("6e", "5e", "4e", "3e"): K.update({m: k for m, k in COLLEGE.items() if m in K})
-    else: K.update({m: k for m, k in E.COEFS.get(E.serie_bac(u), {}).items() if m in K})
+    K.update({m: k for m, k in E.grille(n, E.serie_bac(u)).items() if m in K})      # A49 : coefficients officiels de la classe
     K.update({m: k for m, k in (R or reglages(u[0]))["coefs"].items() if m in K}); return K
 
 def calcul(u, annee, tri, R=None):

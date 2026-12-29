@@ -2,7 +2,7 @@
 """Jetson AI – ajout A32 : l'annuaire des écoles (région → ville → école).
 L'élève choisit son école dans une liste. L'administratrice voit les élèves de chaque école, valide les écoles nouvelles,
 importe des listes (CSV) et fusionne les doublons. Aucun appel à l'IA. La liste de départ (lycées publics, source DSPS 2021-2022) est dans ecoles_base.json."""
-import csv, io, json, re, time, unicodedata
+import os, csv, io, json, re, time, unicodedata
 from pathlib import Path
 E = None
 ICI = Path(__file__).resolve().parent
@@ -226,6 +226,11 @@ def imposer(g):
     """Après l'inscription d'un élève, son école (choisie dans le formulaire) est enregistrée tout de suite. Le formulaire ne s'envoie pas sans région, ville et école."""
     ins0 = g["inscrire"]
     def inscrire(c, ip):
+        d0 = c.get("data") if isinstance(c.get("data"), dict) else {}
+        if c.get("role") == "eleve" and not os.environ.get("EDT_ECOLE_LAX"):      # A47 : l'école se choisit À l'inscription, le serveur ne laisse plus passer sans
+            e0 = str(d0.get("ecole") or "").strip(); l0 = str(d0.get("ecole_libre") or "").strip()
+            if not e0 or (e0 == "__autre" and len(l0) < 3) or not str(d0.get("region") or "").strip() or not str(d0.get("ville") or "").strip():
+                return 400, {"error": "Choisis ton école : d'abord Public ou Privé, puis ta région, ta ville, et ton école."}
         r = ins0(c, ip)
         try:
             d = c.get("data") or {}

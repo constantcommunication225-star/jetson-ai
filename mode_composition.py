@@ -43,7 +43,7 @@ def refaire(u):
     if ch.get("sans") or not C or not cl or not ET: return
     M = list(dict.fromkeys(x["matiere"] for x in ET)); actifs = {x["jour"] for x in ET}
     if len(actifs) == 7: actifs.discard(6)      # il étudie déjà tous les jours : rien en plus le dimanche
-    K = E.COEFS.get(E.serie_bac(u), {}) if E.niveau_de(u).startswith(("2nde", "1ère", "Terminale")) else {}
+    K = E.grille(E.niveau_de(u), E.serie_bac(u))      # A49 : coefficients officiels de la classe
     temps = lambda m: sum(E.minutes(x["fin"]) - E.minutes(x["debut"]) for x in ET if x["matiere"] == m) / 60
     dif = MN.difficiles(u)
     base = lambda m: (K.get(m, 1) if K else temps(m) or 1) * (1.5 if m in dif else 1)

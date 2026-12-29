@@ -6,7 +6,7 @@ Il crée ses propres tables (toutes commencent par « edt_ ») dans la même bas
 Il n'appelle jamais l'IA : les exercices viennent de exercices_maison.json et de exercices_calcul.py. Aucun crédit n'est utilisé."""
 import datetime, functools, itertools, json, re, sys, threading, time, urllib.parse
 from pathlib import Path
-import exercices_calcul, marque_page as MP, mode_composition as MC, mes_notes as MN, hors_connexion as HC, bilan as BI, objectif as OB, suivi_parent as SU, cahier_classe as CC, candidat_libre as CA, recharge_enfant as RE, protection_donnees as PD, agent_acces as AA, invite_ami as IA, pack_ecole as EC, annuaire_ecoles as AN, packs_regroupes as PK, relance_eleves as RL
+import exercices_calcul, marque_page as MP, mode_composition as MC, mes_notes as MN, hors_connexion as HC, bilan as BI, objectif as OB, suivi_parent as SU, cahier_classe as CC, candidat_libre as CA, recharge_enfant as RE, protection_donnees as PD, agent_acces as AA, invite_ami as IA, pack_ecole as EC, annuaire_ecoles as AN, packs_regroupes as PK, relance_eleves as RL, credits_plus as CP
 
 ICI = Path(__file__).resolve().parent
 G = {}                      # les fonctions de jetson_server.py (sql, notifier, H…)
@@ -26,6 +26,30 @@ COEFS = {"A": {"Philosophie": 5, "Français": 4, "Anglais": 4, "Histoire-Géogra
          "D": {"SVT": 4, "Mathématiques": 4, "Physique-Chimie": 4, "Français": 3, "Histoire-Géographie": 2, "Philosophie": 2, "Anglais": 1}}
 COEFS["A2"] = COEFS["A"]                                   # « A » seul : élève qui n'a pas dit A1 ou A2
 COEFS["A1"] = dict(COEFS["A"], **{"Mathématiques": 3})     # sujets officiels du BAC : maths coefficient 3 en A1
+# A49 : coefficients de chaque classe, tableau officiel de la circulaire n° 275/MENA/CAB/DPFC du 14 août 2024 (lu sur dpfc-ci.net, totaux de chaque colonne vérifiés).
+# LV2 facultative en 1ère et Terminale C / D : pas cochée d'office (coefficient 1 si l'élève l'ajoute). Pour changer un coefficient plus tard : corriger ici seulement.
+_LV2 = lambda k: {"Espagnol": k, "Allemand": k}
+_COL = {"Mathématiques": 3, "Anglais": 2, "Histoire-Géographie": 2, "Physique-Chimie": 2, "SVT": 2, "EDHC": 1}
+_1A = dict({"Français": 4, "Anglais": 4, "Philosophie": 3, "Histoire-Géographie": 3, "Mathématiques": 2, "Physique-Chimie": 1, "SVT": 1}, **_LV2(3))
+_TA = dict({"Philosophie": 5, "Français": 4, "Anglais": 4, "Histoire-Géographie": 3, "Mathématiques": 2, "SVT": 2}, **_LV2(3))
+GRILLES = {
+    "6e": {"CO": dict({"Français": 3}, **_COL)}, "5e": {"CO": dict({"Français": 3}, **_COL)},
+    "4e": {"CO": dict({"Français": 4}, **_COL, **_LV2(1))}, "3e": {"CO": dict({"Français": 4}, **_COL, **_LV2(1))},
+    "2nde": {"A": dict({"Français": 4, "Anglais": 3, "Mathématiques": 3, "Histoire-Géographie": 3, "Physique-Chimie": 2, "SVT": 2}, **_LV2(3)),
+             "C": dict({"Mathématiques": 5, "Physique-Chimie": 4, "Français": 3, "Anglais": 3, "Histoire-Géographie": 2, "SVT": 2}, **_LV2(1))},
+    "1ère": {"A": _1A, "A2": _1A, "A1": dict(_1A, **{"Mathématiques": 3}),
+             "C": {"Mathématiques": 5, "Physique-Chimie": 5, "Français": 3, "SVT": 2, "Histoire-Géographie": 2, "Philosophie": 2, "Anglais": 2},
+             "D": {"SVT": 4, "Mathématiques": 4, "Physique-Chimie": 4, "Français": 3, "Histoire-Géographie": 2, "Philosophie": 2, "Anglais": 2}},
+    "Terminale": {"A": _TA, "A2": _TA, "A1": dict(_TA, **{"Mathématiques": 4}),
+                  "C": {"Mathématiques": 5, "Physique-Chimie": 5, "Français": 3, "SVT": 2, "Histoire-Géographie": 2, "Philosophie": 2, "Anglais": 1},
+                  "D": {"SVT": 4, "Mathématiques": 4, "Physique-Chimie": 4, "Français": 3, "Histoire-Géographie": 2, "Philosophie": 2, "Anglais": 1}}}
+def cle_serie(niv, serie):
+    """La colonne du tableau pour cette classe et cette série ("" si on ne sait pas encore)."""
+    T = GRILLES.get(niv, {}); s = "CO" if "CO" in T else "A" if niv == "2nde" and (serie or "")[:1] == "A" else serie or ""
+    return s if s in T else ""
+def grille(niv, serie=""): return GRILLES.get(niv, {}).get(cle_serie(niv, serie), {})
+def importantes_de(niv, serie):
+    return ["Français", "Mathématiques"] if serie == "CO" else ["Français", "Anglais", "Mathématiques"] if (niv, serie) == ("2nde", "A") else ["Français", "Anglais", "Philosophie"] if niv == "1ère" and serie[:1] == "A" else ["Philosophie", "Français", "Anglais", "Mathématiques"] if (niv, serie) == ("Terminale", "A1") else IMPORTANTES.get(serie, [])
 RELANCE_MIN = 30            # un seul rappel si la séance n'est pas commencée
 FENETRE_MIN = 10            # si le serveur dormait, le rappel part encore pendant 10 minutes
 MAX_CRENEAUX, MAX_AGENDA = 60, 150
@@ -55,14 +79,15 @@ def niveau_de(u): return u[6] or ""
 def serie_de(u): return ((u[17] if len(u) > 17 else "") or "").strip().upper()
 def serie_bac(u):
     """A1, A2, C ou D : ce que l'élève a choisi dans son programme, sinon la série de son profil."""
-    return MC.choix(u[0]).get("serie") or serie_de(u)
+    s = MC.choix(u[0]).get("serie")
+    return (s if s != "CO" else "") or serie_de(u)       # A48 : « CO » (collège) n'est pas une série du BAC
 def prenom(p, nom): return ((p or nom or "").strip().split(" ") or [""])[0][:30]
 def date_ok(d):
     if not RE_D.fullmatch(d): return False
     try: datetime.date.fromisoformat(d); return True
     except ValueError: return False
-def matieres_de(u):
-    niv = niveau_de(u)
+def matieres_de(u): return matieres_niveau(niveau_de(u))
+def matieres_niveau(niv):
     M = [m for m in MATIERES if (m != "Philosophie" or re.match(r"1ère|Terminale", niv)) and (m not in ("Espagnol", "Allemand") or niv not in ("6e", "5e")) and (m != "EDHC" or niv in ("6e", "5e", "4e", "3e"))]
     return M
 
@@ -160,11 +185,23 @@ def partager_tout(cB, pB, dB, cA, pA, dA):
                 note = (envers, (x[0] + y[0]) / k + 4 * abs(sum(T) - voulu) / voulu)
                 if mieux is None or note < mieux[0]: mieux = (note, x[2] + y[2])
     return mieux[1]
+def partager_classe(coefs, places, jours, moyenne):
+    """A49 : toutes les classes. Chaque matière a au moins une séance ; les séances en plus vont là où il reste le plus de temps à faire. Le temps de la semaine suit les coefficients."""
+    k = places * moyenne / sum(coefs); N = [1] * len(coefs)
+    for _ in range(places - len(coefs)):
+        i = max((i for i in range(len(coefs)) if N[i] < jours), key=lambda i: (coefs[i] / N[i], coefs[i]), default=None)
+        if i is None: break
+        N[i] += 1
+    return [(n, min(90, max(30, 5 * round(k * c / n / 5)))) for c, n in zip(coefs, N)]
 def proposer(u, c):
     """Fabrique un programme d'étude équilibré, sans IA. Chaque soir : une matière importante pour la série d'abord, puis une autre matière (ou l'inverse, au choix),
     avec une durée différente pour chacune et une pause entre les deux (courte, ou grande pause avec une heure de reprise).
     Le nombre de séances de chaque matière suit son coefficient (série de l'élève) ; les matières difficiles reviennent plus souvent, jamais deux fois le même soir. Les cours déjà notés sont respectés.
     Quand l'élève n'a pas cours (matin ou après-midi), la première séance passe dans la journée et le soir est plus léger : le temps de la semaine, donc les coefficients, ne change pas."""
+    niv = str(c.get("niveau") or ""); niv = niv if niv in GRILLES and not CA.fiche(u[0]) else niveau_de(u)      # la classe choisie dans le formulaire, sinon celle du compte
+    c = dict(c, serie=cle_serie(niv, txt(c.get("serie"), 2)) or ("" if niv in GRILLES else txt(c.get("serie"), 2)))
+    if not c.get("importantes") and c["serie"]: c["importantes"] = importantes_de(niv, c["serie"])
+    c["matieres"] = [m for m in (c.get("matieres") or [])[:20] if m in matieres_niveau(niv)]
     cl, err = classe_propre(c["classe"]) if c.get("classe") else (None, "")
     if err: return 400, {"error": err}
     jours = sorted({ent(j) for j in (c.get("jours") or [])[:7] if str(j).isdigit() and 0 <= ent(j) <= 6})
@@ -181,7 +218,7 @@ def proposer(u, c):
     if reprise and not RE_H.fullmatch(reprise): return 400, {"error": "Donne l’heure de reprise après la grande pause."}
     duree = lambda m: dimp if genre(m) else daut
     cours = [x for x in creneaux(u[0]) if x["type"] == "cours"] + (occupe(cl) if cl else []); FIN_SOIR = 23 * 60 + 30
-    K = COEFS.get(txt(c.get("serie"), 2), {}); poids = {m: (K.get(m, 1) if K else (2 if m in imp else 1)) * ((1.01 if K else 1.5) if m in P else 1) for m in M}; nb = {m: 0 for m in M}; dernier = {m: -9 for m in M}; L, conflits = [], []
+    K = grille(niv, c["serie"]); poids = {m: (K.get(m, 1) if K else (2 if m in imp else 1)) * ((1.01 if K else 1.5) if m in P else 1) for m in M}; nb = {m: 0 for m in M}; dernier = {m: -9 for m in M}; L, conflits = [], []
     if reprise and par > 1 and minutes(reprise) < minutes(h) + max(duree(m) for m in M): return 400, {"error": "L’heure de reprise doit venir après la première matière."}
     quota = {}      # matières à petit coefficient : nombre de séances et durée calculés d'après les coefficients
     if K and imp and par > 1:
@@ -192,6 +229,8 @@ def proposer(u, c):
         if A and len(A) <= pA <= 7 and len(B) <= pB <= 7:
             R = partager_tout(tuple(K.get(m, 1) for m in B), pB, dimp, tuple(K.get(m, 1) for m in A), pA, daut)
             quota = {m: [q, d] for m, (q, d) in zip(B + A, R)}
+    exact = bool(K) and len(M) <= len(jours) * par
+    if exact: quota = {m: [n, d] for m, (n, d) in zip(M, partager_classe([K.get(m, 1) for m in M], len(jours) * par, len(jours), (dimp + daut) / 2 if imp else daut))}
     duree0 = duree; duree = lambda m: quota[m][1] if m in quota else duree0(m)
     if P and len(P) < len(M):      # matières difficiles : 10 à 15 minutes de plus par séance, 5 de moins pour les autres. Le total de la semaine reste presque le même.
         duree1 = duree; duree = lambda m: max(duree1(m), min(90, duree1(m) + (10 if m in imp else 15))) if m in P else max(min(30, duree1(m)), duree1(m) - 5)
@@ -201,7 +240,7 @@ def proposer(u, c):
             dispo = [m for m in M if not any(x["jour"] == j and x["matiere"] == m for x in L)]
             if not dispo: break
             veut = ((k % 2 == 0) != (c.get("dabord") == "autre")) if par > 1 and imp else None      # on alterne les deux genres
-            m = min(dispo, key=lambda m: (veut is not None and genre(m) != veut, ((nb[m] + .5) / quota[m][0] if m in quota else (2 * nb[m] + 1) / poids[m]), nb[m] > 0, dernier[m] == j - 1, -poids[m], rang(m)))
+            m = min(dispo, key=lambda m: (exact and nb[m] >= quota[m][0], veut is not None and genre(m) != veut, ((nb[m] + .5) / quota[m][0] if m in quota else (2 * nb[m] + 1) / poids[m]), nb[m] > 0, dernier[m] == j - 1, -poids[m], rang(m)))
             d = duree(m)
             place = None
             while libres and place is None: place = caser(libres.pop(0), d, [x for x in cours + L if x["jour"] == j])
@@ -220,7 +259,7 @@ def proposer(u, c):
     if not L: return 400, {"error": "Ce programme finirait trop tard. Commence plus tôt, ou choisis une durée plus courte."}
     tps = {m: sum(minutes(x["fin"]) - minutes(x["debut"]) for x in L if x["matiere"] == m) for m in M}
     inegal = [m for m in M if K and m in K and any(K[m] == K.get(o) and (m in P) == (o in P) and tps[o] > tps[m] + 15 for o in M)]
-    return 200, {"classe": cl, "choix": {"serie": txt(c.get("serie"), 2), "difficiles": P, "rep": {"jours": jours, "par_soir": par, "heure": h, "reprise": reprise, "duree_imp": dimp, "duree_autre": daut, "pause": pause, "dabord": "autre" if c.get("dabord") == "autre" else "imp", "serie": txt(c.get("serie"), 2), "matieres": M, "importantes": [m for m in I if m in imp]}}, "creneaux": L, "inegal": inegal, "oubli": [m for m in M if not nb[m]], "conflits": [x for x in JOURS if x in conflits]}
+    return 200, {"classe": cl, "choix": {"serie": txt(c.get("serie"), 2), "difficiles": P, "rep": {"jours": jours, "par_soir": par, "heure": h, "reprise": reprise, "duree_imp": dimp, "duree_autre": daut, "pause": pause, "dabord": "autre" if c.get("dabord") == "autre" else "imp", "niveau": niv if niv != niveau_de(u) else "", "serie": txt(c.get("serie"), 2), "matieres": M, "importantes": [m for m in I if m in imp]}}, "creneaux": L, "inegal": inegal, "oubli": [m for m in M if not nb[m]], "conflits": [x for x in JOURS if x in conflits]}
 def appliquer(u, c):
     """Remplace le programme d'étude (les cours ne sont pas touchés)."""
     L = c.get("creneaux")
@@ -237,7 +276,8 @@ def appliquer(u, c):
     ch = c.get("choix")
     if isinstance(ch, dict): 
         dif = [m for m in (ch.get("difficiles") or [])[:20] if m in MATIERES]; auto = bool(c.get("notes")); vieux = MC.choix(u[0]).get("difficiles", [])
-        MC.garder_choix(u[0], serie=txt(ch.get("serie"), 2), difficiles=vieux if auto else dif, applique=dif, **({"rep": ch["rep"]} if isinstance(ch.get("rep"), dict) and len(json.dumps(ch["rep"])) < 3000 else {}))
+        autre = isinstance(ch.get("rep"), dict) and ch["rep"].get("niveau"); se = txt(ch.get("serie"), 2)
+        MC.garder_choix(u[0], serie=MC.choix(u[0]).get("serie", "") if autre else "" if se == "CO" else se, difficiles=vieux if auto else dif, applique=dif, **({"rep": ch["rep"]} if isinstance(ch.get("rep"), dict) and len(json.dumps(ch["rep"])) < 3000 else {}))
     if cl: sql("insert or replace into edt_classe(uid,data) values(?,?)", (u[0], json.dumps(cl, ensure_ascii=False)))
     sql("delete from edt_creneaux where uid=? and type='etude'", (u[0],))
     for n in N: sql("insert into edt_creneaux(uid,jour,debut,fin,type,matiere,cree) values(?,?,?,?,?,?,?)", (u[0], n["jour"], n["debut"], n["fin"], "etude", n["matiere"], time.time()))
@@ -348,7 +388,7 @@ def tableau(u):
     try: dv = [{"titre": d["titre"], "classe": d["classe"], "date": d["limite"]} for d in G["devoirs_de"](u)["devoirs"] if d.get("limite") and d["limite"] >= auj]
     except Exception: dv = []
     fini = [r[0] for r in sql("select creneau from edt_seances where uid=? and jour=? and fin>0", (u[0], auj)).fetchall()]
-    return {"conges": [] if CA.fiche(u[0]) else BI.CONGES, "niveau": niveau_de(u), "serie": serie_bac(u), "faibles": MN.faibles(u), "notees": sorted(MN.notees(u)), "difficiles": MC.choix(u[0]).get("difficiles", []), "importantes": IMPORTANTES, "coefs": COEFS, "creneaux": creneaux(u[0]), "classe": classe_de(u[0]), "mode": MC.etat(u[0]), "epreuves": MC.epreuves(u), "objectif": OB.etat(u), "suivi": SU.etat(u), "candidat": CA.etat(u), "pause_min": (MC.choix(u[0]).get("rep") or {}).get("pause") or 15, "agenda": agenda(u[0]), "devoirs": dv, "matieres": matieres_de(u), "aujourdhui": auj, "jour": n.weekday(), "heure": n.strftime("%H:%M"), "finis": fini, "due": due(u[0]), "semaine": semaine(u[0]), "pause": en_pause(u[0]), "marques": MP.resume(u[0], niveau_de(u), serie_de(u))}
+    return {"conges": [] if CA.fiche(u[0]) else BI.CONGES, "niveau": niveau_de(u), "serie": serie_bac(u), "faibles": MN.faibles(u), "notees": sorted(MN.notees(u)), "difficiles": MC.choix(u[0]).get("difficiles", []), "grilles": {n: {"coefs": T, "imp": {s: importantes_de(n, s) for s in T}, "mat": matieres_niveau(n)} for n, T in GRILLES.items()}, "creneaux": creneaux(u[0]), "classe": classe_de(u[0]), "mode": MC.etat(u[0]), "epreuves": MC.epreuves(u), "objectif": OB.etat(u), "suivi": SU.etat(u), "candidat": CA.etat(u), "pause_min": (MC.choix(u[0]).get("rep") or {}).get("pause") or 15, "agenda": agenda(u[0]), "devoirs": dv, "matieres": matieres_de(u), "aujourdhui": auj, "jour": n.weekday(), "heure": n.strftime("%H:%M"), "finis": fini, "due": due(u[0]), "semaine": semaine(u[0]), "pause": en_pause(u[0]), "marques": MP.resume(u[0], niveau_de(u), serie_de(u))}
 def enfants(u):
     auj = maintenant().date().isoformat(); L = []
     for i, nom, pre, niv, ser in sql("select e.id,e.nom,e.prenoms,e.etudes,e.serie from liens l join users e on e.id=l.enfant where l.parent=? and l.statut='accepte' order by l.cree", (u[0],)).fetchall():
@@ -568,7 +608,7 @@ def brancher(g, minuteur=True):
         try: CC.nettoyer()
         except Exception: pass
         return r
-    SU.retrait(g); RE.brancher(g); EC.brancher(g); AN.brancher(g); AN.imposer(g); PD.lien_admin(g); AA.lien_admin(g); AN.lien_admin(g)
+    SU.retrait(g); CP.installer(g); ecran0 = RE.ecran; RE.ecran = lambda u: CP.corriger_ecran(ecran0(u)); RE.brancher(g); EC.brancher(g); AN.brancher(g); AN.imposer(g); PD.lien_admin(g); AA.lien_admin(g); AN.lien_admin(g)
     H._get, H._post, g["supprimer_compte"] = _get, _post, supprimer_compte
     if minuteur: threading.Thread(target=boucle, daemon=True).start(); threading.Thread(target=PD.veiller, daemon=True).start(); PD.a_l_arret()
     print("Jetson AI : emploi du temps branché (%d exercices de maison + %d exercices de calcul automatiques, suivi de %d leçons)." % (len(BANQUE), len(exercices_calcul.CALCUL), sum(len(L) for M in MP.LECONS.values() for L in M.values())))
