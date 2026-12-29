@@ -71,7 +71,7 @@ def payer(u, c, ip):
         if p: E.sql("insert or ignore into edt_ecole_paie(pid,ecole,resp) values(?,?,?)", (p[0], k[0], u[0]))
     if code != 200: return code, rep
     transferer()
-    return 200, {"statut": rep["statut"], "message": "Paiement confirmé : les crédits sont dans la réserve de « %s »." % k[1] if rep["statut"] == "valide" else "Paiement enregistré. Il est vérifié en quelques minutes : les crédits arrivent dans la réserve de « %s » et vous recevez un message." % k[1]}
+    return 200, {"statut": rep["statut"], "message": "Paiement confirmé : les crédits sont dans la réserve de « %s »." % k[1] if rep["statut"] == "valide" else "Paiement enregistré. La vérification prend environ 5 minutes : les crédits arrivent dans la réserve de « %s » et vous recevez un message." % k[1]}
 
 def repartir(ecole=None, nouveau=0):
     """Remet à flot les élèves qui n'ont presque plus de crédits. nouveau = élève qui vient d'arriver : lui seul, tout de suite."""

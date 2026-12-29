@@ -830,6 +830,7 @@ def _serie_bac(q, serie):
     m = re.search(r"\bserie\s*([abcde])\d?\b|\b([acd])[12]?\s*$|\bbac\s+([acd])\d?\b|\bterminale\s+([acd])\d?\b|\btle\s*([acd])\d?\b", q)
     return next((g for g in m.groups() if g), "").upper() if m else (serie or "")[:1].upper()
 def _nom_bac(e):
+    if e.get("nom"): return e["nom"]                     # V72 : sujet tiré d'une leçon (philosophie)
     ser = {"A": "série A", "CD": "série D", "CDE": "séries C, D, E", "ABCD": "séries A, B, C, D", "ABCDE": "toutes séries"}.get(e["series"], "série " + e["series"])
     return "BAC %s%d %s%s, %s" % ("blanc " if e["blanc"] else "", e["annee"], e["matiere"], " " + e["lv"] if e["lv"] else "", ser)
 def _exercice_no(q):
@@ -1279,13 +1280,18 @@ def blocs_pages(e):
 
 # ---------- V63 : la méthode des corrigés officiels (plan attendu, étapes, points), pour corriger N'IMPORTE QUEL sujet ----------
 METHODES = {
-"philo_dissert": """DISSERTATION PHILOSOPHIQUE. Un corrigé suit TOUJOURS cet ordre :
+"philo_dissert": """DISSERTATION PHILOSOPHIQUE (méthode de la leçon 1 de Terminale).
+Au brouillon : 1) étude parcellaire (chaque mot ou expression, défini selon le contexte) ; 2) reformulation du sujet, sans changer son sens ; 3) problème : la difficulté centrale, née d'une contradiction ou d'un paradoxe ; 4) aspects du problème : les questions qui annoncent les axes ; 5) plan ; 6) arguments de chaque axe ; 7) références et citations.
+Rédaction : introduction = amorce, problème, aspects du problème ; développement = les axes, argumentés, avec références et illustrations, et une transition entre les arguments et entre les axes ; conclusion = bilan, réponse claire au problème, ouverture possible.
+Un corrigé suit TOUJOURS cet ordre :
 I. Définition des termes et expressions essentiels du sujet (chaque mot, y compris « peut-elle », « faut-il », « ne… que », avec 2 à 4 synonymes dans le contexte).
 II. Problème à analyser : UNE seule question courte, qui n'est pas la simple répétition du sujet.
 III. Axes d'analyse et références : Axe 1 (la thèse que suggère le sujet), puis Axe 2 (ses limites, l'autre thèse). Dans chaque axe, 2 ou 3 arguments ; sous chaque argument, une référence (AUTEUR, œuvre, idée ou citation) et un exemple concret. Une transition relie les deux axes. Deux axes suffisent au BAC ; une troisième partie (dépassement) est possible, pas obligatoire.
 Conclusion : bilan, puis réponse claire au problème.
 Barème actuel (partie II, sur 16) : introduction 3 (démarche menant au problème 1, problème pertinent et bien posé 2) ; développement 9 (pertinence des axes 1, arguments pertinents et cohérents 3, culture philosophique 4, transition 1) ; conclusion 2 ; style 2. S'y ajoute la partie I de l'épreuve, sur 4. Si la dissertation est donnée seule (sur 20) : introduction 5, développement 12, conclusion 3.""",
-"philo_commentaire": """COMMENTAIRE DE TEXTE PHILOSOPHIQUE. Un corrigé suit TOUJOURS cet ordre :
+"philo_commentaire": """COMMENTAIRE DE TEXTE PHILOSOPHIQUE (méthode de la leçon 2 de Terminale ; ce n'est PAS le commentaire composé de français : pas de centres d'intérêt).
+Rédaction : introduction = thème, problème, thèse (la structure logique peut être annoncée à la fin de l'introduction ou au début du développement) ; développement = étude ordonnée (démarche de l'auteur, arguments, concepts, exemples, allusions, figures de style ; ni paraphrase, ni contresens ; une transition entre les mouvements), puis intérêt philosophique : critique interne (la forme : cohérence, adéquation entre la démarche et l'intention, forces et faiblesses des arguments), puis critique externe (le fond : justifier d'abord la thèse avec d'autres auteurs, puis la dépasser) ; conclusion = bilan du débat, puis prise de position.
+Un corrigé suit TOUJOURS cet ordre :
 I. Problématique du texte : thème ; problème (une question) ; thèse de l'auteur ; antithèse ; intention (« montrer que… ») ; enjeu.
 II. Structure logique, en vue de l'étude ordonnée : 2 ou 3 mouvements, chacun avec ses lignes (« lignes 1 à 6, du début… à la fin… ») et son idée. L'étude ordonnée explique le texte mouvement par mouvement, sans paraphrase et sans trahir l'auteur.
 III. Intérêt philosophique : a) critique interne : la démarche de l'auteur (« il commence par…, puis…, enfin… ») est-elle cohérente avec son intention ? b) critique externe : Axe 1, les auteurs qui vont dans son sens ; Axe 2, ceux qui s'y opposent ; arguments et références dans chaque axe.
@@ -1383,6 +1389,82 @@ def _banque_sujets():
             B.append({"e": e, "k": k, "bloc": b + ("\n\n" + bar if bar and bar not in b else ""), "enonce": _mots(enonce), "cles": [" ".join(_mots(c)) for c in cles.get(str(n), [])], "cit": {c for c in cit if len(c.split()) >= 4} if k in ("philo_commentaire", "fr_commentaire") else set()})
     return B
 _SUJETS_CONNUS = _banque_sujets()
+# V72 : les dissertations et les textes donnés en exercice dans les leçons de philosophie de Terminale, avec leur correction
+_EXOS_PHILO = [d for d in DOCS if d.get("lot") == "tle-philo-v72" and d.get("exo")]
+for _d in _EXOS_PHILO:
+    _x = _d["exo"]
+    if _x.get("k") and (_x.get("sujet") or _x.get("cles")):
+        _SUJETS_CONNUS.append({"e": {"matiere": "Philosophie", "nom": "cours de Terminale, « %s »" % _d["lecon"], "cours": 1, "corrige_prop": 0 if _x["off"] else 1}, "k": _x["k"], "bloc": "SUJET :\n%s\n\nCORRECTION :\n%s" % (_x["q"], _x["r"]), "enonce": _mots(_x.get("sujet")), "cles": _x.get("cles") or [], "cit": set()})
+def _debuts(q):
+    """Débuts de phrases d'un énoncé : ils servent à le retrouver dans la conversation."""
+    R = []
+    for l in q.split("\n"):
+        w = _mots(re.sub(r"^\s*(?:\d|[a-g])\s*[-.)]\s*", "", l))
+        if len(w) >= 4 and not re.match(r"dans le cadre d|dans une production|a travers une production|consignes?\b", " ".join(w)): R.append(" ".join(w[:7]))
+    return R
+for _d in _EXOS_PHILO: _d["_deb"] = _debuts(_d["exo"]["q"]) + [" ".join(_mots(_d["exo"].get("sujet")))] * bool(_d["exo"].get("sujet"))
+def exos_philo_vus(texte):
+    """Exercices des leçons de philosophie présents dans un message, le plus ressemblant d'abord."""
+    t = " " + " ".join(_mots(texte)) + " "; R = []
+    for d in _EXOS_PHILO:
+        n = sum(" " + k + " " in t for k in d["_deb"])
+        if n >= 2 or n and (n == len(d["_deb"]) or d["exo"].get("sujet") and " " + d["_deb"][-1] + " " in t): R.append((n / len(d["_deb"]), n, d))
+    R.sort(key=lambda x: (-x[0], -x[1]))
+    return [d for _, _, d in R]
+RE_EXO_PHILO = re.compile(r"\bexercices?\b|\bexos?\b|activites? d.? ?application|situations? d.? ?evaluation|entraine|teste[- ]moi|interroge[- ]moi|vrai ou faux|\bqcm\b|\bquiz\b")
+def exercices_philo(hist_brut, mode, question, seul=False):
+    """(exercices à mettre devant les extraits, règle). D'abord l'exercice en cours, avec sa correction ; sinon, si l'élève en demande un, ceux de la leçon dont il parle."""
+    M = [m for m in (hist_brut if isinstance(hist_brut, list) else []) if isinstance(m, dict) and m.get("role") in ("user", "assistant")]
+    A = [str(m.get("content") or "") for m in M if m["role"] == "assistant"][-6:]; U = [str(m.get("content") or "") for m in M if m["role"] == "user"]
+    if not U: return [], ""
+    f = fold(U[-1]); L = exos_philo_vus(U[-1])[:2]; nouveau = bool(RE_EXO_PHILO.search(f)) and not re.search(r"corrig|correction|reponse|voici|explique|cet exercice|l.exercice (que|precedent)", f)
+    if not L and not nouveau and mode != "exercices":
+        L = next((x for x in (exos_philo_vus(t) for t in reversed(A[-2:])) if x), [])[:2]
+    if L: return [dict(d, _c=1) for d in L], "" if L[0]["exo"].get("k") and veut_redaction(U[-1], mode, connu=1) and len(U[-1]) > 40 else REGLE_EXO_PHILO_EN_COURS
+    if seul or not nouveau and mode not in ("exercices", "entrainer"): return [], ""        # seul : matière non choisie, on ne prend que l'exercice de philosophie déjà commencé
+    # « donne-moi un exercice » tout court : la leçon est celle de la conversation
+    q = re.sub(r"exercices?|exos?|philo(?:sophie)?|terminale|lecons?|donne|propose|entraine|moi|fais|veux|voudrais|autres?|encore|avec|corriges?|fiche|toute?s?\b", " ", f); num = re.search(r"\blecon\s*(\d{1,2})\b", f)
+    if num: L = [d for d in _EXOS_PHILO if d["lecon"].startswith("Leçon %s :" % num.group(1))]
+    else:
+        plein = lambda t: [w for w in _mots(t) if w not in _VIDES and len(w) > 3]
+        if not plein(q): q = re.sub(r"exercices?|exos?|philo(?:sophie)?|terminale|lecons?|donne|propose|entraine|moi|autres?|encore|bonjour|merci", " ", fold(question))
+        if not plein(q):                                                    # aucun thème : une leçon au hasard, de la 3 à la 10
+            import random
+            d = random.choice([d for d in _EXOS_PHILO if not d["exo"].get("k") and not re.match(r"Leçon [12] :", d["lecon"])])
+            L = [d] + [x for x in _EXOS_PHILO if x["lecon"] == d["lecon"] and x is not d]
+            return ([dict(x, _c=1) for x in L], "") if mode == "exercices" else (L[:3], REGLE_EXO_PHILO)
+        C = [d for d in chercher(q, "Terminale", "Philosophie", 12) if d["type"] in ("cours", "exercice_lecon_annote") and d.get("lot") == "tle-philo-v72"][:5]
+        if not C: return [], ""
+        P = {}
+        for i, d in enumerate(C): P[d["lecon"]] = P.get(d["lecon"], 0) + 1 / (i + 2)
+        lec = max(P, key=P.get); L = [d for d in _EXOS_PHILO if d["lecon"] == lec]
+    if mode == "exercices": return [dict(d, _c=1) for d in L], ""
+    deja = {d["id"] for t in A for d in exos_philo_vus(t)}; L = [d for d in L if d["id"] not in deja] or L
+    if re.search(r"dissert|\bsujet", f): L.sort(key=lambda d: d["exo"].get("k") != "philo_dissert")
+    elif re.search(r"commentaire|\btexte", f): L.sort(key=lambda d: d["exo"].get("k") != "philo_commentaire")
+    else: L.sort(key=lambda d: bool(d["exo"].get("k")))
+    return L[:3], REGLE_EXO_PHILO
+REGLE_EXO_PHILO = """
+
+EXERCICES DU COURS DE PHILOSOPHIE : les premiers extraits sont de vrais exercices de la leçon, avec leur correction. Quand tu proposes un exercice, prends-en UN, recopie son énoncé exactement (toutes ses propositions, ou tout le texte à étudier), sans la correction ni aucun indice sur les réponses, puis demande à l'élève de répondre. Ne dis pas que tu as la correction sous les yeux ; dis seulement que tu corrigeras sa réponse."""
+REGLE_EXO_PHILO_EN_COURS = """
+
+EXERCICE EN COURS : le premier extrait est l'exercice que l'élève est en train de faire, avec sa correction. S'il donne ses réponses, corrige-les une par une d'après cette correction et explique avec le cours. S'il demande la correction, donne-la en entier, bien expliquée. Si la correction est marquée « proposée par Jetson AI », dis-le en une phrase. S'il demande un indice, donne un seul indice. Si sa question porte sur autre chose, réponds à sa question."""
+def cours_philo(question, k=4):
+    """Passages du cours de philosophie de Terminale utiles pour traiter un sujet."""
+    L = [d for d in chercher(question[-1500:], "Terminale", "Philosophie", 90) if d["type"] in ("cours", "exercice_lecon_annote") and d.get("lot") == "tle-philo-v72" and not re.match(r"Leçon [12] :", d["lecon"])]
+    bonnes = {d["lecon"] for d in L[:3]}
+    return [d for d in L if d["type"] == "cours" and d["lecon"] in bonnes][:k]
+def equilibrer_philo(extraits, question, niveau, matiere, serie):
+    """Aucune matière choisie : les leçons de philosophie parlent de tout (travail, progrès, mémoire, dissertation…) ; elles ne doivent pas prendre la place des autres matières."""
+    P = [d for d in extraits if d.get("lot") == "tle-philo-v72"]
+    if not P: return extraits
+    if not [w for w in _mots(question) if w not in _VIDES and len(w) > 3 and not re.match(r"exercice|donne|propose|autre|encore|sujet|devoir|lecon|cours|bonjour|merci|aide|faire|terminale", w)]: P = []        # « donne-moi un exercice », sans thème
+    n = len(extraits); garde = [] if not P else P[:max(4, n * 2 // 5) if extraits[0] is P[0] else max(2, n // 5)]; ids = {d["id"] for d in garde}
+    A = [d for d in extraits if d.get("lot") != "tle-philo-v72"]; vus = {d.get("id") for d in A}
+    A += [d for d in chercher(question, niveau, matiere, 90, serie_defaut=serie) if d.get("lot") != "tle-philo-v72" and d.get("id") not in vus]
+    A = A[:n - len(garde)]
+    return garde + A if P and extraits[0] is P[0] else A[:1] + garde + A[1:]
 
 def reconnaitre_sujet(texte):
     """Le sujet du BAC (philosophie, français, histoire-géographie) recopié ou collé par l'élève, ou None."""
@@ -1404,8 +1486,8 @@ def reconnaitre_sujet(texte):
 
 # ---------- V66 : n'importe quel sujet, même inconnu, rédigé de A à Z sur le modèle des corrigés ----------
 DE_A_A_Z = {
-"philo_dissert": "DISSERTATION PHILOSOPHIQUE RÉDIGÉE (900 à 1300 mots) : introduction en un paragraphe (amorce tirée de la vie, opposition des points de vue, problème sous forme de question, annonce des axes) ; Axe 1 : une phrase d'annonce, puis 2 ou 3 paragraphes, chacun avec l'idée, son explication, la pensée d'un auteur EXPLIQUÉE (pas seulement nommée), un exemple concret (de préférence d'Afrique ou de Côte d'Ivoire), et le lien avec le sujet ; un paragraphe de transition ; Axe 2 de la même façon ; conclusion (bilan, réponse nette au problème).",
-"philo_commentaire": "COMMENTAIRE PHILOSOPHIQUE RÉDIGÉ (900 à 1300 mots) : introduction (thème, problème, thèse, enjeu, annonce) ; étude ordonnée, un paragraphe ou deux par mouvement, avec de courtes citations du texte expliquées ; intérêt philosophique : critique interne en un paragraphe, puis critique externe (auteurs qui soutiennent l'idée, auteurs qui s'y opposent) en paragraphes ; conclusion.",
+"philo_dissert": "DISSERTATION PHILOSOPHIQUE RÉDIGÉE (900 à 1300 mots) : introduction en un paragraphe (amorce tirée de la vie, opposition des points de vue, problème sous forme de question, puis les aspects du problème, en questions, qui annoncent les axes) ; Axe 1 : une phrase d'annonce, puis 2 ou 3 paragraphes, chacun avec l'idée, son explication, la pensée d'un auteur EXPLIQUÉE (pas seulement nommée), un exemple concret (de préférence d'Afrique ou de Côte d'Ivoire), et le lien avec le sujet ; un paragraphe de transition ; Axe 2 de la même façon ; conclusion (bilan, réponse nette au problème, ouverture si elle est utile).",
+"philo_commentaire": "COMMENTAIRE PHILOSOPHIQUE RÉDIGÉ (900 à 1300 mots) : introduction (thème, problème, thèse, enjeu, annonce des mouvements) ; étude ordonnée, un paragraphe ou deux par mouvement, avec de courtes citations du texte expliquées et une phrase de transition entre les mouvements ; intérêt philosophique : critique interne en un paragraphe, puis critique externe (auteurs qui soutiennent l'idée, auteurs qui s'y opposent) en paragraphes ; conclusion.",
 "philo_exos": "PREMIÈRE PARTIE : chaque réponse avec sa justification en une phrase.",
 "fr_dissert": "DISSERTATION LITTÉRAIRE RÉDIGÉE (900 à 1300 mots) : introduction en un paragraphe ; thèse : 3 paragraphes, chacun avec l'argument, deux œuvres (titre, auteur) dont tu EXPLIQUES le passage ou le personnage utile, et une phrase de bilan ; transition ; antithèse de la même façon, sauf si la consigne ne la demande pas ; conclusion (bilan, avis, ouverture).",
 "fr_commentaire": "COMMENTAIRE COMPOSÉ RÉDIGÉ (900 à 1300 mots) : introduction ; pour chaque centre d'intérêt, une phrase d'annonce puis 2 ou 3 paragraphes qui mêlent procédé, citation exacte du texte et interprétation ; conclusion partielle et transition ; conclusion. Pas de liste dans le devoir.",
@@ -1435,6 +1517,9 @@ def veut_redaction(dernier, mode, photo=False, connu=None):
 
 def corrige_du_sujet(x):
     p = x["e"].get("corrige_prop"); t = re.sub(r"\[\[PHOTO[^\]]*\]\]", "(figure)", x["bloc"])
+    if x["e"].get("cours"):
+        return "\n\nCE SUJET EST CONNU : c'est un exercice du %s. Voici l'énoncé et %s. Si le sujet de l'élève est bien celui-ci, c'est LA référence : corrige sa copie d'après elle (définitions, problème, axes, références), avec les points de la méthode ; accepte aussi toute autre réponse juste et bien justifiée. S'il n'envoie que le sujet ou demande la correction, rédige le devoir de A à Z (point 3) en suivant ce plan, ces arguments et ces références%s. S'il demande un indice, donne un seul indice.\n<<<\n%s\n>>>" % (
+            x["e"]["nom"], "la correction proposée par Jetson AI" if p else "la correction du cours", " et commence par : « Correction proposée par Jetson AI »" if p else "", t[:9000])
     return "\n\nCE SUJET EST CONNU : il vient du %s. Voici son %s. Si le sujet de l'élève est bien celui-ci, c'est LA référence : corrige sa copie d'après lui, partie par partie, avec les points du barème ; accepte aussi toute autre réponse juste et bien justifiée. S'il n'envoie que le sujet ou demande la correction, rédige le devoir de A à Z (point 3) en suivant les réponses, le plan, les arguments et les références de ce texte%s. S'il demande un indice, donne un seul indice.\n<<<\n%s\n>>>" % (
         _nom_bac(x["e"]), "CORRIGÉ PROPOSÉ ET BARÈME" if p else "CORRIGÉ OFFICIEL ET BARÈME", " et commence par : « Correction proposée par Jetson AI » (ne dis jamais qu'elle est officielle)" if p else "", t[:9000])
 
@@ -1574,7 +1659,7 @@ def catalogue_sujets(question, niveau, matiere):
     if not base: return None
     mats = sorted({d["matiere"] for d in base})
     m = next((x for x in mats if fold(x).split("-")[0][:4] in q), None)
-    if not m and re.search(r"argumentatif|administratif|narratif|descriptif|dissertation|resume|reflexion|contraction", q): m = next((x for x in mats if fold(x).startswith("fran")), None)
+    if not m and not fold(matiere).startswith("philo") and re.search(r"argumentatif|administratif|narratif|descriptif|dissertation|resume|reflexion|contraction", q): m = next((x for x in mats if fold(x).startswith("fran")), None)
     if not m and matiere_imposee(matiere): m = next((x for x in mats if fold(matiere).split("-")[0][:4] in fold(x)), None)
     if not m: return None
     base = [d for d in base if d["matiere"] == m]
@@ -1793,6 +1878,10 @@ MODES["copies"] = "MODE : CORRECTION ASSISTÉE DE COPIES. L'enseignant joint la 
 MODES["dissertation"] = "MODE : DISSERTATION GUIDÉE. Tu guides l'élève ÉTAPE PAR ÉTAPE, une seule étape à la fois, sans écrire la dissertation à sa place. Étapes : 1) compréhension du sujet au brouillon (thème, thèse, sens des mots clés, reformulation, problématique, type de plan) ; 2) plan détaillé avec exemples d'œuvres ; 3) introduction ; 4) développement, partie par partie ; 5) conclusion. À chaque étape : explique en une phrase ce qu'on attend (d'après les extraits de cours), demande le travail de l'élève, corrige-le avec bienveillance (ce qui est bien, ce qui manque, puis une version améliorée courte), et annonce l'étape suivante. Ne passe à l'étape suivante que quand l'étape est validée. Si l'élève n'a pas encore donné de sujet, demande-le-lui (ou propose-lui un sujet de dissertation type BAC)."
 MODES["bulletin"] = "MODE : APPRÉCIATIONS DU BULLETIN. L'enseignant donne une liste d'élèves avec leur moyenne (et parfois l'assiduité, la conduite ou une remarque). Rédige pour CHAQUE élève une appréciation personnelle de 1 à 2 phrases (25 mots au plus), variée, bienveillante et constructive, avec un conseil concret quand la moyenne est faible, sans jamais humilier. N'invente aucun fait qui n'est pas donné (ne parle pas de conduite ou d'assiduité si ce n'est pas indiqué). Présente le résultat en tableau : N° | Nom | Moyenne | Appréciation. À la fin, rappelle que la mention du conseil de classe (tableau d'honneur, encouragements, félicitations, avertissement) est décidée par le conseil de classe, et propose une mention indicative par moyenne seulement si l'enseignant le demande."
 MODES["progression"] = "MODE : PROGRESSION ANNUELLE. Si ces informations manquent, demande-les en une seule fois : la classe, la discipline et le nombre d'heures par semaine. Puis établis la progression de l'année en 3 trimestres, sous forme de tableau : Période (mois ou semaines) | Leçon | Durée (h) | Évaluation. Utilise uniquement les leçons de la liste « LEÇONS DU PROGRAMME » ; prévois les devoirs, les compositions, des semaines de remédiation et une marge pour les imprévus ; indique le total d'heures. Si la date du jour est avancée dans l'année, propose un planning de rattrapage réaliste pour finir le programme."
+REGLE_METHODE_PHILO = """
+
+RÈGLE DE MÉTHODE (philosophie, Terminale) : l'élève travaille en PHILOSOPHIE. Suis seulement la méthode ci-dessous, celle de ses leçons 1 et 2, dans le même ordre ; jamais celle du français (ni œuvres littéraires obligatoires, ni centres d'intérêt). Si le mode est « dissertation guidée », les étapes sont : 1) étude parcellaire et reformulation ; 2) problème et aspects du problème ; 3) plan : axes, arguments, références ; 4) introduction ; 5) développement, axe par axe ; 6) conclusion. Si l'élève dit « commentaire composé » en philosophie, il parle du commentaire de texte philosophique : dis-lui le bon nom en passant.
+"""
 REGLE_METHODE_FR = """
 
 RÈGLE DE MÉTHODE (dissertation, commentaire composé, résumé de texte) :
@@ -2466,7 +2555,10 @@ def preparer(corps, uid=None, etudes="", profil=None):
     # des exercices retenus ; en mode "exercices" on garde tout, par souci de ne rien faire manquer à l'élève.
     niveau_difficulte = effort if mode in ("entrainer", "comprendre") and effort in ("faible", "eleve") else ""
     recherche = " ".join(m["content"] for m in hist if m["role"] == "user")[-600:]
-    if mode == "dissertation":
+    _philo_t = niveau == "Terminale" and fold(matiere).startswith("philo")
+    if mode == "dissertation" and _philo_t:
+        extraits = [d for d in DOCS if d.get("lot") == "tle-philo-v72" and d["type"] == "cours" and d["lecon"].startswith("Leçon 1 :")] + cours_philo(recherche, 4)
+    elif mode == "dissertation":
         extraits = chercher("dissertation litteraire methodologie introduction probleme pose problematique plan developpement conclusion " + recherche[:300], niveau, "Français", 6)
         extraits += [d for d in chercher("dissertation litteraire developpement arguments exemples d'oeuvres roman poeme piece de theatre auteur titre " + recherche[:300], niveau, "Français", 10) if d not in extraits]
         extraits += [d for d in chercher(recherche, niveau, "Français", 3) if d not in extraits]
@@ -2515,6 +2607,20 @@ def preparer(corps, uid=None, etudes="", profil=None):
         if _th:
             _vr = [_avec_corrige(_REF_BAC[r]) for r in _choisir_bac([[_ref(_th[0][0], c) for c in _th[0][1]]], set(), 2)]
             extraits = _vr + [d for d in extraits if d.get("id") not in {x["id"] for x in _vr}]
+    _exo_ph, _regle_ph = exercices_philo(corps.get("messages"), mode, recherche, not _philo_t) if (_philo_t or (niveau == "Terminale" and not matiere_imposee(matiere))) and not prof and not cat and not _vise and mode in ("comprendre", "entrainer", "exercices", "corriger", "agent", "examen") else ([], "")
+    if niveau == "Terminale" and not matiere_imposee(matiere) and not cat and not _vise and mode in ("comprendre", "entrainer", "exercices", "corriger", "agent", "parent", "quiz", "fiche") and "philo" not in fold(recherche):
+        extraits = equilibrer_philo(extraits, recherche, niveau, matiere, serie_defaut)
+    elif _philo_t and not _exo_ph and not cat and mode in ("comprendre", "agent", "fiche", "parent", "quiz") and extraits and any(d.get("lot") == "tle-philo-v72" for d in extraits[:3]):
+        _l0 = next(d["lecon"] for d in extraits if d.get("lot") == "tle-philo-v72")
+        _cl = [d for d in chercher(recherche, niveau, matiere, 90) if d.get("lot") == "tle-philo-v72" and d["type"] == "cours"]
+        _cl = [d for d in _cl if d["lecon"] == _l0] + [d for d in _cl if d["lecon"] != _l0]
+        extraits = _cl[:max(4, len(extraits) - 2)] + [d for d in extraits if d["type"] != "cours"][:2]
+    if _exo_ph:
+        _ids = {d["id"] for d in _exo_ph}; _lp = {d["lecon"] for d in _exo_ph}
+        _reste = [d for d in extraits if d.get("id") not in _ids]
+        _reste = [d for d in _reste if d["lecon"] in _lp and d["type"] == "cours"] + [d for d in _reste if not (d["lecon"] in _lp and d["type"] == "cours")]
+        if mode == "exercices": _reste = [d for d in DOCS if d.get("lot") == "tle-philo-v72" and d["type"] == "cours" and d["lecon"] in _lp][:12]
+        extraits = _exo_ph + _reste[:20 if mode == "exercices" else 4]
     ctx = "\n\n".join("[Extrait %d – %s – %s – leçon : %s]\n%s" % (n + 1, d["niveau"], d["discipline"], d["lecon"], d["texte"][:16000 if d.get("_c") else 9000 if d.get("type") in ("sujet_bac", "modele_bac") else 3500]) for n, d in enumerate(extraits)) or "(aucun extrait trouvé)"
     # Si l'élève n'a pas demandé un autre niveau et que rien n'a été trouvé dans le sien, on le prévient au lieu de refuser.
     hors = ""
@@ -2525,6 +2631,7 @@ def preparer(corps, uid=None, etudes="", profil=None):
                     + ", ".join(sorted(set(_nvx))[:3]) + ". Commence par une phrase simple pour le lui dire (par exemple « ce n'est pas encore au programme de "
                     + niveau_eleve + ", c'est étudié en ... »), puis explique quand même, avec des mots de son niveau. Ne refuse jamais de répondre.")
     sys_msg = (CONSIGNES_PROF if prof else CONSIGNES) + (FIGURES if corps.get("canal") != "whatsapp" and mode not in ("quiz", "expose", "parent") else "") + "\n" + MODES[mode] + CACHE_FIN + (SIMPLE if corps.get("simple") else "") + CONSIGNE_EFFORT[effort] + (("\nNiveau de la classe : " if prof else "\nNiveau de l'élève : ") + niveau + "." if niveau else "") + hors + "\n\nEXTRAITS DE COURS :\n" + ctx
+    sys_msg += _regle_ph
     _mat_ref = fold(matiere) if matiere else (fold(extraits[0].get("matiere", "")) if extraits else "")
     if _mat_ref.startswith("math"):
         sys_msg += REGLE_MATHS
@@ -2545,7 +2652,9 @@ def preparer(corps, uid=None, etudes="", profil=None):
     elif _mat_ref.startswith("edhc"): sys_msg += REGLE_EDHC
     if matiere_imposee(matiere) and not prof and mode != "parent": sys_msg += ((REGLE_MATIERE_SOUPLE % (matiere, ", ".join(MATIERES), matiere)) if (mode in ("comprendre", "entrainer", "quiz", "examen") and corps.get("canal") != "whatsapp") else (REGLE_MATIERE % (matiere, matiere)))
     if mode == "examen" or any(d.get("type") == "sujet_corrige" for d in extraits): sys_msg += REGLE_CORRIGES
-    if mode == "dissertation" or re.search(r"dissertation|commentaire compose|resume de texte|resume du texte|resumer", fold(recherche)): sys_msg += REGLE_METHODE_FR
+    if _philo_t:
+        if mode == "dissertation" or re.search(r"dissertation|commentaire", fold(recherche)): sys_msg += REGLE_METHODE_PHILO + METHODES["philo_dissert"] + "\n\n" + METHODES["philo_commentaire"]
+    elif mode == "dissertation" or re.search(r"dissertation|commentaire compose|resume de texte|resume du texte|resumer", fold(recherche)): sys_msg += REGLE_METHODE_FR
     if any(d.get("type") == "sujet" for d in extraits): sys_msg += REGLE_SUJETS
     if any(d.get("type") in ("sujet_bac", "modele_bac") for d in extraits): sys_msg += REGLE_BAC_VRAI
     if cat: sys_msg += cat["regle"]
@@ -2617,6 +2726,11 @@ def preparer(corps, uid=None, etudes="", profil=None):
     _meth = "" if (prof or corps.get("canal") == "whatsapp" or _cours_exo or _vise) else regle_correction(corps, str(hist[-1]["content"]), " ".join(m["content"] for m in hist if m["role"] == "user" and isinstance(m.get("content"), str)), matiere, niveau, mode, bool(images), _pages)
     if _meth: sys_msg += _meth
     _redac = bool(_meth) and veut_redaction(str(hist[-1]["content"]), mode, bool(images))
+    # V72 : pour traiter un sujet de philosophie, l'IA s'appuie aussi sur les passages utiles du cours
+    if _meth and niveau == "Terminale" and "PHILOSOPHIQUE" in _meth and not images and (_redac or mode == "corriger" or "CE SUJET EST CONNU" in _meth):
+        _cp = [d for d in cours_philo(str(hist[-1]["content"]) if len(str(hist[-1]["content"])) > 60 else recherche) if d.get("id") not in {x.get("id") for x in extraits}]
+        if _exo_ph: _cp = [d for d in _cp if d["lecon"] == _exo_ph[0]["lecon"]] or _cp
+        if _cp: sys_msg += "\n\nPASSAGES DU COURS DE PHILOSOPHIE UTILES POUR CE SUJET (sers-t'en pour les définitions, les arguments, les auteurs et les citations ; ne prends que ce qui va avec le sujet) :\n" + "\n\n".join("[%s]\n%s" % (d["lecon"], d["texte"][:2200]) for d in _cp)
     if images:
         hist[-1] = {"role": "user", "content": [{"type": "text", "text": hist[-1]["content"]}] + [{"type": "image_url", "image_url": {"url": x}} for x in images]}
     if _pages:
@@ -3198,6 +3312,7 @@ def traiter_paiement(pid):
     return "attente"
 def expirer_attentes():
     """Un ID dont le SMS n'est jamais arrivé dans le délai est refusé (et l'ID est libéré pour un nouvel essai)."""
+    if reglages_paie().get("validation_manuelle"): return   # V71 : l'administratrice confirme elle-même, donc rien n'est refusé tout seul (même si les SMS n'arrivent pas au serveur)
     lim = time.time() - DELAI_ATTENTE
     for pid, tx in sql("select id, txid from paiements where statut='attente' and t<? and coalesce(note,'')!='SMS vérifié'", (lim,)).fetchall():
         sql("update paiements set statut='refuse', note='ID introuvable', txid=? where id=? and statut='attente'", ("R%d_%s" % (pid, tx), pid))
@@ -3208,7 +3323,7 @@ def traiter_attentes():
     return n
 def etat_credits(u):
     traiter_attentes(); R = reglages_paie(); ops = [x for x in R["operateurs"] if x["numero"]]
-    hist = [{"t": r[0], "operateur": r[1], "francs": r[2], "credits": r[3], "statut": r[4]} for r in sql("select t,operateur,montant,credits,statut from paiements where uid=? order by id desc limit 8", (u[0],)).fetchall()]
+    hist = [{"t": r[0], "operateur": r[1], "francs": r[2], "credits": r[3], "statut": r[4], "txid": r[5] if r[4] == "attente" else ""} for r in sql("select t,operateur,montant,credits,statut,txid from paiements where uid=? order by id desc limit 8", (u[0],)).fetchall()]
     return {"actif": R["actif"], "solde": solde_credits(u[0], R), "operateurs": ops, "packs": R["packs"], "cout": R["cout"], "historique": hist, "pack_ultime": max(x["francs"] for x in R["packs"]), "ultime_jusqua": ultime_jusqua(u[0]) if R["actif"] and not R.get("demo") else 0, "ultime_jours": UL_JOURS}
 def payer_credits(u, c, ip):
     R = reglages_paie()
@@ -3233,7 +3348,7 @@ def payer_credits(u, c, ip):
     jrn(ip, "paiement-demande", "uid %d %s %dF %s" % (u[0], op["id"], pk["francs"], r))
     if r == "valide": return 200, {"statut": "valide", "message": "Paiement confirmé : +%d crédits !" % pk["credits"], "solde": solde_credits(u[0], R)}
     if r == "verifie": return 200, {"statut": "attente", "message": "SMS retrouvé ✓. L'administratrice confirme ton paiement dans quelques instants.", "solde": solde_credits(u[0], R)}
-    return 200, {"statut": "attente", "message": "Paiement enregistré. J'attends le SMS de confirmation (quelques minutes au plus). Si l'ID est faux ou n'a pas été payé sur le bon numéro, le paiement sera refusé.", "solde": solde_credits(u[0], R)}
+    return 200, {"statut": "attente", "message": "Paiement enregistré ✓", "solde": solde_credits(u[0], R)}
 COUT_QUESTION_F = 12   # estimation : 0,02 $ par question
 def _alerte_seuil():
     """Seuil mensuel (en F) au-delà duquel on affiche une alerte de budget dans l'admin. 0 = pas d'alerte configurée."""
@@ -3250,6 +3365,8 @@ def admin_paiements(c, ip, op):
         sms = sql("select count(*), coalesce(sum(utilise),0) from sms_recus").fetchone()
         nq = sql("select coalesce(sum(n),0) from usage").fetchone()[0]; cq = nq * COUT_QUESTION_F
         return 200, {"questions": nq, "cout_claude": cq, "render_mois": RENDER_MOIS_F, "attente": att, "recents": rec, "total_francs": tot[0], "nb_valides": tot[1], "sms": sms[0], "sms_utilises": sms[1], "sms_liste": [{"t": r[0], "de": r[1] or "(inconnu)", "raison": r[2], "montant": r[3], "extrait": (r[4] or "")[:90], "utilise": r[5]} for r in sql("select t,expediteur,raison,montant,texte,utilise from sms_recus order by id desc limit 40").fetchall()], "secret": secret_sms(), "reglages": reglages_paie()}
+    if op == "paie_alerte":     # V71 : la page d'administration demande toutes les 15 secondes s'il y a un nouveau paiement
+        return 200, {"maintenant": time.time(), "attente": [{"id": r[0], "t": r[1], "francs": r[2], "nom": ((r[3] or "") + " " + (r[4] or "")).strip()} for r in sql("select p.id,p.t,p.montant,u.prenoms,u.nom from paiements p left join users u on u.id=p.uid where p.statut='attente' order by p.id desc limit 100").fetchall()]}
     if op in ("paie_valider", "paie_refuser"):
         p = sql("select id,uid,montant,credits,statut from paiements where id=?", (ent(c.get("id")),)).fetchone()
         if not p or p[4] == "valide" or (op == "paie_refuser" and p[4] != "attente"): return 404, {"error": "Paiement introuvable ou déjà traité."}
@@ -3872,7 +3989,7 @@ def admin_api(c, ip):
     if err: return err
     op = str(c.get("op", "")); now = time.time(); auj = datetime.date.today()
     def user(): return sql("select * from users where id=?", (ent(c.get("id")),)).fetchone()
-    if op in ("paie_etat", "paie_valider", "paie_refuser", "credits_offrir", "ultime_offrir", "paie_reglages"): return admin_paiements(c, ip, op)
+    if op in ("paie_etat", "paie_alerte", "paie_valider", "paie_refuser", "credits_offrir", "ultime_offrir", "paie_reglages"): return admin_paiements(c, ip, op)
     if op == "sauvegarde": return admin_sauvegarde(c, ip)
     if op in ("savoirs_liste", "savoir_ajouter", "savoir_valider", "savoir_refuser", "savoir_supprimer"): return admin_savoirs(c, ip, op)
     if op == "notif_etat":

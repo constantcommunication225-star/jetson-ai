@@ -1812,5 +1812,918 @@
 "Tfra.3"
 ],
 "p": 99
+},
+{
+"id": "tp1",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La dissertation philosophique",
+"d": 1,
+"q": "Sujet : Doit-on condamner le progrès technique ?\nConsignes\n1- Cite les différentes composantes de l’introduction.\n2- Rédige une introduction au sujet ci-dessus.",
+"r": "1- Les composantes de l’introduction :\n- l’amorce ;\n- le problème du sujet ;\n- les aspects du problème.\n2- Exemple d’introduction\nL’expérience quotidienne nous révèle le progrès vertigineux des sciences et techniques dans presque toutes les sphères de la vie. Et cela semble confirmer l’idée selon laquelle l’avenir appartient à la science et à la technique. Malheureusement, cette évolution de la technoscience s’accompagne souvent d’une réelle menace pour l’humanité entière. Dès lors, doit-on souscrire à l’idée selon laquelle la technique est nuisible ? Dans quelle mesure la puissance technique constitue-t-elle une menace ? N’est-elle pas au contraire un facteur de développement ?",
+"l": [
+"Tphi.1"
+],
+"p": 3
+},
+{
+"id": "tp2",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La dissertation philosophique",
+"d": 3,
+"q": "Dans le cadre d’un travail de remédiation sur l’élaboration d’une Dissertation philosophique, les élèves de la classe de TA sont soumis au sujet suivant : « Il faut plaindre celui qui vit en société. » Qu’en pensez-vous ?\nDans une production argumentée, donne ton point de vue sur cette question, en précisant chaque étape essentielle du travail préparatoire de l’exercice de la Dissertation philosophique.",
+"r": "Travail au brouillon\n1ère opération : L’Etude parcellaire\nIl faut plaindre : Il est nécessaire d’avoir pitié de ; il est impératif d’avoir de la compassion pour. Celui qui vit en société : Celui qui est avec ses semblables dans un espace organisé par des règles ; celui qui est en communauté ; celui qui est avec les autres.\n2ème opération : La reformulation du sujet\nIl est impératif d’avoir de la compassion pour celui qui vit en société.\n3ème opération : La formulation du problème à analyser\nProblème : Faut-il avoir un sentiment de pitié pour celui qui vit en société ?\n4ème opération : La formulation des aspects du problème\n*En quel sens peut-on dire qu’il faut plaindre celui qui vit en société ?\n*Toutefois ne doit-on pas envier celui qui vit en société ?\n5ème opération : La conception du Plan du Devoir\n6ème opération : La recherche des arguments par Axe\n7ème opération : La recherche des références et/ou des citations philosophiques\nAxe1 : Il faut plaindre celui qui vit en société.\nArg1 : La vie en société est le lieu où la sécurité n’est pas toujours garantie à cause de l’agressivité injustifiée d’autrui et de son hypocrisie.\nCf. Jean Paul SARTRE : « L’enfer c’est les autres ». Huis clos.\nCf. Thomas HOBBES : « L’homme est un loup pour l’homme ». Léviathan.\nArg2 : Le Bonheur de l’homme en société est constamment menacé à cause de ce qu’il doit obéissance stricte aux lois et soumission à l’autorité étatique.\nCf. BAKOUNINE : « L’Etat est un immense cimetière où viennent s’enterrer toutes les manifestations de la vie individuelle ». Etatisme et anarchisme.\nAxe2 : Il faut envier celui qui vit en société.\nArg1 : Celui qui mène une existence communautaire profite de la société pour combler ses déficiences naturelles, à travers l’assistance, la coopération, la collaboration des autres.\nCf. Roger GARAUDY : « L’enfer, c’est l’absence des autres ». Testament philosophique.\nCf. Lucien MALSON : « Les hommes ne sont pas des hommes hors de l’ambiance sociale ».\nLes enfants sauvages.\nArg2 : La société sous la forme moderne, à travers l’Etat et les lois issues de la volonté générale, assure la sécurité, l’épanouissement et la liberté de chaque citoyen.\nCf. Baruch SPINOZA : « La fin de l’Etat est donc en réalité la liberté ». Traité théologico-politique.",
+"l": [
+"Tphi.1"
+],
+"p": 99
+},
+{
+"id": "tp3",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La dissertation philosophique",
+"d": 1,
+"q": "A partir du sujet suivant : Doit-on condamner le progrès technique ?\nAccomplis les tâches ci-après :\n1- Fais son étude parcellaire.\n2- Reformule-le.\n3- Problématise-le.",
+"r": "1- Étude parcellaire\n- Doit-on : a-t-on le droit, est-il normal, faut-il…\n- condamner : blâmer, rejeter, désapprouver.\n- le progrès technique : les avancées, les exploits réalisés par la technique.\n2- Reformulation du sujet : Faut-il blâmer les avancées réalisées par la technique ?\n3- La problématisation du sujet : La technique est-elle nuisible ?\nAspect 1 : En quoi le progrès technique est-il facteur de développement ?\nAspect 2 : Le progrès technique ne suscite-t-il pas des inquiétudes ?",
+"l": [
+"Tphi.1"
+],
+"p": 2
+},
+{
+"id": "tp4",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La dissertation philosophique",
+"d": 3,
+"q": "Structure l’analyse du sujet suivant : Doit-on condamner le progrès technique ?",
+"r": "I- Définition des termes : « Doit-on » : faut-il, a-t-on le droit de ; « condamner » : blâmer, rejeter ; « le progrès technique » : les avancées, les exploits réalisés par la technique.\nII- Problème à analyser : La technique est-elle nuisible ?\nIII- Axes d’analyse et références possibles\nAxe 1 : Le progrès technique est un facteur de développement.\nArgument 1 : il donne à l’homme un pouvoir sur la nature. Cf. René Descartes, Discours de la méthode : la science et la technique nous rendent « comme maîtres et possesseurs de la nature ».\nArgument 2 : il améliore les conditions de vie (santé, transports, communication).\nAxe 2 : Le progrès technique suscite pourtant des inquiétudes.\nArgument 1 : il peut aliéner l’homme : dans le travail mécanisé, l’ouvrier est sacrifié à la machine. Cf. Karl Marx, Manuscrits de 1844.\nArgument 2 : il peut faire reculer les valeurs morales. Cf. François Rabelais, Pantagruel : « Science sans conscience n’est que ruine de l’âme ».\nRéponse au problème : ce n’est pas la technique qu’il faut condamner, mais l’usage que l’homme en fait quand il oublie la morale.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.1"
+],
+"p": 2,
+"neuf": 1
+},
+{
+"id": "tp5",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La dissertation philosophique",
+"d": 1,
+"q": "Parmi les phrases suivantes, relève celles qui correspondent à la reformulation du sujet : « Doit-on condamner le progrès technique ? »\na- L’essor de la technique doit-il susciter la crainte ?\nb- A-t-on des raisons de se féliciter des prouesses de la technique ?\nc- Est-il nécessaire de craindre les avancées réalisées par l’ensemble des procédés scientifiques employés dans l’investigation et la transformation de la nature ?",
+"r": "Les phrases a et c : elles demandent, comme le sujet, s’il faut rejeter ou craindre le progrès technique.\nLa phrase b ne convient pas : elle demande si l’on peut se féliciter de la technique ; elle change le sens du sujet.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.1"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp6",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Le commentaire de texte philosophique",
+"d": 1,
+"q": "Relie chaque item à la question qui lui correspond.\nItems : Thème ; Problème ; Thèse ; Intention ; Enjeu ; Structure logique ; Démarche argumentative.\nQuestions :\na- Quel est l’objectif immédiat de l’auteur ?\nb- Qu’y a-t-il à gagner dans la résolution du problème ?\nc- De quelle manière le problème est-il traité ?\nd- De quoi est-il question dans le texte ?\ne- De quoi s’agit-il dans le texte ?\nf- Quelle est la position de l’auteur ?\ng- Quelles sont les étapes de l’argumentation ?",
+"r": "Thème : De quoi s’agit-il dans le texte ? (e)\nProblème : De quoi est-il question dans le texte ? (d)\nThèse : Quelle est la position de l’auteur ? (f)\nIntention : Quel est l’objectif immédiat de l’auteur ? (a)\nEnjeu : Qu’y a-t-il à gagner dans la résolution du problème ? (b)\nStructure logique : Quelles sont les étapes de l’argumentation ? (g)\nDémarche argumentative : De quelle manière le problème est-il traité ? (c)\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.2"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp7",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance de l’homme",
+"d": 1,
+"q": "Mets une croix en face de la pensée qui justifie que l’homme est violent.\n1- « L’homme n’est point cet être débonnaire, au cœur assoiffé d’amour, dont on dit qu’il se défend quand on l’attaque, mais un être au contraire qui doit porter au compte de ses données instinctives une bonne somme d’agressivité »\n2- « La violence est dans la société et non ailleurs »\n3- « La violence engendre la violence »",
+"r": "La pensée 1. Elle est de Sigmund Freud (Malaise dans la civilisation) : l’agressivité fait partie des « données instinctives » de l’homme ; elle est donc en lui.\nLa pensée 2 place la violence dans la société, pas dans l’homme ; la pensée 3 parle seulement de l’enchaînement des violences.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.3"
+],
+"p": 2,
+"neuf": 1
+},
+{
+"id": "tp8",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance de l’homme",
+"d": 3,
+"q": "Dans le cadre d’un travail de recherches sur la connaissance de l’homme, les élèves de la Terminale A sont soumis au sujet suivant : L’inconscient abolit- il la responsabilité humaine ?\nDans une production argumentée, donne ton point de vue sur cette question.",
+"r": "I- Définition des termes et expressions essentiels du sujet\nL’inconscient : l’ensemble des actes qui échappent à la conscience ; Instance psychique qui est le siège des pulsions et désirs refoules\nAbolir : supprimer, rendre caduc, rendre illusoire\nLa responsabilité de l’homme : le fait que l’homme réponde de ses actes, assume ses actes\nII- PROBLEME A ANALYSER\nL’inconscient rend-il illusoire la responsabilité humaine ?\nL’avènement de l’inconscient excuse-t-elle l’homme de tous ses actes ?\nIII- AXES D’ANALYSE ET REFERENCES POSSIBLES\nAxe1 : la présence de l’inconscient agit sur la responsabilité humaine.\nL’inconscient détermine les actes de l’homme au détriment de la conscience\nCf Freud « la conscience n’est pas toujours maitre dans sa propre maison »\nAvec l’avènement de l’inconscient l’homme pose des actes involontaires dont il ne peut rendre compte.\nCf. Paul Valéry « la conscience règne mais ne gouverne pas »\nAxe2 : La responsabilité de l’homme demeure malgré la présence de l’inconscient.\nL’inconscient étant une partie de l’homme ; il doit assumer ses manifestations en toute responsabilité\nCf. J P Sartre pour qui l’alibi de l’inconscient conduit à la mauvaise foi\nLa présence de l’inconscient ne supprime pas la conscience\nCf. Alain « Il n’y a pas d’inconvénient à employer couramment le terme d’inconscient (…), mais si on le grossit, alors commence l’erreur, et bien pis, c’est une faute » Eléments de Philosophie",
+"l": [
+"Tphi.3"
+],
+"p": 3
+},
+{
+"id": "tp9",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance de l’homme",
+"d": 1,
+"q": "Relève parmi ces citations celles qui justifient que l’homme n’est pas totalement libre.\n1- « La conscience règne mais ne gouverne pas »\n2- « Le moi n’est pas maître dans sa propre maison »\n3- « L’homme subit le déterminisme psychologique »\n4- « L’inconscient est de la mauvaise foi »",
+"r": "Les citations 1, 2 et 3 : elles disent que l’homme est commandé, en partie, par ce qui échappe à sa conscience (Paul Valéry pour la 1, Sigmund Freud pour la 2).\nLa citation 4 résume l’idée de Jean-Paul Sartre : l’inconscient est un prétexte ; pour lui, l’homme reste libre.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.3"
+],
+"p": 3,
+"neuf": 1
+},
+{
+"id": "tp10",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance de l’homme",
+"d": 1,
+"q": "Mets VRAI (V) ou FAUX (F) devant chaque définition de la liberté.\n1- La liberté est la capacité qu’a l’homme sain ou malade de faire ce qu’il veut.\n2- État de l’être qui n’obéit qu’à sa volonté indépendamment de toute contrainte extérieure.\n3- Le fait d’accepter volontairement d’être guidé dans sa vie par un directeur de conscience.",
+"r": "1- Faux : être libre, ce n’est pas faire tout ce qu’on veut ; c’est agir de façon consciente et responsable.\n2- Vrai : c’est la définition du cours (s’autodéterminer, n’obéir qu’à sa volonté).\n3- Faux : celui qui se laisse guider par un autre ne décide plus par lui-même.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.3"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp11",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance de l’homme",
+"d": 1,
+"q": "Voici un ensemble de propositions relatives à la notion de conscience. Inscris VRAI (V) ou FAUX (F).\n1- La conscience est une instance psychique qui permet à l’homme d’agir librement.\n2- La conscience est une faculté que l’homme et l’animal ont en commun.\n3- La conscience définit l’homme.\n4- La conscience est la seule réalité du psychisme humain.\n5- La conscience est une faculté qui permet à l’homme de se connaitre et d’agir en connaissance de cause.\n6- La conscience implique la mémoire et la liberté.\n7- La conscience s’oppose à la mémoire et à la liberté.",
+"r": "1- Vrai.\n2- Faux : la conscience est la faculté qui distingue l’homme des autres êtres vivants.\n3- Vrai : l’homme est défini comme un être conscient.\n4- Faux : il y a aussi l’inconscient (Freud).\n5- Vrai.\n6- Vrai : pour Bergson, « Toute conscience est donc mémoire », et elle « témoigne de notre liberté ».\n7- Faux : elle les suppose, elle ne s’y oppose pas.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.3"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp12",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance de l’homme",
+"d": 3,
+"q": "Dans le cadre d’un travail de recherches sur la connaissance scientifique, le sujet suivant est soumis aux élèves de la Terminale A : Une connaissance scientifique du vivant est-elle possible ?\nDans une production argumentée, donne ton point de vue sur cette question.",
+"r": "I- DEFINITION DES TERMES ET EXPRESSIONS ESSENTIELS\nUne connaissance scientifique : un savoir rationnel, objectif, vérifié par une méthode (observation, hypothèse, expérience).\nLe vivant : l’être doué de vie, c’est-à-dire un organisme autonome qui se nourrit, respire, se reproduit et se répare lui-même.\nEst-elle possible : peut-on y parvenir, est-elle réalisable.\nII- PROBLEME A ANALYSER\nPeut-on étudier l’être vivant avec la même objectivité que la matière ?\nIII- AXES D’ANALYSE ET REFERENCES POSSIBLES\nAxe 1 : La connaissance scientifique du vivant est possible.\nArgument 1 : le vivant est aussi un corps ; il obéit aux lois de la physique et de la chimie. Cf. René Descartes, qui compare le corps à une machine (le mécanisme).\nArgument 2 : une science, la biologie, l’étudie avec ses méthodes : l’anatomie, la dissection, la vivisection, l’expérimentation. Cf. Claude Bernard, Introduction à l’étude de la médecine expérimentale.\nExemple : les vaccins et les médicaments montrent que cette connaissance est efficace.\nTransition : Mais un être vivant est-il un objet comme les autres ?\nAxe 2 : Cette connaissance rencontre des limites.\nArgument 1 : le vivant est un tout qui s’organise lui-même ; la machine, elle, dépend de l’homme. Cf. Emmanuel Kant, Critique de la faculté de juger : « un être organisé n’est pas une simple machine » ; Georges Canguilhem, La connaissance de la vie (autoconstitution, autorégulation, autoréparation).\nArgument 2 : on ne peut pas tout expérimenter sur le vivant, surtout sur l’homme, sans porter atteinte à sa dignité : c’est le rôle de la bioéthique. Cf. François Rabelais : « Science sans conscience n’est que ruine de l’âme ».\nConclusion : La connaissance scientifique du vivant est possible, et la biologie le prouve ; mais elle reste incomplète et doit respecter la dignité de l’être vivant.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.3"
+],
+"p": 99,
+"neuf": 1
+},
+{
+"id": "tp13",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La vie en société",
+"d": 1,
+"q": "Parmi les propositions suivantes, coche celle qui convient à la définition exacte de la société.\n- La société est l’ensemble des infrastructures économiques d’un Etat.\n- La société regroupe l’ensemble des hommes et des animaux d’un Etat.\n- La société désigne un ensemble organisé et structuré de valeurs morales.\n- La société renvoie à un ensemble d’individus entre lesquels existent des rapports organisés et garantis par des institutions.\n- La société regroupe autrui et moi.",
+"r": "La quatrième proposition : la société renvoie à un ensemble d’individus entre lesquels existent des rapports organisés et garantis par des institutions. C’est la définition du cours : une communauté d’individus ayant des rapports organisés.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.4"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp14",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La vie en société",
+"d": 3,
+"q": "A la fin de la leçon portant sur la vie en société, les élèves de ta classe sont invités à réfléchir sur le sujet suivant : Autrui est-il absolument mon ennemi ?\nDans une production argumentée, donne ton point de vue sur cette question.",
+"r": "I – DEFINITION DES EXPRESSIONS ET TERMES ESSENTIELS\n• Autrui : mon semblable, mon prochain.\n• Absolument : forcément, toujours.\n• Ennemi : celui qui cherche à me nuire, à me détruire.\nII – PROBLEME A ANALYSER\nAutrui est-il nécessairement nuisible ?\nIII– AXES D’ANALYSE ET REFERENCES POSSIBLES\nAxe 1 : Autrui se présente comme mon ennemi\nArgument 1- Autrui est source de gêne et d’angoisse car sa présence, son regard, ses actes etc., m’obligent à renoncer à mes désirs et envies et me dépouillent de mes capacités.\nCf. SARTRE, L'être et le néant : « Je saisis le regard de l'autre au sein même de mon acte, comme solidification et aliénation de mes propres possibilités ».\nCf. Jean Paul SARTRE, Huis-clos : « L’enfer, c’est les autres ».\nArgument 2- Autrui est un être égoïste qui vise à m’instrumentaliser, me nuire voire me détruire au profit de ses intérêts.\nCf. NIETZSCHE, Par-delà le Bien et le Mal « Vivre c’est essentiellement dépouiller, blesser, violenter le faible et l’étranger… »\nCf. Sigmund FREUD, Malaise dans la civilisation : « l'homme n'est point cet être débonnaire, (…). Il est tenté de satisfaire son besoin d’agression aux dépens de son prochain. »\nAxe 2 : Autrui est indispensable\nArgument 1 : L’homme est un être naturellement porté à vivre en société.\nCf. ARISTOTE, Politique : « L’homme est par nature un animal politique. »\nArgument 2 : Le prochain est indispensable à mon humanisation et à ma réalisation car, coupé du milieu social, je reste un simple animal.\nCf. Seydou Badian, Sous l’orage « L’homme n’est rien sans les autres »\nArgument 3 : Autrui est une source d’enrichissement.\nCf. SAINT-EXUPERY, Terre des hommes : « Si tu diffères de moi, mon frère, loin de me léser, tu m'enrichis »",
+"l": [
+"Tphi.4"
+],
+"p": 3
+},
+{
+"id": "tp15",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La vie en société",
+"d": 1,
+"q": "Coche la bonne définition du droit parmi les propositions suivantes. Le droit se définit comme :\na- L’ensemble des droits et devoirs régissant la vie sociale.\nb- L’ensemble des droits de l’homme.\nc- Ce qui est juste et honnête.\nd- Ce à quoi j’ai droit.",
+"r": "La proposition a : le droit est l’ensemble des lois et des règles qui organisent la vie en société. Les droits de l’homme n’en sont qu’une partie ; ce qui est juste et honnête relève de la justice et de la morale.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.4"
+],
+"p": 2,
+"neuf": 1
+},
+{
+"id": "tp16",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La vie en société",
+"d": 1,
+"q": "Voici une liste de mots : des virtualités - politique - la liberté. Complète les phrases suivantes avec les mots qui conviennent « La fin de l’Etat est donc en réalité……………. »\n« L’homme est par nature un animal ……………………... »\n« Avant la rencontre d’autrui et du groupe, l’homme n’est rien d’autre que…………. aussi légères qu’une transparente vapeur »",
+"r": "« La fin de l’Etat est donc en réalité la liberté. » (Spinoza)\n« L’homme est par nature un animal politique. » (Aristote)\n« Avant la rencontre d’autrui et du groupe, l’homme n’est rien d’autre que des virtualités aussi légères qu’une transparente vapeur. » (Lucien Malson)\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.4"
+],
+"p": 2,
+"neuf": 1
+},
+{
+"id": "tp17",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La vie en société",
+"d": 3,
+"q": "Dans le cadre de la vie en société le sujet suivant t’est soumis : Une société sans lois est-elle envisageable ? Fais-en une production argumentée.",
+"r": "I- DEFINITION DES EXPRESSIONS ET TERMES ESSENTIELS\n• Une société : une communauté, une association humaine ; et par extension la vie sociale.\n• Sans : dépourvue de, en l’absence de\n• Lois : Ensemble de règles censées régir l’activité et les comportements dans une société ou un groupe donné.\n• Envisageable : réalisable, possible à vivre, imaginable.\nII- PROBLEME A ANALYSER\n• La vie sociale est-elle possible en l’absence des lois entendues comme ensemble de règles censées régir l’activité et le comportement ?\n• Les lois en tant qu’ensemble de règles censées régir l’activité et le comportement, sont-elles nécessaires à la vie sociale ?\nIII- AXES D’ANALYSE ET REFERENCES POSSIBLES\n- Axe 1 : On peut se passer des lois\n- les hommes étant naturellement bons, il leur est possible de vivre en bonne intelligence et dans la paix sans qu’on les y contraigne. (Cette idée est le principe fondateur de l’anarchisme.)\nCf. Jean Jacques ROUSSEAU, Discours sur l'origine et les fondements de l'inégalité parmi les hommes : « L'homme est naturellement bon ».\n- La loi en tant qu’expression de la domination, de la contrainte extérieure est vécue comme une obstruction à la volonté individuelle. L’Etat, la religion, etc, qui prennent appui sur la loi introduisent l’aliénation et le malaise dans la vie sociale.\nCf. Mikhaïl Aleksandrovitch BAKOUNINE, Aux compagnons de l’Association internationale des Travailleurs au Locle et à la Chaux-de Fonds, Quatrième lettre (28 avril 1869) : « L’État, (…) par son principe même, est un immense cimetière où viennent se sacrifier, mourir, s’enterrer toutes les manifestations de la vie individuelle et locale ».\n- Contrairement aux discours démagogiques qui la présentent comme l’expression de l’intérêt général, la loi ne représente en réalité que les intérêts de la classe dominante, du pouvoir,\nCf. Thomas Hobbes, Du citoyen : « la justice ou l’injustice viennent du droit de celui qui gouverne».\n- Axe 2 : La loi est indispensable à la vie sociale.\n- En l’absence de lois, c’est l’état de nature, un état sujet au désordre, l’anarchie car l’égoïsme naturel des hommes les pousserait à n’admettre que le droit du plus fort, la loi de la jungle, synonyme d’Etat de non-droit.\nCf. John LOCKE, Traité du gouvernement civil : L’insécurité de l’état de nature « quelque libre qu’elle soit, est pleine de crainte, et exposée à de continuels dangers ».\n- La loi, en tant que l’émanation de la conscience et l’intelligence d’une société, favorise l’harmonie dans la vie sociale en établissant un accord minimal sur les règles de vie commune afin d’arbitrer pacifiquement les différends éventuels.\nCf. KANT, Métaphysique des mœurs « Le droit est l'ensemble des conditions qui permettent à la liberté de chacun de s'accorder avec la liberté de tous ».\nDéclaration des droits de l'Homme et du Citoyen du 26 août 1789, article 4 : « La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui ».\n- En tant que son application, la justice n’est pas possible sans la loi qui lui donne sens et existence. En fondant la société sur l’équité et le respect de la dignité de chacun, la loi est facteur de liberté. ROUSSEAU, Lettres écrites de la montagne : « Il n’y a point de liberté sans lois ».",
+"l": [
+"Tphi.4"
+],
+"p": 2
+},
+{
+"id": "tp18",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Dieu et la religion",
+"d": 1,
+"q": "Pour définir l’idée de Dieu et la religion, 4 propositions sont faites ci-dessous. Écris Vrai si la proposition est vraie ou Faux si elle est fausse.\n1- La religion est une institution sociale basée sur la croyance en Dieu.\n2- Dieu est l’objet d’admiration des chrétiens et des musulmans seulement.\n3- Dieu est le fondement de la religion, il est l’Alpha et l’Omega.\n4- La religion se rapporte à des croyances et à des pratiques ayant l’homme pour objet.",
+"r": "1- Vrai : c’est la définition d’André Lalande.\n2- Faux : tous les croyants, quelle que soit leur religion, vénèrent Dieu.\n3- Vrai.\n4- Faux : les croyances et les pratiques religieuses ont Dieu pour objet.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.5"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp19",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Dieu et la religion",
+"d": 3,
+"q": "Dans le cadre d’une réflexion sur l’idée de Dieu et la religion, les élèves de la Terminale sont soumis au sujet suivant : Doit-on redouter la croyance religieuse ?\nDans une production argumentée, donne ton point de vue sur cette question.",
+"r": "I- DEFINITION DES TERMES ET EXPRESSIONS ESSENTIELS DU SUJET\nDoit-on : faut-il, est-il nécessaire de….\nRedouter : craindre sérieusement et fortement, avoir une grande peur\nLa croyance religieuse : la croyance en la divinité ; la foi religieuse\nII- PROBLÈME À ANALYSER\nQuel regard doit-on porter sur la religion ?\nIII- AXES D’ANALYSE ET REFERENCES POSSIBLES\nAxe 1 : il faut redouter la foi religieuse\nArgument 1 : la religion est un obstacle à la liberté et à l’épanouissement de l’homme.\nCf. Feuerbach : « l’aliénation majeure est l’idée de Dieu dont les règles ont privé l’homme de sa liberté ». L’essence du christianisme\nCf. Karl Marx : « la religion est l’opium du peuple». Critique de la philosophie du droit de Hegel\nArgument 2 : la religion entretient le fanatisme religieux qui débouche sur la guerre.\nCf. Rouhala Khomeini : « la religion d’où la guerre est absente est une religion incomplète ». Extrait d’un discours prononcé le 12 décembre 1984 à l’occasion de la fête anniversaire de Mahomet. Le nouvel observateur\nAxe d’analyse 2 : la religion édifie l’homme.\nArgument 1 : la religion est une réponse à l’angoisse existentielle\nCf. Henri Bergson : « A l’idée que la mort est inévitable, la religion oppose l’image d’une continuation de la vie après la mort ». Les deux sources de la morale et de la religion\nArgument 2 : la religion rend vertueux, elle éduque l’homme, consolide les rapports entre les hommes...\nCf. Proudhon, C’est la religion « qui cimenta les fondements des sociétés, qui donna l’unité et la personnalité aux nations.» De la création de l’ordre dans l’humanité ou principe d’organisation politique\nArgument 3 : La religion est inhérente à la nature de l’homme. L’homme est naturellement porté vers la religion. Laquelle religion lui confère quiétude, assurance, accomplissement de soi.\nCf. Hegel : «L’homme, seul être doué de raison est aussi le seul animal religieux.» Phénoménologie de l’esprit\nCf. Gabriel Marcel: « L’humain n’est authentiquement l’humain que là où il est soutenu par l’armature incorruptible du sacré. » Homo viator\nCf. Blaise PASCAL : « Pesons le gain et la perte, en prenant croix que Dieu est. Estimons ces deux cas : si vous gagnez, vous gagnez tout ; si vous perdez, vous ne perdez rien. Gagez donc qu’il est, sans hésiter.» Pensées",
+"l": [
+"Tphi.5"
+],
+"p": 3
+},
+{
+"id": "tp20",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Dieu et la religion",
+"d": 1,
+"q": "Réponds par vrai ou faux.\n1- Pour KANT l’idée ou le concept de Dieu coïncide avec son existence.\n2- Pour KANT toute preuve de l’existence de Dieu relève de l’imagination.\n3- Pour FEUERBACH la théologie est une anthropologie.",
+"r": "1- Faux.\n2- Vrai.\n3- Vrai.",
+"l": [
+"Tphi.5"
+],
+"p": 1
+},
+{
+"id": "tp21",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Dieu et la religion",
+"d": 1,
+"q": "Relie les citations suivantes à leurs auteurs : VOLTAIRE ; GABRIEL MARCEL ; PASCAL ; HEGEL.\n1- « L’homme devient authentiquement humain lorsqu’il est soutenu par l’armature incorruptible du sacré. »\n2- « Pesons le gain et la perte, en prenant croix que Dieu est. Estimons ces deux cas : si vous gagnez, vous gagnez tout ; si vous perdez, vous ne perdez rien. Gagez donc qu’il est, sans hésiter. »\n3- « Si Dieu n’existait pas, il aurait fallu l’inventer. »\n4- « (…) La religion est la vraie libération de l’homme. »",
+"r": "1- Gabriel Marcel.\n2- Blaise Pascal.\n3- Voltaire.\n4- Hegel.",
+"l": [
+"Tphi.5"
+],
+"p": 2
+},
+{
+"id": "tp22",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Dieu et la religion",
+"d": 3,
+"q": "Karl MARX, se prononçant sur la religion a dit ce qui suit : « la religion est l’opium du peuple » A travers une production argumentée, donne ta position sur cette pensée.",
+"r": "I- DEFINITION DES TERMES ET EXPRESSIONS ESSENTIELS\nLa religion : une institution sociale fondée sur la croyance en Dieu et sur des pratiques communes.\nL’opium : une drogue qui calme la douleur, mais qui endort et rend dépendant.\nLe peuple : ici, les classes pauvres et dominées de la société.\nReformulation : la religion endort le peuple ; elle lui fait oublier sa misère sans la supprimer.\nII- PROBLEME A ANALYSER\nLa religion empêche-t-elle l’homme de se libérer ?\nIII- AXES D’ANALYSE ET REFERENCES POSSIBLES\nAxe 1 : La religion peut endormir et aliéner l’homme.\nArgument 1 : l’homme se soumet à des représentations qu’il a lui-même créées. Cf. Karl Marx, L’Idéologie allemande : « Créateurs, ils se sont inclinés devant leurs propres créations » ; Feuerbach, L’essence du christianisme.\nArgument 2 : en promettant le bonheur après la mort, elle peut pousser à accepter l’injustice au lieu de la combattre. Cf. Karl Marx, Critique de la philosophie du droit de Hegel.\nTransition : Mais la religion n’est-elle qu’une illusion qui endort ?\nAxe 2 : La religion peut aussi élever et libérer l’homme.\nArgument 1 : elle apaise l’angoisse de la mort et donne l’espérance. Cf. Henri Bergson, Les deux sources de la morale et de la religion.\nArgument 2 : elle unit les hommes et leur enseigne l’amour du prochain et le partage. Cf. Proudhon : c’est la religion « qui cimenta les fondements des sociétés ».\nArgument 3 : elle peut être un chemin de liberté. Cf. Hegel : « La religion est la vraie libération de l’homme ».\nConclusion : La pensée de Marx met en garde contre une religion qui sert à dominer. Mais vécue librement et avec esprit critique, la religion peut aider l’homme à vivre et à agir.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.5"
+],
+"p": 99,
+"neuf": 1
+},
+{
+"id": "tp23",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "L’histoire et l’humanité",
+"d": 1,
+"q": "Relève parmi les assertions suivantes celles qui soutiennent que l’homme est agent de l’histoire. Les hommes qui sont les créatures de Dieu ne peuvent s’affranchir du plan préétabli par le créateur.\nL’homme est le maître ou l’agent de son devenir « L’essence précède l’existence »\nL’histoire n’est rien d’autre que l’œuvre de l’homme en clouant au pilori le détermine historique.\nL’Idée est en vérité ce qui mène les peuples et le monde.",
+"r": "Deux assertions conviennent :\n- « L’homme est le maître ou l’agent de son devenir » ;\n- « L’histoire n’est rien d’autre que l’œuvre de l’homme (…) » : elle rejette le déterminisme historique.\nLes autres soumettent l’homme à Dieu (le plan du créateur), à une nature fixée d’avance (« L’essence précède l’existence ») ou à l’Idée (Hegel).\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.6"
+],
+"p": 2,
+"neuf": 1
+},
+{
+"id": "tp24",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "L’histoire et l’humanité",
+"d": 1,
+"q": "Choisis les arguments qui peuvent être illustrés par cette assertion : « Si tu diffères de moi mon frère, loin de me léser, tu m’enrichis »\na- La culture est un facteur de division entre les peuples.\nb- Toute forme de culture a des traits rudimentaires qui peuvent être polis par les productions novatrices d’une tradition différente.\nc- L’humanité est une totalité qui se construit dans la diversité des peuples, des hommes et des cultures.",
+"r": "Les arguments b et c : pour Antoine de Saint-Exupéry (Terre des hommes), la différence de l’autre est une richesse.\nL’argument a dit le contraire : il fait de la culture une cause de division.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.6"
+],
+"p": 3,
+"neuf": 1
+},
+{
+"id": "tp25",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "L’histoire et l’humanité",
+"d": 1,
+"q": "Désigne l’auteur de chacune de ces citations : J.-J. Rousseau ; B. Pascal ; L. S. Senghor ; E. Kant.\n1- « L’humanité désigne toute la suite des hommes à travers les générations pour apparaître comme un même individu qui apprend continuellement et se transforme sans cesse ».\n2- « L’homme ne peut devenir homme que par l’éducation. Et l’éducation fait faire à la nature un pas vers la perfection. »",
+"r": "1- Blaise Pascal.\n2- Emmanuel Kant.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.6"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp26",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "L’histoire et l’humanité",
+"d": 3,
+"q": "Dans le cadre d’une réflexion sur l’impact des diversités culturelles, les élèves des Terminales A sont soumis au sujet suivant : La pluralité des cultures est-elle un obstacle au rapprochement des peuples ?\nDans une production argumentée, donne ton point de vue sur cette question.",
+"r": "I- Définition des termes et expressions essentiels\nLa pluralité des cultures : la diversité culturelle, la différence entre les cultures.\nÊtre un obstacle à : Constituer une entrave à, s’opposer à, compromettre.\nRapprochement des peuples : l’unité du genre humain, l’égalité entre les hommes.\nII- Problème à analyser\nL’égalité entre les hommes est-elle une illusion ?\nIII- Axes d’analyse et références possibles.\nAxe 1 : La diversité culturelle ne favorise pas l’unité du genre humain.\nArgument 1 : Les différences culturelles sont sources de conflits entre les hommes.\nCf. Claude Lévi-Strauss dans Race et culture : « L’attitude la plus ancienne, et qui repose sans doute sur des fondements psychologiques solides, consiste à répudier purement et simplement les formes culturelles : morales, religieuses, sociales, esthétiques, qui sont les plus éloignées de celles auxquelles nous nous identifions. »\nArgument 2 : La multiplicité des cultures engendre l’ethnocentrisme et le complexe de supériorité des peuples dits évolués sur les autres.\nCf. HEGEL, La Raison dans l’histoire.\nCf. Jules Ferry dans son discours sur l’expansion coloniale devant la chambre des députés le 28 juillet 1885 : « il faut dire ouvertement que les races supérieures ont un droit vis-à-vis des races inférieures. Elles ont le devoir de civiliser les races inférieures.»\nAxe 2 : La pluralité culturelle peut être facteur de rapprochement entre les peuples.\nArgument 1 : L’humanité se définit comme l’ensemble de tous les hommes ou de tous les peuples malgré leurs différences de races ou de cultures. La multiplicité des cultures est la richesse du genre humain.\nCf. Auguste COMTE dans Catéchisme positiviste : « Vous devez d’abord définir l’humanité comme l’ensemble des êtres humains, passés, futures et présents ».\nArgument 2 : Le brassage culturel est source d’enrichissement mutuel et permet à l’humanité de progresser.\nCf. Aimé CESAIRE dans Discours sur le colonialisme : « j’admets que mettre les civilisations différentes en contact les unes avec les autres est bien ; que marier des mondes différents est excellent ».\nCf. Saint Exupéry, Terre des hommes : « Si tu diffères de moi, loin de me léser, tu m’enrichis ».\nArgument 3 : Le respect des autres malgré nos différences est une exigence morale.\nCf. Emmanuel KANT : « Agis de telle sorte que tu traites l’humanité aussi bien dans ta personne que dans la personne de tout autre toujours en même temps comme une fin, et jamais simplement comme un moyen ». Fondements de la métaphysique des mœurs.",
+"l": [
+"Tphi.6"
+],
+"p": 3
+},
+{
+"id": "tp27",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "L’histoire et l’humanité",
+"d": 3,
+"q": "Dans l’intention de connaître ton point de vue sur un débat relatif au travail, le sujet suivant t’est proposé : Le travail humanise-t-il ?\nA travers une production argumentée, fais-nous connaître ta position.",
+"r": "I- Définition des termes et expressions essentiels du sujet\nTravail : activité consciente de transformation de la nature et de l’homme, activité de production de biens utiles…\nHumanise : ce qui rend humain, ce qui confère à l’homme de la dignité, de la valeur ; ce qui soustrait l’homme de l’animalité c'est-à-dire qui le met à l’abri des tendances primaires, des penchants animaux\nII- Problème à analyser\nLe travail, activité consciente de production de biens utiles, soustrait-il l’homme à l’animalité ?\nIII- Axes d’analyse et références possibles\nAxe 1 : Le travail, facteur d’humanisation\nArgument 1 : Le travail est une activité consciente ; il est donc une spécificité humaine et de ce fait, distingue l’homme de l’animal qui, à proprement parler, ne travaille pas.\nKARL MARX, Le capital « Le travail est de prime abord, un acte qui se passe entre l’homme et la nature (…) En même temps qu’il agit par ce mouvement sur la nature extérieure et la modifie, il modifie sa propre nature et développe les facultés qui y sommeillent »\nArgument 2 : Le travail comme activité de transformation de la nature et de production de biens utiles, permet à l’homme de satisfaire ses besoins vitaux et d’être ainsi, à l’abri des vices, expression des tendances animales. VOLTAIRE, Candide « Le travail éloigne de nous, trois grands maux : l’ennui, le vice et le besoin … »\nAxe 2 : Dans sa forme moderne le travail aliène et déshumanise l’homme.\nArgument 1 : Avec l’avènement du machinisme (utilisation de la machine) et de la division du travail, le travailleur est entièrement sacrifié à la machine, il perd ainsi toute dignité et toute noblesse. Il est aliéné. KARL MARX, Manuscrits de 1844 « Le travail produit l’ouvrier en tant que marchandise… »\nArgument 2 : Le travail est pénible et même dégradant, surtout dans sa forme artisanale. Il déforme le corps mais aussi l’âme. Le travail est donc non seulement aliénant mais aussi deshumanisant. PLATON, La République « Tout ce qui est artisanal et manœuvrier porte honte et déforme l’âme en même temps que le corps ».\nOn peut voir un troisième axe pour montrer que malgré ses aspects négatifs le travail reste l’activité principale de l’homme. Il socialise l’individu, le raffine physiquement, intellectuellement, moralement. C’est pourquoi le refus de travailler n’a pas de sens, il peut même apparaitre comme un mal, un acte contre nature\nEMMANUEL MOUNIER, Le Personnalisme « tout travail travaille à faire l’homme »",
+"l": [
+"Tphi.6"
+],
+"p": 99
+},
+{
+"id": "tp28",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La valeur de la philosophie",
+"d": 3,
+"q": "Dans l’intention de connaître ton point de vue sur un débat relatif à la philosophie, le sujet suivant t’est proposé : La philosophie est-elle un luxe ?\nA travers une production argumentée, fais-nous connaître ta position.",
+"r": "I- DEFINITION DES TERMES ET EXPRESSIONS ESSENTIELS\n-La philosophie : l’amour de la sagesse, la quête perpétuelle de vérité, la pensée rationnelle éthique\n-Un luxe : ce qui est superflu, un excès, ce qui n’est pas nécessaire, ce qui n’est pas indispensable à la vie, ce dont on peut se passer.\nII- PROBLEME A ANALYSER\nLa philosophie est-elle inutile ?\nIII- AXES D’ANALYSE ET REFERENCES POSSIBLES\nAXE 1 : LA PHILOSOPHIE, UNE ACTIVITE SUPERFLUE\nArgument 1 : A l’origine, la philosophie est une quête de savoirs purs, une quête désintéressée de la vérité. En cela s’adonner à une telle activité parait superflu.\nCf. : Aristote : Les premiers philosophes poursuivaient le savoir : « en vue de connaitre et non pour une fin utilitaire » Métaphysique\nArgument 2 : L’activité philosophique est inachevée\nCf. : J.J. Rousseau : « Tous les philosophes sont des charlatans » Discours sur les sciences et les arts\nArgument 3 : La philosophie se discrédite par son caractère abstrait à la différence de la technoscience qui apporte des solutions concrètes, pratiques aux préoccupations quotidiennes des hommes\nCf. : Karl Marx : « Les philosophes n’ont fait qu’interpréter le monde de diverses manières, ce qui importe à présent, c’est de le transformer » Idéologie Allemande, 11ème Thèse sur Feuerbach\nAXE 2 : LA PHILOSOPHIE, UNE ACTIVITE NECESSAIRE\nArgument 1 : La philosophie, en tant qu’amour de la sagesse aide à acquérir la connaissance au plan individuel et à progresser dans la quête de la vérité sur l’homme\nCf. : Descartes : « C’est proprement avoir les yeux fermés, sans tâcher de ne jamais les ouvrir que de vivre sans philosopher » Principes de la philosophe\nCf. : Jean Piaget : « La philosophie est une prise de position raisonnée par rapport à la totalité du réel, et cette totalité inclut l’ensemble des activités supérieures de l’homme et non pas exclusivement la connaissance » Sagesse et illusion de la philosophie\nArgument 2 : Au plan politique, la philosophie contribue à l’installation de l’ordre et de l’équité\nCf. : Platon : République « Que les philosophes soient rois ou que les rois deviennent philosophes pour mettre fin aux maux de la cité »\nCf. : Descartes : Principes de la philosophie « C’est un gain pour chaque peuple que d’avoir de vrais philosophes »\n(La philosophie par ailleurs, ne saurait, ni être réduite à la philosophie contemplative et à la métaphysique des premiers âges, ni être disqualifiée au regard des prouesses de la technoscience qui, de plus en plus, dévoile ses limites quant à libérer et à rendre les hommes heureux. S’inspirant du quotidien et des préoccupations des hommes, elle apparait comme un phare, une lumière qui éclaire les réflexions, les méditations, les actions et les pratiques humaines pour un bien-être véritable ! La technoscience, quel que soit ses exploits, ne peut absorber la philosophie)\nArgument 3 : En tant qu’art de vivre, la sagesse philosophique conduit au bonheur\nCf. : André Comte-Sponville : « Le but de la philosophie est la sagesse en toute chose, donc le bonheur » Le bonheur, désespérément",
+"l": [
+"Tphi.7"
+],
+"p": 3
+},
+{
+"id": "tp29",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La valeur de la philosophie",
+"d": 1,
+"q": "Relie chacun des mythes ci-dessous à ce qu’il explique.\n1- L’allégorie de la caverne\n2- Le mythe d’Er le pamphylien\n3- Le mythe de l’androgyne\na- Origine des désirs de l’homme\nb- La théorie de la connaissance\nc- La transmigration des âmes",
+"r": "1- b : l’allégorie de la caverne (La République, livre VII) explique la théorie de la connaissance.\n2- c : le mythe d’Er (La République, livre X) explique la transmigration des âmes.\n3- a : le mythe de l’androgyne (Le Banquet) explique l’origine des désirs de l’homme.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.7"
+],
+"p": 3,
+"neuf": 1
+},
+{
+"id": "tp30",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La valeur de la philosophie",
+"d": 1,
+"q": "Choisis la bonne définition du mythe.\na- Le mythe est une affaire d’indigènes sauvages.\nb- Le mythe est inhérent à la culture et aux croyances des peuples.\nc- Le mythe est une histoire racontée aux enfants pour leur divertissement.",
+"r": "La définition b : par le mythe, tous les peuples gardent leurs traditions et expliquent les phénomènes naturels et humains.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.7"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp31",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La valeur de la philosophie",
+"d": 1,
+"q": "Dis de qui est cette pensée : « La raison est la puissance de bien juger et de distinguer le vrai d’avec le faux ».",
+"r": "René Descartes, Discours de la méthode.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.7"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp32",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La valeur de la philosophie",
+"d": 3,
+"q": "Dans le cadre d’un travail de recherche sur les relations entre philosophie et mythe, les élèves de la Terminale A sont soumis au sujet suivant : La philosophie est-elle le mythe épuré ?\nDans une production argumentée, donne ton point de vue sur ce sujet.",
+"r": "I- DÉFINITION DES TERMES ET EXPRESSIONS ESSENTIELS\n-La philosophie : Savoir qui vise à fonder la vérité et la sagesse en raison; réflexion critique et questionnement sur le monde, la connaissance en général et l’existence humaine en particulier.\nLe mythe : Récit imaginaire, symbolique, fabuleux, populaire des origines du monde, de l’humanité ou de leur fin, visant à fournir une explication des phénomènes naturels et humains.\n-Épuré : Rendu pur, éliminé de certains éléments indésirables. Dans ce sujet, être le mythe épuré signifie pour la philosophie, provenir de, résulter de.\nII- PROBLÈME À ANALYSER\nLa philosophie en tant que savoir rationnel et critique provient-elle du mythe considéré comme récit imaginaire d’originaire populaire ?\nIII- AXES D’ANALYSE ET RÉFÉRENCES POSSIBLES\nAXE 1 : En tant que fruit de l’imagination, la connaissance mythique semble s’opposer à la philosophie qui est un savoir rationnel.\n-La philosophie, dans sa démarche, abandonne toute approche théologique et métaphysique du réel pour une approche plus rigoureuse, plus objective et scientifique qui envisage l’étude des vrais principes et des critères objectifs. Le mythe, parce qu’il baigne dans la subjectivité et la métaphysique (il procède pour expliquer les phénomènes naturels et humains par des explications anthropomorphiques dignes d’une mentalité prélogique et préscientifique), ne peut satisfaire à un esprit critique qui est le propre à la philosophie. Cf. Auguste Comte, Discours sur l’esprit positif : Le mythe comme : « l’enfance de l’esprit. »\n-Le récit mythique est dogmatique : on ne le critique pas, on y croit sans démonstration et sans chercher à avoir des preuves. En philosophie, on peut avoir de bons ou de moins bons arguments, mais on ne peut pas avoir de preuves irréfutables. Et là où la philosophie se pose des questions sans prétendre les solutionner, le mythe lui, apporte des réponses à toutes les questions de l’homme pour apaiser sa curiosité. C’est toute l’opposition entre le discours philosophique ou argumentatif (le logos) qui est un discours vérifiable, c’est-à-dire susceptible d’être déclaré vrai ou faux et le récit mythologique (le muthos), au contraire invérifiable. Cf. Luc BRISSON, Platon, les mots et les mythes : « Un récit rapporte des événements comme ils sont censés s'être produits, sans apporter aucune explication (...) En revanche, le discours argumentatif suit un ordre rationnel. L'enchaînement de ses parties se fait selon des règles qui ont pour but de rendre nécessaire sa conclusion. »\nAXE 2 : La philosophie en tant que savoir rationnel résulte du mythe.\n-La philosophie nait du mythe par épuration, en débarrassant celui-ci de l’imaginaire débordant.\nCf. Georges Gusdorf, Mythe et société : « La philosophie naît par épuration du mythe ».\n-Le mythe est la première forme d’expression de la raison. Cf. Jean Pierre VERNANT, Mythe et société : Le mythe est « comme une ébauche de discours rationnel : à travers ses fables, on percevait le premier balbutiement du logos ».",
+"l": [
+"Tphi.7"
+],
+"p": 3
+},
+{
+"id": "tp33",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Progrès et bonheur",
+"d": 1,
+"q": "Relève, parmi les définitions suivantes, celles qui s’appliquent au désir.\na- Attirance sexuelle\nb- Aspiration profonde à posséder quelque chose qui nous manque\nc- Volonté de faire quelque chose\nd- Excès d’émotion qui détourne de la raison\ne- Vive tension vers un objet qu’on imagine source de satisfaction",
+"r": "Les définitions b et e : le désir est l’expression du manque ; désirer, c’est aspirer à posséder quelque chose qui nous manque.\nLa définition c est celle de la volonté ; la d se rapproche de la passion ; la a ne nomme qu’une forme particulière de désir.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.8"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp34",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Progrès et bonheur",
+"d": 3,
+"q": "Dans le cadre d’une réflexion sur le rapport Progrès et bonheur, les élèves de la Terminale A sont soumis au sujet suivant : Le progrès technique éradique-t-il la misère de l’homme ?\nDans une production argumentée, donne ton point de vue sur cette question.",
+"r": "I- Définition des termes et expressions essentiels du sujet\n- Le progrès technique : l’amélioration des moyens d’action, des savoir- faire de l’homme.\n-Eradique-t-il : élimine-t-il, Met-il fin à, supprime-t-il.\n- La misère de l’homme : la souffrance de l’homme, le malheur de l’homme, ensemble de maux ou de difficultés vécus par les hommes.\nII- Problème à analyser\nLa technique réalise-t-elle le bonheur de l’humanité ?\nIII- Axes d’analyse et références possibles\nAxe1 : Le progrès technique contribue au bonheur de l’humanité.\nArgument1 : Le progrès technique a conféré à l’homme un pouvoir sur la nature.\nL’univers a toujours semblé manifester une certaine hostilité à l’égard de l’espèce humaine ; catastrophes, calamités, obstacles naturels, etc. L’homme était condamné à subir la colère de la nature. Mais avec le progrès des techniques, la nature est désormais démystifiée. Dès lors le progrès technique se donne pour dessein, comme l’affirme René Descartes (1596-1650), de ‹‹ nous rendre comme maitres et possesseurs de la nature. ›› Discours de la méthode (VIème partie)\nArgument 2 : le progrès technique améliore les conditions de vie de l’homme.\nL’introduction de la technique dans le travail donnant lieu à l’industrie, améliore les conditions de vie et de travail de l’ouvrier et lui ouvre des perspectives nouvelles d’épanouissement social. On peut noter entre autres ;\n-la production géométrique des biens utiles à la consommation\n-la croissance économique\n-l’augmentation de l’espérance de vie.\nHerbert Marcuse (1898-1979), philosophe et sociologue américain d’origine allemande affirmait ceci : « L’originalité de notre société réside dans l’utilisation de la technologie, plutôt que la terreur, pour obtenir la cohésion des forces sociales dans un mouvement double, un fonctionnalisme écrasant et une amélioration croissante du standard de vie ». L’homme unidimensionnel\nAxe2 : Persistance de la misère en dépit du progrès technique\nArgument 1 : le progrès technique porte atteinte à l’intégrité morale et physique de l’homme.\nLe progrès technique s’accompagne d’une régression intellectuelle et d’un véritable abrutissement collectif. L’utilisation de la puissance extraordinaire de la machine qui parait soumettre la nature, a plutôt entrainé une défiguration de l’humanité et une perte des valeurs morales.\nJean-Jacques Rousseau (1712-1778) soutenait cette idée en ces termes : (…) La dépravation est réelle et nos âmes se sont corrompues à mesure que nos sciences et nos arts se sont avancés à la perfection ». Discours sur les sciences et les arts.\nAlbert Einstein (1879-1955), physicien américain d’origine allemande déclarait ceci : « Toute la technique dont nous chantons les louanges est comme une hache entre les mains d’un criminel. ›› Correspondances\nCF : Les membres de l’Ecole de Francfort\nArgument 2 : Les effets néfastes du progrès technique sur l’écosystème la vie.\nL’utilisation abusive des produits de la technique détruit l’écosystème, pollue l’environnement et engendre des maladies qui réduisent l’espérance de vie de l’homme.\nCf. Michel Henry (1922-2002), philosophe et romancier français, il écrit à ce propos : ‹‹ La technique est l’alchimie ; elle est l’auto-accomplissement de la nature en lieu et place de l’auto accomplissement de la vie que nous sommes. Elle est la barbarie, la nouvelle barbarie de notre temps, en lieu et place de la culture.›› La barbarie (Grasset 1987)\nArgument 3 : Le progrès technique engendre un déséquilibre entre le progrès matériel et le progrès spirituel.\nSelon Henri Bergson (1859-1941), philosophe spiritualiste français, la civilisation technicienne met, au service du corps physique, un pouvoir immense qui lui permet de grossir démesurément pendant que l’esprit demeure chétif. L’humanité devient ainsi puissante mais idiote. Il lui faut alors ‹‹ un supplément d’âme›› dans Les deux sources de la morale et de la religion",
+"l": [
+"Tphi.8"
+],
+"p": 3
+},
+{
+"id": "tp35",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Progrès et bonheur",
+"d": 1,
+"q": "Écris Vrai ou Faux devant chaque proposition.\n1- Le progrès signifie changement graduel en bien ou en mal par amélioration ou aggravation.\n2- Le progrès veut dire changement graduel qui constitue une évolution bénéfique.\n3- D’après Hegel, le progrès est l’œuvre de l’homme lui-même.\n4- Le progrès matériel apporte exclusivement le bonheur à l’homme.\n5- L’humanité ne peut prétendre au bonheur qu’en cherchant à réaliser les deux types de progrès, matériel et spirituel.",
+"r": "1- Faux : le progrès est un passage du bien au mieux, jamais une aggravation.\n2- Vrai.\n3- Faux : c’est l’idée de Karl Marx ; pour Hegel, le progrès est une nécessité historique conduite par l’Esprit.\n4- Faux : le progrès matériel est limité et ne suffit pas.\n5- Vrai.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.8"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp36",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Progrès et bonheur",
+"d": 1,
+"q": "Écris devant chaque définition la notion correspondante : art, travail, technique, imagination.\n1- Capacité à créer des images et à les combiner de manière originale.\n2- Ensemble d’efforts tant physiques qu’intellectuels que l’homme fournit en vue de produire l’utile.\n3- Création du beau.\n4- Ensemble de procédés mis en œuvre pour produire des résultats ou œuvres utilitaires.",
+"r": "1- L’imagination.\n2- Le travail.\n3- L’art.\n4- La technique.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.8"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp37",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Progrès et bonheur",
+"d": 1,
+"q": "Mets Vrai ou Faux devant les assertions suivantes.\n1- L’homme est un « homo faber », un fabricant d’outils, d’instruments.\n2- Selon Platon, l’imagination et l’art, dont les produits ou œuvres sont de pures créations, font progresser l’humanité.\n3- Dans les religions monothéistes, le travail se présente comme une sanction, voire une malédiction suite à la désobéissance d’Adam et Eve.\n4- Aucune société, au risque de périr, ne se livre à l’oisiveté.\n5- Contrairement à la thèse qui voit en l’imagination une copie pâle de la réalité, Bachelard la présente plutôt comme « l’expérience même de l’ouverture, de la nouveauté ».",
+"r": "1- Vrai.\n2- Faux : pour Platon (La République), l’œuvre d’art est une pâle copie de la réalité, éloignée du vrai.\n3- Vrai.\n4- Vrai : une société qui ne travaille plus ne peut plus satisfaire ses besoins.\n5- Vrai.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.8"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp38",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Progrès et bonheur",
+"d": 3,
+"q": "Dans le cadre d’une réflexion sur le rapport progrès bonheur, les élèves de la terminale D sont soumis au sujet suivant :\nLe bonheur est-il accessible à l’homme ?\nDans une production argumentée, donne ton point de vue sur cette question.",
+"r": "1-Définition des termes et expressions essentiels\nLe bonheur : état de satisfaction totale ; de plein épanouissement ; état de bien-être permanent, plénitude.\nAccessible à l’homme : ce que l’homme peut atteindre ; posséder ; obtenir ou réaliser.\n2-Problème à analyser\nLe bonheur est-il réalisable ?\n3-Axes d’analyse et références possibles\nAxe 1 : Le bonheur est accessible à l’homme.\nArgument 1 : Le bonheur réside dans le contentement. Il s’agit de se satisfaire de ce que l’on a, mieux de s’en contenter.\nCf. La Rochefoucauld (1613-1680)\nArgument 2 : Le bonheur va de pair avec une vie vertueuse\nCf. L’Epicurisme- Selon Epicure (341-270 av JC), ce bonheur consiste en l’équilibre de l’âme et le calme de l’esprit. Dans Lettre à Ménécée, il écrit ceci :\n‹‹ Lors donc que nous disons que le plaisir est la fin, nous ne parlons point des plaisirs de sensualité (…) mais nous parlons de l’absence de douleur physique et de l’ataraxie de l’âme.››\nArgument 3 : La satisfaction matérielle contribue au bonheur.\nGrâce aux progrès des techniques et l’invention des arts, les conditions matérielles des hommes s’améliorent quantitativement et qualitativement : pouvoir manger, boire, dormir, se soigner et jouir des plaisirs de la vie ; c’est déjà être heureux.\nJacques Ellul (1912-1994), sociologue français affirmait : ‹‹la technique est le nouveau Dieu qui sauve.›› La technique ou l’enjeu du siècle\nArgument 4 : l’imagination et l’art procurent à l’homme une satisfaction morale et spirituelle. L’art est la production du beau. Ce beau permet de rompre avec la monotonie de la vie et apporte la gaieté, le plaisir et la joie. La contemplation d’une œuvre d’art et l’écoute d’une bonne musique libèrent l’homme des contraintes naturelles de la vie.\nAxe 2 : le bonheur demeure un idéal\nArgument 1 : Le bonheur est un concept difficile à cerner.\nRelatif, subjectif, le bonheur varie en fonction des individus.\nCF Aristote (384-322 av. J.-C) pour qui plaisir, santé et richesse sont autant d’approches du bonheur mais qui, à l’évidence, ne peuvent être toutes satisfaites.\nCF : Jean-Jacques Rousseau (1712-1718) : ‹‹ Nous ne savons ce que c’est que le bonheur ou le malheur absolu. Tout est mêlé dans cette vie ; on n’y goûte aucun sentiment pur, on n’y reste pas deux moments dans le même état. Les affections de nos âmes, ainsi que les modifications de nos corps, sont dans un flux continuel.››, Emile ou de l’éduction\nArgument 2 : Le désir effréné de biens matériels ne garantit pas le bonheur.\nL’accumulation de biens matériels engendre un déséquilibre entre le corps et l’esprit. Les progrès techniques et scientifiques sont à l’origine de la dégradation de nos valeurs morales. Les hommes sont devenus de plus en plus des monstres.\nCf. Henri BERGSON (1859-1941) dans Les deux sources de la morale et de la religion écrit : « A une culture technologique extrêmement poussée, il faut un supplément d’âme ».\nArgument 3 : L’homme est un être de désir.\nL’homme est un être de désir. Or le désir est le sentiment d’un manque perpétuel, d’un vide qui demande d’être comblé suivant ainsi un éternel recommencement. L’homme est donc un être insatiable.\nCf. PLATON : « Le désir est un vase percé qui se vide à mesure qu’on le remplit ».\nCf. Arthur Schopenhauer : ‹ ‹Nous voyons bien alors que la satisfaction que le monde peut donner à nos désirs ressemble à l’aumône donnée aujourd’hui au mendiant et qui le fait vivre assez pour être affamé demain (...) ›› Le monde comme volonté et comme représentation.\nArgument 4 : Le bonheur total ne peut être réalisé\nCF ; Jules RENARD, Journal : « Si l’homme bâtissait la maison du bonheur, la plus grande pièce serait la salle d’attente ».",
+"l": [
+"Tphi.8"
+],
+"p": 3
+},
+{
+"id": "tp39",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Langage et vérité",
+"d": 1,
+"q": "Écris vrai ou faux devant les affirmations suivantes.\n1- La capacité linguistique n’appartient en propre qu’à l’homme, et le distingue de tous les autres vivants.\n2- Le langage est un système de signes et un ensemble de moyens de communication entre les hommes.\n3- La communication animale est un code de signaux identique au langage humain.\n4- Le langage humain est plus riche de significations et surtout, il est capable d’invention et de progrès.",
+"r": "1- Vrai.\n2- Vrai.\n3- Faux : les animaux n’utilisent que des signaux ; ils ne parlent pas au sens humain, car le langage exprime une pensée (Descartes).\n4- Vrai.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.9"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp40",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Langage et vérité",
+"d": 1,
+"q": "Relie chaque citation à l’auteur qui lui correspond. Attention : il y a un auteur de trop.\n1- « Qui connaît les mots, connaît les choses. »\n2- « Ce que l’on conçoit bien s’énonce clairement, Et les mots pour le dire arrivent aisément. »\n3- « C’est dans les mots que nous pensons (…) Ainsi le mot donne à la pensée son existence la plus haute et la plus vraie. »\n4- « Grâce aux dénominations correctes, le langage permet à l’homme d’élaborer une science de la nature et de lui-même. »\na- Thomas HOBBES\nb- Nicolas BOILEAU\nc- PLATON\nd- Friedrich HEGEL\ne- ARISTOTE",
+"r": "1- c : Platon (Le Cratyle).\n2- b : Nicolas Boileau.\n3- d : Friedrich Hegel (La phénoménologie de l’esprit).\n4- a : Thomas Hobbes.\nAristote est l’auteur de trop.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.9"
+],
+"p": 3,
+"neuf": 1
+},
+{
+"id": "tp41",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Langage et vérité",
+"d": 1,
+"q": "Réponds par vrai ou faux aux affirmations suivantes.\n1- La vérité dépend de ce que dit le savant, sans vérification de ses assertions.\n2- Pour le scepticisme, il n’existe pas de vérités objectives.\n3- La vérité s'impose à nous par son apparence, pour les sophistes.",
+"r": "1- Faux : une affirmation n’est vraie que si elle est vérifiée, même quand elle vient d’un savant.\n2- Vrai : le scepticisme (Pyrrhon d’Élis) doute de tout.\n3- Vrai : pour le sophiste Protagoras, « L’homme est la mesure de toute chose » ; est vrai ce qui paraît vrai à chacun.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.9"
+],
+"p": 2,
+"neuf": 1
+},
+{
+"id": "tp42",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Langage et vérité",
+"d": 1,
+"q": "Complète les phrases avec les mots suivants : incommensurable - le sentiment - Le langage.\n………. nous trompera parfois sur le caractère de la sensation éprouvée.\nLa pensée demeure ………. avec le langage.\nLe langage appauvrit ………., lui fait perdre son originalité.",
+"r": "Le langage nous trompera parfois sur le caractère de la sensation éprouvée.\nLa pensée demeure incommensurable avec le langage.\nLe langage appauvrit le sentiment, lui fait perdre son originalité.\n(Idées d’Henri Bergson, Essai sur les données immédiates de la conscience.)\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.9"
+],
+"p": 3,
+"neuf": 1
+},
+{
+"id": "tp43",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Langage et vérité",
+"d": 3,
+"q": "Dans le cadre d’un travail de recherche sur le rapport entre le langage et la vérité, les élèves de la classe de TA sont soumis au sujet suivant : Une pensée cohérente est-elle nécessairement vraie ? Dans une production argumentée, donne ton point de vue sur cette question.",
+"r": "I – Définition des expressions et termes essentiels\nPensée cohérente : - pensée logique, raisonnement logique. La logique est la science des formes nécessaires de la pensée et elle se propose principalement d’établir des règles de déduction des propositions. Argumentation rigoureuse sans contradiction.\nNécessairement : absolument, forcément, inévitablement.\nVraie : conforme à la vérité ; caractère d’une proposition ou d’une représentation qui correspond à un fait.\nII – Problème à analyser\nUn raisonnement logique est-il absolument conforme à la vérité ?\nIII – Axes d’analyse et références possibles\nAxe 1 : La cohérence de la pensée comme critère de la vérité\n- Dans le domaine des sciences formelles, la vérité d’une proposition va de pair avec la forme du discours. Elle est issue de l’accord de la pensée avec elle-même. La vérité dépend absolument de la cohérence logique. Elle ne porte pas sur la réalité ou la matérialité des propositions.\nCf. Aristote dans L’organon ou Descartes, Discours de la méthode.\nCf. ARNAULD ET NICOLE : « La logique est l’art de bien conduire sa raison dans la connaissance des choses ». La logique ou l’art de bien penser, dite Logique de Port-Royal, 1662.\n- Dans les mathématiques, l’axiomatique est une construction totalement formalisée où l’abstraction est complètement réalisée.\nCf. Bourbaki, Éléments de mathématique.\nCf. Robert BLANCHE, L’axiomatique.\nAxe 2 : La cohérence de la pensée ne suffit pas à établir la vérité\n- Si la pensée cohérente est vraie du point de vue de la forme, il en va autrement du point de vue du contenu. Le concept de vérité n’est donc pas nécessairement assujetti à la cohérence de la pensée. (Aristote, exemple du syllogisme)\n- Dans les sciences expérimentales, la vérité consiste plutôt dans la vérification des hypothèses.\nCf. Claude Bernard, Introduction à l’étude de la médecine expérimentale.\nCf. Gaston Bachelard, Le rationalisme appliqué.\n- Nous atteignons le fondement du vrai par le cœur.\nCf. Pascal, Les Pensées « Le cœur a ses raisons que la raison ne connait point […] c’est le cœur qui sent Dieu et non la raison ».",
+"l": [
+"Tphi.9"
+],
+"p": 2
+},
+{
+"id": "tp44",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "Langage et vérité",
+"d": 3,
+"q": "Sujet : Parler, est-ce ne dire que la vérité ?",
+"r": "I- Définitions des termes et expressions essentiels\nParler : Faire usage de la parole ; s’exprimer ; communiquer à travers des mots.\nNe dire que : N’exprimer que ; ne traduire que ; ne se résumer qu’à.\nLa vérité : Caractère de ce qui est vrai ; adéquation de la pensée avec elle-même et avec le réel.\nII- Reformulation du sujet\nFaire usage de la parole traduit-il qu’il y a nécessairement adéquation de la pensée avec elle-même et avec le réel ?\nIII- Problème à analyser\nLe langage exprime-t-il essentiellement le vrai ?\nIV- Axes d’analyses et références possibles\nAXE1 : Le langage exprime le vrai.\nARG1 : Le langage est l’expression de nos pensées.\nCf. Friedrich HEGEL : « C’est dans les mots que nous pensons (…). Ainsi le mot donne à la pensée son existence la plus haute et la plus vraie. » La phénoménologie de l’esprit.\nARG2 : Les mots donnent sens aux choses.\nCf. PLATON : « Qui connaît les mots, connaît les choses. » Le Cratyle.\nAXE2 : La parole est lacunaire dans l’expression de la vérité.\nARG1 : Le discours ne traduit pas toujours la vérité.\nCf. Henri BERGSON : *« Le langage nous trompera parfois sur le caractère de la sensation éprouvée (…) nous échouons à traduire entièrement ce que notre âme ressent : la pensée demeure incommensurable avec le langage. » Essai sur les données immédiates de la conscience.\nARG2 : La parole peut être source d’abus, d’erreurs et même de tromperies.\nCf. La rhétorique chez les Sophistes.\nCf. Le lapsus linguae chez FREUD.",
+"l": [
+"Tphi.9"
+],
+"p": 3
+},
+{
+"id": "tp45",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance scientifique",
+"d": 1,
+"q": "Relie chaque type de connaissance à sa définition.\n1- La connaissance générale\n2- La connaissance philosophique\n3- La connaissance scientifique\na- La connaissance résultant de l’esprit critique\nb- La connaissance provenant de la démonstration\nc- La connaissance résultant du sens commun",
+"r": "1- c : la connaissance générale vient du sens commun, de l’opinion (la doxa, chez Platon).\n2- a : la connaissance philosophique est un savoir critique.\n3- b : la connaissance scientifique est démontrée et vérifiée.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.10"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp46",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance scientifique",
+"d": 1,
+"q": "Écris VRAI si la proposition est juste et FAUX si elle est fausse.\n1- La connaissance scientifique est vulgaire.\n2- La connaissance scientifique est basée sur la vérification expérimentale ou la démarche hypothético-déductive.\n3- La connaissance scientifique est exacte et objective.",
+"r": "1- Faux : la connaissance vulgaire est celle de l’opinion ; la science la dépasse.\n2- Vrai.\n3- Vrai.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.10"
+],
+"p": 1,
+"neuf": 1
+},
+{
+"id": "tp47",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance scientifique",
+"d": 1,
+"q": "Range chaque science ci-dessous dans la catégorie qui lui convient (science expérimentale, science formelle, science humaine) :\nHistoire, Logique, Physique, Sociologie, Psychologie, Mathématiques, Biologie.",
+"r": "Sciences expérimentales : Physique, Biologie.\nSciences formelles : Logique, Mathématiques.\nSciences humaines : Histoire, Sociologie, Psychologie.\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.10"
+],
+"p": 2,
+"neuf": 1
+},
+{
+"id": "tp48",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance scientifique",
+"d": 1,
+"q": "Ton voisin de classe te sollicite car il ne connait pas les étapes d’élaboration de la vérité scientifique. Aide-le à les ordonner convenablement :\nEnoncé de l’hypothèse - Observation du fait - Vérification de l’hypothèse",
+"r": "1. Observation du fait\n2. Enoncé de l’hypothèse\n3. Vérification de l’hypothèse\n(Correction proposée par Jetson AI.)",
+"l": [
+"Tphi.10"
+],
+"p": 2,
+"neuf": 1
+},
+{
+"id": "tp49",
+"niveau": "Terminale",
+"matiere": "Philosophie",
+"series": [
+"A",
+"C",
+"D"
+],
+"lecon": "La connaissance scientifique",
+"d": 3,
+"q": "Dans le cadre d’un travail de recherches sur la connaissance scientifique, le sujet suivant est soumis aux élèves de la Terminale A : Nos connaissances résultent-elles de l’expérience ?\nDans une production argumentée, donne ton point de vue sur cette question.",
+"r": "I. Définition des termes et expressions difficiles et essentiels\n• Nos connaissances : L’ensemble de ce que l’on a appris, les savoirs de l’homme, la vérité, la certitude…\n• résultent-elles de : viennent-elles de, découlent-elles de, ont-elles pour source ou pour origine…\n• l’expérience : connaissances acquises par les sens, ensemble du perçu, connaissances acquises par le vécu et l’habitude…\nII. Problème à analyser\nQuelle est la source de nos connaissances ?\nIII. Axes d’analyse et références possibles\nAxes 1 : Nos connaissances viennent de nos sens\nArgument 1 : Selon l’empirisme nos sens sont l’unique source de nos savoirs ; le contact de nos sens avec les objets, le toucher, le goût suffisent à nous instruire sur les choses. Cf. David Hume, à la question d’où viennent nos connaissances : « Je réponds en un mot : de l’expérience ». Le contact de nos sens avec les objets.\nArgument 2 : Pour les sens commun nos savoirs viennent du vécu quotidien et de l’habitude. Exemple : le ciel sombre est le signe annonciateur de la pluie.\nAxes 2 : Nos connaissances ne viennent pas de nos sens mais de notre raison seule\nArgument 1 : Nos organes de sens ne sont pas toujours fiables.\nCf. Descartes : « Nos sens nous trompent quelque fois. » Méditations métaphysiques\nArgument 2 : Cf. Hegel : « Tout ce qui est réel est rationnel et tout ce qui est rationnel est réel.» Principes de la philosophie du droit\nAxes 3 : La connaissance vient de la collaboration de nos sens avec la raison\nArguments : Les sens donnent un contenu ou de la matière à la raison et la raison à son tour guide les sens. » Cf. Kant : « Sans la sensibilité nul objet ne serait donné et sans entendement nul objet ne serait pensé. Des pensées sans contenus sont vides, des intuitions sans concepts sont aveugles ». Critique de la raison pure\nCf. Claude Bernard : « Le savant complet est celui qui embrasse à la fois la théorie et la pratique expérimentale ». Introduction à l’étude de la médecine expérimentale",
+"l": [
+"Tphi.10"
+],
+"p": 99
 }
 ]

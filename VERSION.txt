@@ -405,3 +405,26 @@ V69 - Réunion des deux conversations : ajouts A47 à A50 (29/12/2026)
 - A50 : 25 crédits offerts à l'inscription (enseignant 40) ; packs 500 F = 80, 1 000 F = 160, 2 000 F = 320, 3 000 F = 480, 5 000 F = 800, 10 000 F = 1 600 ; Agent IA dès 2 000 F (30, 30, 60 ou 90 jours). Des prix déjà enregistrés dans l'administration restent comme ils sont.
 - Écrans de paiement (élève et parent) : tous les packs à partir de 2 000 F sont marqués « Ultime », avec le bon nombre de jours.
 - Gardé : la fenêtre qui redemandait l'école après la connexion reste supprimée ; tout le contenu, les corrigés et les schémas des V60 à V68.
+
+
+V70 - Chaque pack a un nom (29/12/2026)
+- Découverte (500 F), Essentiel (1 000 F), Ultime (2 000 F), Excellence (3 000 F), Élite (4 000 F, nouveau : 640 crédits, Agent IA 30 jours), Champion (5 000 F), Major (10 000 F).
+- Les noms sont sur les écrans de paiement de l'élève et du parent, sur le pack école et dans l'administration, avec les crédits et les jours d'Agent IA. Pour changer un nom : NOMS, en haut de credits_plus.py.
+- Corrigé : la page d'administration « Paiements et crédits » n'avait que 5 lignes de packs ; enregistrer un réglage effaçait le pack de 10 000 F. Il y a maintenant 8 lignes.
+
+
+V71 - Chrono de 5 minutes après un paiement (29/12/2026)
+- Dès que l'élève ou le parent envoie l'ID de la transaction, un chrono de 5 minutes s'affiche. Quand l'administratrice appuie sur « Valider », le compte est rechargé et l'écran change tout seul. Après 5 minutes, le paiement reste en attente : il n'est pas perdu.
+- Bouton « Prévenir Jetson AI sur WhatsApp » avec le message déjà écrit (montant, pack, ID, nom).
+- Administration : alerte avec un son quand un paiement arrive, et le même chrono sur chaque paiement en attente.
+- Corrigé (important) : quand le SMS n'arrivait pas au serveur, le paiement était refusé tout seul après 8 minutes. Avec « Je confirme chaque paiement moi-même », plus rien n'est refusé sans l'administratrice.
+- La durée se change dans credits_plus.py (CHRONO).
+
+
+V72 - Philosophie de Terminale : les 10 leçons et leurs exercices (29/12/2026)
+- Les 10 leçons de Terminale (séries A, C et D) sont dans Jetson AI, avec le texte des cours envoyés : dissertation, commentaire de texte philosophique, connaissance de l'homme, vie en société, Dieu et la religion, histoire et humanité, valeur de la philosophie, progrès et bonheur, langage et vérité, connaissance scientifique.
+- 60 exercices extraits à part : 28 avec la correction du cours, 32 avec une correction proposée par Jetson AI (le cours n'en donnait pas).
+- Méthode : pour la dissertation et le commentaire, Jetson AI suit les leçons 1 et 2 (rédaction, correction, dissertation guidée). La méthode du français n'est plus mélangée à la philosophie.
+- Un sujet donné dans une leçon est reconnu quand l'élève l'écrit. Pour un autre sujet, Jetson AI utilise les passages utiles du cours.
+- La philosophie de Terminale est dans le programme, le suivi des leçons et les séances d'étude.
+Fichiers : corpus.jsonl, jetson_server.py, programme_lecons.json, exercices_maison.json, VERSION.txt.

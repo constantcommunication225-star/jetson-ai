@@ -19,7 +19,7 @@ def ecran(u):
     g = E.G; g["traiter_attentes"](); R = g["reglages_paie"](); L = []
     for i, n, p in E.sql("select u.id,u.nom,u.prenoms from liens l join users u on u.id=l.enfant where l.parent=? and l.statut='accepte' order by u.prenoms", (u[0],)).fetchall():
         L.append({"id": i, "nom": E.prenom(p, n), "solde": g["solde_credits"](i), "ultime": g["ultime_jusqua"](i) if R["actif"] and not R.get("demo") else 0})
-    H = [{"nom": E.prenom(p, n), "francs": m, "credits": c, "statut": s or "valide", "t": t} for p, n, m, c, s, t in E.sql("select u.prenoms,u.nom,p.montant,d.credits,p.statut,d.t from edt_dons d join users u on u.id=d.enfant left join paiements p on p.id=d.pid where d.parent=? order by d.id desc limit 8", (u[0],)).fetchall()]
+    H = [{"nom": E.prenom(p, n), "francs": m, "credits": c, "statut": s or "valide", "t": t, "txid": x if s == "attente" else "", "operateur": o or ""} for p, n, m, c, s, t, x, o in E.sql("select u.prenoms,u.nom,p.montant,d.credits,p.statut,d.t,p.txid,p.operateur from edt_dons d join users u on u.id=d.enfant left join paiements p on p.id=d.pid where d.parent=? order by d.id desc limit 8", (u[0],)).fetchall()]
     return 200, {"actif": bool(R["actif"]) and not R.get("demo"), "enfants": L, "packs": R["packs"], "ultime_pack": max(x["francs"] for x in R["packs"]), "ultime_jours": g["UL_JOURS"], "operateurs": [{k: x.get(k, "") for k in ("id", "nom", "numero", "titulaire")} for x in R["operateurs"] if x["numero"]], "donnables": donnables(u[0]) if R["actif"] else 0, "historique": H, "seuil": SEUIL}
 def payer(u, c, ip):
     e = lien(u, c.get("enfant"))
@@ -34,7 +34,7 @@ def payer(u, c, ip):
         if p and not E.sql("select 1 from edt_dons where pid=?", (p[0],)).fetchone(): E.sql("insert into edt_dons(parent,enfant,pid,credits,t,dit) values(?,?,?,?,?,?)", (u[0], e[0], p[0], p[1], E.time.time(), 1 if p[2] == "valide" else 0))
     n = E.prenom(e[4], e[3])
     if code != 200: return code, rep
-    return 200, {"statut": rep["statut"], "message": "Paiement confirmé : %s reçoit ses crédits." % n if rep["statut"] == "valide" else "Paiement enregistré pour %s. Il est vérifié en quelques minutes : vous recevez un message dès que les crédits sont sur son compte." % n}
+    return 200, {"statut": rep["statut"], "message": "Paiement confirmé : %s reçoit ses crédits." % n if rep["statut"] == "valide" else "Paiement enregistré pour %s. La vérification prend environ 5 minutes : vous recevez un message dès que les crédits sont sur son compte." % n}
 def donner(u, c):
     e = lien(u, c.get("enfant")); n = E.ent(c.get("n"))
     if not e: return 404, {"error": "Choisissez votre enfant."}
