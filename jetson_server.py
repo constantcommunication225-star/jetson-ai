@@ -668,6 +668,7 @@ def chercher(question, niveau="", matiere="", k=6, bonus_type=None, niveau_stric
             if bonus_type and d["type"] in (bonus_type, "sujet", "sujet_bac"): s *= 1.6
             if s1 and d.get("series") and d["niveau"] in ("2nde", "1ère", "Terminale"): s *= 1.8 if s1 in d["series"] else 0.4  # 2nde, Première ET Terminale : la série de l'élève passe devant quand le contenu est marqué par série
             if types_difficulte: s *= 1.5 if d["type"] in types_difficulte else 0.85
+            if d.get("scan"): s *= 0.35  # V83 : texte lu sur des pages scannées (chiffres parfois abîmés) : la leçon propre passe devant
             if d["source"].startswith("BAC/"):  # sujets du BAC : l'année et la série demandées passent devant
                 if annees: s *= 2.5 if any(("BAC " + a) in d["lecon"] for a in annees) else 0.6
                 if series: s *= 2.5 if any(x in re.split(r"[ ,]+", d["lecon"].split("–")[1]) for x in series) else 0.6
@@ -1651,6 +1652,10 @@ def exercice_bac_vise(hist, niveau, matiere):
     ids = [e["exos"][n - 1]] if n and n <= len(e["exos"]) else e["exos"]
     return [DOC_PAR_ID[i] for i in ids if i in DOC_PAR_ID]
 
+REGLE_PHOTO_COURS = """
+
+FIGURES DÉJÀ PLACÉES DANS LES EXTRAITS : une ligne [[PHOTO numéro|titre]] est la vraie figure de la leçon ou de l'exercice. Quand tu donnes, expliques ou corriges ce passage, recopie cette ligne EXACTEMENT (même numéro, même titre), seule sur sa ligne, à l'endroit où l'élève en a besoin : la figure de l'énoncé avec l'énoncé, celle du corrigé avec le corrigé seulement. N'invente jamais un numéro, ne dessine pas une autre figure à la place et n'écris pas « voir la figure » sans mettre cette ligne. Si tu proposes un exercice à chercher, ne montre pas la figure du corrigé avant la réponse de l'élève.
+"""
 REGLE_BAC_VRAI = """
 
 VRAIS SUJETS DU BAC (extraits dont le titre commence par « BAC » ou « Modèle BAC ») : ce sont les énoncés officiels, recopiés fidèlement.
@@ -2680,6 +2685,8 @@ def preparer(corps, uid=None, etudes="", profil=None):
     elif mode == "dissertation" or re.search(r"dissertation|commentaire compose|resume de texte|resume du texte|resumer", fold(recherche)): sys_msg += REGLE_METHODE_FR
     if any(d.get("type") == "sujet" for d in extraits): sys_msg += REGLE_SUJETS
     if any(d.get("type") in ("sujet_bac", "modele_bac") for d in extraits): sys_msg += REGLE_BAC_VRAI
+    _photo_cours = [d for d in extraits[:6] if d.get("lot") == "4e-v83" and "[[PHOTO " in d["texte"]]   # V83 : la figure est déjà écrite à sa place dans la leçon ou l'exercice
+    if _photo_cours: sys_msg += REGLE_PHOTO_COURS
     if cat: sys_msg += cat["regle"]
     dernier = hist[-1]["content"] if hist and isinstance(hist[-1].get("content"), str) else ""
     if not cat and (mode in ("examen", "sujet") or (mode in ("comprendre", "entrainer", "quiz") and re.search(r"sujet|examen blanc|composition|devoir", dernier, re.I))): sys_msg += REGLE_SUJET_OFFICIEL
@@ -2713,15 +2720,19 @@ def preparer(corps, uid=None, etudes="", profil=None):
     # SVT/Physique-Chimie : les schémas/graphiques font partie intégrante de la matière (notion explicite de Marcel) :
     # on les insère automatiquement dans les exercices, l'entraînement et les examens blancs, sans attendre que l'élève les demande.
     auto_fig = _mat_schema and mode in ("comprendre", "entrainer", "exercices", "examen")
+    # V82 : en maths de 1ère, un énoncé qui parle d'une figure (« figure ci-contre », cube, courbe…) arrive avec les figures de SA leçon.
+    _fig_1ere = [(d["niveau"], d["lecon"]) for d in extraits[:3] if d.get("lot") == "1ere-v82" and d["matiere"] == "Mathématiques" and re.search(r"figure|ci-contre|ci-dessous|ci-dessus|ci-après|cube|tétraèdre|pavé|courbe|représentation graphique", d["texte"], re.I)] if mode in ("comprendre", "entrainer", "exercices") and not _mat_schema else []
     fiche_exercices = mode == "exercices"
     sujet_fig = bool(IMGS) and corps.get("canal") != "whatsapp" and (mode in ("sujet", "examen") or (mode in ("comprendre", "entrainer", "quiz") and re.search(r"sujet|examen blanc|composition|devoir|évaluation|evaluation", dernier, re.I)))
-    if IMGS and corps.get("canal") != "whatsapp" and (fiche_cours or (mode not in ("plan", "quiz", "fiche", "expose") + PROF_MODES and (veut_images(hist) or auto_fig))):
+    if IMGS and corps.get("canal") != "whatsapp" and (fiche_cours or (mode not in ("plan", "quiz", "fiche", "expose") + PROF_MODES and (veut_images(hist) or auto_fig or _fig_1ere))):
         _exam_fig = mode == "examen" and auto_fig
         # Examen blanc SVT/PC : la demande (« compose-moi un sujet de SVT ») ne dit rien du contenu ; les schémas sont donc cherchés
         # d'après les extraits dont le sujet va s'inspirer (titres + début des textes), et seulement dans le niveau de l'examen.
         _rech_fig = recherche + (" " + " ".join(d.get("lecon", "") + " " + d.get("texte", "")[:600] for d in extraits[:6]) if _exam_fig else "")
         _fv = [IMG_PAR_ID[int(x)] for x in re.findall(r"\[\[PHOTO (\d+)\|", _vise[0]["texte"]) if int(x) in IMG_PAR_ID][:4] if len(_vise) == 1 else []
         figures = _fv or chercher_images(_rech_fig, extraits, niveau, _mat_img, (8 if _exam_fig else 6) if (fiche_cours or fiche_exercices or _exam_fig) else 4, niveau_strict=_exam_fig)
+        if _photo_cours and not _fv: figures = []   # V83 : sinon la même figure sortirait deux fois
+        if _fig_1ere and not _fv and not veut_images(hist): figures = [f for f in figures if (f["niveau"], f["lecon"]) in _fig_1ere]
         if figures and fiche_cours:
             sys_msg += "\n\nFIGURES DU COURS DISPONIBLES POUR LA FICHE (schémas, figures géométriques, cartes, tableaux tirés des vrais cours) :\n" + "\n".join(
                 "F%d – %s – %s (%s) : %s" % (k + 1, f["legende"] or f["lecon"] or f["matiere"], f["matiere"], f["niveau"], f["contexte"][:160]) for k, f in enumerate(figures)) + "\nLes figures sont jointes en images à la demande : regarde-les. Dans la fiche, place jusqu'à 4 figures qui correspondent VRAIMENT à la leçon demandée (même notion, même niveau), chacune avec [[IMG:F1]] (avec le bon numéro) seul sur sa ligne, à l'endroit exact où elle sert (par exemple sous la définition d'un angle, dans la trace écrite ou dans l'activité), suivie d'une légende d'une ligne. Ne place pas une figure qui ne correspond pas : mieux vaut aucune figure qu'une figure hors sujet. N'écris jamais F1, F2 dans le texte lui-même. Ne commente jamais ton choix de figures, ni celles que tu écartes, ni leur nombre : la fiche commence directement par son titre."
