@@ -140,10 +140,10 @@ def finir(L, c, ip):
     vous = L["role"] in ("parent", "enseignant"); u = u_de(L["uid"]); pin = str(c.get("v", "")).strip()
     if not u or (len(u) > 13 and u[13]): return vers_equipe(L, ["Ce compte ne peut pas être ouvert ici. L’équipe va regarder."])
     if not E.G["PIN_RE"].fullmatch(pin): return 400, {"error": "Le code doit avoir 4 à 6 chiffres."}
-    if len(set(pin)) == 1 or pin in "0123456789" or pin in "9876543210": return 400, {"error": "Ce code est trop facile à deviner. " + ("Choisissez-en" if vous else "Choisis-en") + " un autre."}
+    if E.G["pin_facile"](pin): return 400, {"error": "Ce code est trop facile à deviner. " + ("Choisissez-en" if vous else "Choisis-en") + " un autre."}
     with VER:
         if E.sql("update edt_acces set statut='fini', etape='fini', maj=?, qui=case when qui='' then 'agent' else qui end where id=? and statut in ('ouvert','accepte')", (time.time(), L["id"])).rowcount != 1: return 400, {"error": "Cette demande est terminée."}
-        E.sql("update users set pin=?, pin_essais=0, pin_bloque=0 where id=?", (E.G["hpin"](pin), u[0])); E.sql("delete from sessions where uid=?", (u[0],))
+        E.sql("update users set pin=?, pin_essais=0, pin_bloque=0, pin_tours=0, pin_temp=0 where id=?", (E.G["hpin"](pin), u[0])); E.sql("delete from sessions where uid=?", (u[0],))
     E.G["jrn"](ip, "pin-agent", "uid %d" % u[0]); quand = E.maintenant().strftime("%d/%m à %Hh%M")
     try:
         E.G["notifier"]([u[0]], "🔑 Code secret changé", "%s. %s" % (quand, "Si ce n’est pas vous, prévenez l’équipe tout de suite." if vous else "Si ce n’est pas toi, préviens l’équipe et ton parent tout de suite."), "/#chat", "info")

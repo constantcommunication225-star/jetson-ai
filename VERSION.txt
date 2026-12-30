@@ -573,3 +573,19 @@ V94 – 30/12/2026 – Alerte de paiement sur le téléphone de l'administratric
 - À activer une fois dans Chrome : Administration > Paiements et crédits > Alerte de paiement > Activer, puis « Faire un essai ».
 - Jetson Pro 2.0 (jetson-pro.apk) : s'installe par-dessus la 1.0.
 Fichiers modifiés : admin.html, jetson_server.py, jetson-pro.apk, VERSION.txt.
+
+V95 – 30/12/2026 – Jetson Pro sur l'ordinateur
+- Page d'administration ouverte sur un ordinateur : bouton « Installer Jetson Pro » (Chrome ou Edge).
+- Si Jetson AI est déjà installé dans ce navigateur : double-cliquer sur Installer-Jetson-Pro-PC.bat dans le dossier JetsonAI.
+Fichiers modifiés : admin.html, jetson_server.py, VERSION.txt. Nouveaux : Installer-Jetson-Pro-PC.bat, jetson-pro.ico, pro-192.png, pro-512.png, pro-maskable-512.png. jetson-pro.apk ne change pas.
+
+V96 – 30/12/2026 – Contrôle des 100 failles avant le lancement
+- Codes secrets : protégés par une deuxième clé dans la base ; codes trop faciles refusés (1234, 0000, 1212…) ; blocage de 10, 30, 60 puis 240 minutes ; code temporaire valable 24 heures et à changer à la première connexion ; notification quand le code change.
+- Administration : vérification en deux étapes (Google Authenticator), à activer dans Administration > Sécurité. Téléphone et codes de secours perdus : mettre ADMIN_DOUBLE_OFF=1 dans Render, entrer, désactiver, puis enlever cette variable.
+- Alerte sur ton téléphone quand quelqu'un essaie beaucoup de codes.
+- Connexion fermée après 14 jours sans utilisation. Même réponse pour un compte qui existe ou non.
+- Photos des exposés : vérifiées, lieu et marque du téléphone effacés. PDF des devoirs : refusés s'ils cachent un programme ou un fichier.
+- Paiements : le statut change avant l'ajout des crédits, donc jamais deux fois.
+- IA : 4000 questions gratuites par jour pour toute l'application (variable PLAFOND_IA_JOUR ; 0 = sans limite). Les comptes qui ont déjà payé continuent.
+- Protections du navigateur sur tous les fichiers ; versions des bibliothèques figées.
+Fichiers modifiés : jetson_server.py, agent_acces.py, jetson-ai.html, admin.html, requirements.txt, VERSION.txt.

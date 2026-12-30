@@ -109,9 +109,11 @@ LIMITE = int(os.environ.get("DAILY_LIMIT", "0"))  # 0 = aucune limite de questio
 CHAMP_CLE = {"eleve": "matricule", "enseignant": "tel", "parent": "tel", "visiteur": "tel"}
 SUR_RENDER = bool(os.environ.get("RENDER"))   # V78 : Render pose toujours cette variable lui-même
 TRUST_PROXY = os.environ.get("TRUST_PROXY", "") == "1" or SUR_RENDER
-for _c in ("pin text", "pin_essais integer default 0", "pin_bloque real default 0", "vu real default 0", "bloque integer default 0", "notif_vu real default 0", "dernier_matiere text", "dernier_niveau text", "serie text"):
+for _c in ("pin text", "pin_essais integer default 0", "pin_bloque real default 0", "vu real default 0", "bloque integer default 0", "notif_vu real default 0", "dernier_matiere text", "dernier_niveau text", "serie text", "pin_tours integer default 0", "pin_temp real default 0"):
     try: DB.execute("alter table users add column " + _c); DB.commit()
     except sqlite3.OperationalError: pass
+try: DB.execute("alter table sessions add column vu real default 0"); DB.commit()   # V96 : dernière utilisation de la connexion
+except sqlite3.OperationalError: pass
 try: DB.execute("alter table notions add column matiere text"); DB.commit()
 except sqlite3.OperationalError: pass
 try: DB.execute("alter table cours_direct add column rappel real default 0"); DB.commit()
@@ -150,12 +152,37 @@ def hcle(role, cle):
 def masque(m):
     m = str(m).strip(); return (m[:4] + "••••" + m[-1:]) if len(m) >= 6 else "••••"
 def hpin(pin, sel=None):
-    sel = sel or secrets.token_hex(8); return sel + "$" + hashlib.pbkdf2_hmac("sha256", str(pin).encode(), sel.encode(), 120000).hex()
+    """V96 : le code est d'abord mêlé à la clé du serveur (secret.key). Avec la base seule, un voleur ne peut plus retrouver un code de 4 chiffres en les essayant tous."""
+    sel = sel or secrets.token_hex(16); p = hmac.new(SECRET, b"pin:" + str(pin).encode(), hashlib.sha256).digest()
+    return "p2$" + sel + "$" + hashlib.pbkdf2_hmac("sha256", p, sel.encode(), 120000).hex()
+def pin_facile(pin):
+    """V96 : codes que n'importe qui essaie en premier."""
+    p = str(pin); n = len(p)
+    return len(set(p)) <= 1 or p in "01234567890" or p in "09876543210" or any(n % k == 0 and p == p[:k] * (n // k) for k in (2, 3) if n > k) or p in ("2580", "0852", "1122", "2233", "112233", "123321", "1221", "159753", "147258", "123654", "2024", "2025", "2026", "2027")
+MSG_FACILE = "Ce code est trop facile à deviner. Choisis-en un autre (pas 1234, 0000 ni 1212)."
 def verif_pin(pin, stock):
-    try: sel, h = stock.split("$", 1)
+    try:
+        if stock.startswith("p2$"): return hmac.compare_digest(hpin(pin, stock.split("$")[1]), stock)
+        sel, h = stock.split("$", 1)      # ancien format, remplacé à la prochaine connexion réussie
+        return hmac.compare_digest(hashlib.pbkdf2_hmac("sha256", str(pin).encode(), sel.encode(), 120000).hex(), h)
     except Exception: return False
-    return hmac.compare_digest(hpin(pin, sel).split("$", 1)[1], h)
+SURVEILLES = {"admin-echec": 5, "admin-double-echec": 3, "admin-creation-refusee": 3, "connexion-echec": 20, "pin-echec": 20, "sms-secret-refuse": 5}   # événement : nombre en 10 minutes
+_SURV = {}; _DITES = {}; _VSU = threading.Lock()
+def alerte_securite(evt, ip):
+    """V96 : trop d'échecs en 10 minutes = une notification sur le téléphone de l'administratrice (une par heure au plus et par type)."""
+    m = SURVEILLES.get(evt)
+    if not m: return
+    t = time.time()
+    with _VSU:
+        L = _SURV[evt] = [x for x in _SURV.get(evt, []) if t - x < 600][-200:] + [t]
+        if len(L) < m or t - _DITES.get(evt, 0) < 3600: return
+        _DITES[evt] = t
+    quoi = {"connexion-echec": "connexions ratées", "pin-echec": "codes secrets faux", "sms-secret-refuse": "faux SMS de paiement"}.get(evt, "essais ratés sur l'administration")
+    _log_admin(ip, "alerte-securite", evt, "%d en 10 minutes" % len(L))
+    push_admin("🛡️ Jetson AI : essais suspects", "%d %s en 10 minutes. Regarde la page Sécurité." % (len(L), quoi), "securite", url="#/securite")
 def jrn(ip, evt, info=""):
+    try: alerte_securite(evt, ip)
+    except Exception: pass
     try: sql("insert into journal(ip, evt, info) values(?,?,?)", (str(ip)[:45], evt[:40], str(info)[:80])); sql("delete from journal where id < (select max(id) from journal) - 2000")
     except Exception: pass
 PIN_RE = re.compile(r"[0-9]{4,6}")
@@ -213,6 +240,7 @@ def migrer_matricules():
 
 migrer_matricules()
 
+CHAMPS_FICHE = {"matricule", "nom", "prenoms", "genre", "niveau", "etudes", "serie", "region", "ville", "etab", "ecole", "ecole_libre", "tel", "naissance", "age", "pays", "hab", "email", "charte"}
 def inscrire(c, ip):
     role = c.get("role"); d = c.get("data") or {}
     if not isinstance(role, str) or role not in CHAMP_CLE: return 400, {"error": "Profil invalide."}
@@ -225,6 +253,7 @@ def inscrire(c, ip):
     if trop_de_tentatives(ip, "inscription-rafale", 60, 60): jrn(ip, "inscriptions-en-rafale"); return 429, {"error": "Beaucoup d'inscriptions en même temps. Réessaie dans une minute."}
     pin = str(d.get("pin", "")).strip()
     if not PIN_RE.fullmatch(pin): return 400, {"error": "Choisis un code secret de 4 à 6 chiffres."}
+    if pin_facile(pin): return 400, {"error": MSG_FACILE}
     code_prof = ""
     if role == "enseignant":
         code_prof = re.sub(r"[^A-Z0-9]", "", str(d.get("code_prof", "")).upper())[:20]
@@ -233,7 +262,7 @@ def inscrire(c, ip):
         cp = sql("select max, used, exp from codes_prof where code=?", (code_prof,)).fetchone()
         if not cp or (cp[2] and cp[2] < time.time()) or (cp[0] and cp[1] >= cp[0]):
             jrn(ip, "code-prof-refuse"); return 403, {"error": "Code de validation invalide, expiré ou déjà utilisé."}
-    donnees = {k: str(v)[:120] for k, v in d.items() if k not in ("pin", "pin2", "code_prof", "site_web")}
+    donnees = {k: str(v)[:120] for k, v in d.items() if k in CHAMPS_FICHE}   # V96 : seulement les champs prévus
     if role == "eleve": donnees.pop("matricule", None); donnees["mat_masque"] = masque(cle)
     serie = str(d.get("serie", "")).strip().upper()[:1]
     if serie not in series_pour(donnees.get("etudes", "")): serie = ""
@@ -268,22 +297,30 @@ def connecter(c, ip):
     if not PIN_RE.fullmatch(pin): return 400, {"error": "Écris ton code secret (4 à 6 chiffres)."}, None
     u = sql("select * from users where role=? and cle=?", (role, hcle(role, cle))).fetchone()
     KO = "Identifiant ou code secret incorrect."
-    if not u:
-        hpin(pin); jrn(ip, "connexion-echec", role); return 401, {"error": KO}, None
+    BLOQUE = "Trop d'erreurs avec cet identifiant. Attends quelques minutes, puis réessaie."
+    if not u:   # V96 : même réponse que pour un vrai compte, y compris après 5 erreurs : on ne peut pas savoir si le compte existe
+        k = "connexion-vide|" + hcle("eleve", role + cle)[:40]
+        if compte_echecs(k, 600) >= 5: hpin(pin); return 429, {"error": BLOQUE}, None
+        hpin(pin); enregistrer_echec(k); jrn(ip, "connexion-echec", role); return 401, {"error": KO}, None
     if len(u) > 13 and u[13]: return 403, {"error": "Ce compte est bloqué. Contacte l'équipe Jetson AI."}, None
-    if (u[11] or 0) > time.time(): return 429, {"error": "Compte bloqué quelques minutes après plusieurs erreurs. Réessaie plus tard."}, None
+    if (u[11] or 0) > time.time(): hpin(pin); return 429, {"error": BLOQUE}, None
     stock = u[9]
     if not stock:
         sql("update users set pin=?, pin_essais=0 where id=?", (hpin(pin), u[0]))  # ancien compte : le premier code saisi devient son code secret
     elif not verif_pin(pin, stock):
         n = (u[10] or 0) + 1
-        if n >= 5: sql("update users set pin_essais=0, pin_bloque=? where id=?", (time.time() + 600, u[0]))
+        if n >= 5:   # V96 : 10 minutes, puis 30, 60 et 240 si les erreurs continuent
+            k = (sql("select pin_tours from users where id=?", (u[0],)).fetchone() or [0])[0] or 0
+            sql("update users set pin_essais=0, pin_tours=?, pin_bloque=? where id=?", (k + 1, time.time() + 60 * (10, 30, 60, 240)[min(k, 3)], u[0]))
         else: sql("update users set pin_essais=? where id=?", (n, u[0]))
         jrn(ip, "pin-echec", "uid %d" % u[0]); return 401, {"error": KO}, None
     if c.get("niveau") and u[5] and u[5] != c["niveau"]: return 403, {"error": "Le niveau d'enseignement ne correspond pas à votre inscription."}, None
-    sql("update users set pin_essais=0 where id=?", (u[0],)); sql("delete from sessions where cree<?", (time.time() - 2592000,))
-    tok = secrets.token_urlsafe(32); sql("insert into sessions values(?,?,?)", (tok, u[0], time.time()))
-    return 200, {"user": utilisateur(u)}, tok
+    tmp = (sql("select pin_temp from users where id=?", (u[0],)).fetchone() or [0])[0] or 0
+    if tmp and tmp < time.time(): return 403, {"error": "Ce code temporaire n'est plus valable. Demande un nouveau code à l'équipe Jetson AI."}, None   # V96 : 24 heures
+    if stock and not stock.startswith("p2$"): sql("update users set pin=? where id=?", (hpin(pin), u[0]))
+    sql("update users set pin_essais=0, pin_tours=0 where id=?", (u[0],)); sql("delete from sessions where cree<?", (time.time() - 2592000,))
+    tok = secrets.token_urlsafe(32); sql("insert into sessions(token,uid,cree,vu) values(?,?,?,?)", (tok, u[0], time.time(), time.time()))
+    return 200, {"user": utilisateur(u), **({"changer_code": True} if tmp else {})}, tok
 
 
 # ---------- Robot WhatsApp (API WhatsApp Business Cloud de Meta) ----------
@@ -2584,6 +2621,7 @@ def creer_devoir(u, c):
     try: b = base64.b64decode(str(c.get("pdf", "")).split(",")[-1], validate=False)
     except Exception: return 400, {"error": "Le fichier n'a pas pu être lu."}
     if not b.startswith(b"%PDF-"): return 400, {"error": "Choisis un fichier PDF."}
+    if len(b) <= 4200000 and pdf_dangereux(b): jrn("prof %d" % u[0], "pdf-refuse"); return 400, {"error": "Ce PDF contient un programme ou un fichier caché. Enregistre ton devoir de nouveau en PDF depuis Word, puis réessaie."}
     if len(b) > 4200000: return 413, {"error": "Le PDF est trop lourd (4 Mo au maximum). Réduis-le puis réessaie."}
     if sql("select count(*) from devoirs where cid=? and t>?", (r[0], time.time() - 86400)).fetchone()[0] >= 10: return 429, {"error": "Déjà 10 devoirs aujourd'hui pour cette classe."}
     cur = sql("insert into devoirs(cid,t,titre,limite,taille) values(?,?,?,?,?)", (r[0], time.time(), titre, lim, len(b))); did = cur.lastrowid
@@ -3536,6 +3574,16 @@ def verifier_credits(uid, mode):
     if s < cout_credits(mode, R): return 402, {"error": "Tu n'as plus assez de crédits. Recharge tes crédits pour continuer.", "credits": s, "recharger": True}
     return None
 RESERVES = {}; _VR = threading.Lock()
+PLAFOND_JOUR = int(os.environ.get("PLAFOND_IA_JOUR", "4000") or 0)   # V96 : questions gratuites à l'IA par jour, pour toute l'application (0 = pas de plafond). Environ 12 F par question.
+_PLAF = {"t": 0, "n": 0, "dit": ""}
+def plafond_atteint(uid):
+    """Protège ta facture : au-delà du plafond, seuls les comptes qui ont déjà payé continuent. Tu es prévenue à 80 %."""
+    if not PLAFOND_JOUR: return False
+    j = time.strftime("%Y-%m-%d")
+    if time.time() - _PLAF["t"] > 20: _PLAF.update(t=time.time(), n=sql("select coalesce(sum(n),0) from usage where jour=?", (j,)).fetchone()[0])
+    if _PLAF["n"] >= PLAFOND_JOUR * .8 and _PLAF["dit"] != j:
+        _PLAF["dit"] = j; push_admin("⚠️ Beaucoup de questions à l'IA", "%d questions aujourd'hui sur %d. À 12 F l'une, cela fait environ %d F." % (_PLAF["n"], PLAFOND_JOUR, _PLAF["n"] * 12), "plafond", url="#/couts")
+    return _PLAF["n"] >= PLAFOND_JOUR and not sql("select 1 from paiements where uid=? and statut='valide' limit 1", (uid,)).fetchone()
 def reserver_credits(uid, mode):
     """V78 : met de côté le prix de la réponse en cours. Avec 1 crédit, on ne peut plus poser 8 questions en même temps. Renvoie (montant, erreur)."""
     R = reglages_paie()
@@ -3624,7 +3672,8 @@ def traiter_paiement(pid):
         if sql("update sms_recus set utilise=1 where id=? and utilise=0", (s[0],)).rowcount != 1: continue
         if R.get("validation_manuelle"):
             sql("update paiements set note='SMS vérifié' where id=?", (pid,)); return "verifie"
-        credits_ajouter(p[1], p[3], "paiement %d F" % p[2]); sql("update paiements set statut='valide', note='automatique' where id=?", (pid,))
+        if sql("update paiements set statut='valide', note='automatique' where id=? and statut='attente'", (pid,)).rowcount != 1: return "valide"
+        credits_ajouter(p[1], p[3], "paiement %d F" % p[2])
         try: notifier([p[1]], "Crédits ajoutés", "Ton paiement de %d F est validé : +%d crédits." % (p[2], p[3]), "/#chat", "info")
         except Exception: pass
         return "valide"
@@ -3756,10 +3805,11 @@ def admin_paiements(c, ip, op):
         p = sql("select id,uid,montant,credits,statut from paiements where id=?", (ent(c.get("id")),)).fetchone()
         if not p or p[4] == "valide" or (op == "paie_refuser" and p[4] != "attente"): return 404, {"error": "Paiement introuvable ou déjà traité."}
         if op == "paie_valider":
-            credits_ajouter(p[1], p[3], "paiement %d F (validé par l'admin)" % p[2]); sql("update paiements set statut='valide', note='à la main' where id=?", (p[0],))
+            if sql("update paiements set statut='valide', note='à la main' where id=? and statut!='valide'", (p[0],)).rowcount != 1: return 404, {"error": "Paiement déjà validé."}   # V96 : le statut change d'abord, donc jamais deux fois
+            credits_ajouter(p[1], p[3], "paiement %d F (validé par l'admin)" % p[2])
             try: notifier([p[1]], "Crédits ajoutés", "Ton paiement de %d F est validé : +%d crédits." % (p[2], p[3]), "/#chat", "info")
             except Exception: pass
-        else: sql("update paiements set statut='refuse', note='refusé' where id=?", (p[0],))
+        elif sql("update paiements set statut='refuse', note='refusé' where id=? and statut='attente'", (p[0],)).rowcount != 1: return 404, {"error": "Paiement déjà traité."}
         _log_admin(ip, op, "paiement %d" % p[0], "%d F" % p[2]); return 200, {"ok": True}
     if op == "credits_offrir":
         r = sql("select id from users where id=?", (ent(c.get("id")),)).fetchone(); n = ent(c.get("n"))
@@ -3779,6 +3829,38 @@ def admin_paiements(c, ip, op):
 
 # ---------- Atelier d'exposé (espace visiteur) ----------
 def _txt(v, n): return str(v or "")[:n]
+def photo_propre(u):
+    """V96 : vérifie que c'est vraiment une photo JPEG et enlève ce que le téléphone y a caché (lieu GPS, modèle, date). '' si ce n'est pas une photo."""
+    try:
+        b = base64.b64decode(u.split(",", 1)[1], validate=True)
+        if b[:3] != b"\xff\xd8\xff": return ""
+        out, i = bytearray(b[:2]), 2
+        while i + 4 <= len(b):
+            if b[i] != 0xFF: return ""
+            m = b[i + 1]
+            if m == 0xDA: return "data:image/jpeg;base64," + base64.b64encode(bytes(out) + b[i:]).decode()      # début de l'image elle-même
+            n = int.from_bytes(b[i + 2:i + 4], "big")
+            if n < 2: return ""
+            if not (0xE1 <= m <= 0xED or m == 0xEF or m == 0xFE): out += b[i:i + 2 + n]      # E1-EF : EXIF, GPS… ; FE : commentaire (E0 et EE servent à l'affichage)
+            i += 2 + n
+    except Exception: pass
+    return ""
+RE_PDF_ACTIF = re.compile(rb"/(?:JavaScript|JS|Launch|EmbeddedFiles?|RichMedia|SubmitForm|ImportData|XFA)(?![A-Za-z])")
+def pdf_dangereux(b):
+    """V96 : refuse un PDF qui contient un programme ou un fichier caché, même compressé. Ce n'est pas un antivirus, mais c'est par là que passent les PDF piégés."""
+    import zlib
+    def net(x): return re.sub(rb"#([0-9A-Fa-f]{2})", lambda m: bytes([int(m[1], 16)]), x)
+    if RE_PDF_ACTIF.search(net(re.sub(rb"stream\r?\n.*?endstream", b"stream endstream", b, flags=re.S))): return True      # sans les images et polices : leurs octets au hasard donneraient de fausses alertes
+    reste = 30000000; fin = time.time() + 4
+    for k, m in enumerate(re.finditer(rb"stream\r?\n", b)):
+        if k > 4000 or reste <= 0 or time.time() > fin: break
+        t = net(b[max(0, m.start() - 400):m.start()]); t = t[t.rfind(b"obj") + 3:]
+        if b"/ObjStm" not in t or b"FlateDecode" not in t: continue      # les objets rangés dans un paquet compressé
+        try: x = zlib.decompressobj().decompress(b[m.end():m.end() + 4000000], min(reste, 3000000))
+        except Exception: continue
+        reste -= len(x)
+        if RE_PDF_ACTIF.search(net(x)): return True
+    return False
 def nettoyer_expose(d):
     d = d if isinstance(d, dict) else {}
     out = {k: _txt(d.get(k), 160) for k in ("ecole", "classe", "matiere", "prof", "annee", "niveau", "theme", "groupe", "modele", "oeuvre")}
@@ -3789,7 +3871,7 @@ def nettoyer_expose(d):
     def img_ok(u): return bool(re.fullmatch(r"/api/img/\d{1,6}", u) or re.fullmatch(r"data:image/jpeg;base64,[A-Za-z0-9+/=]+", u))
     for k in ("logo", "illustration"):
         u = _txt(d.get(k), 700000)
-        out[k] = u if img_ok(u) else ""
+        out[k] = (photo_propre(u) if u.startswith("data:") else u) if img_ok(u) else ""
     sec = []
     for s in (d.get("sections") if isinstance(d.get("sections"), list) else [])[:40]:
         if not isinstance(s, dict): continue
@@ -3798,6 +3880,8 @@ def nettoyer_expose(d):
             if not isinstance(im, dict): continue
             u = _txt(im.get("url"), 400000)
             if not img_ok(u): continue
+            if u.startswith("data:"): u = photo_propre(u)
+            if not u: continue
             ims.append({"url": u, "legende": _txt(im.get("legende"), 200), "source": _txt(im.get("source"), 200)})
         sec.append({"titre": _txt(s.get("titre"), 150), "n": 2 if s.get("n") == 2 else 1, "texte": _txt(s.get("texte"), 6000), "images": ims, "mise": s.get("mise") if s.get("mise") in ("haut", "bas", "gauche", "droite", "galerie") else "haut"})
     out["sections"] = sec
@@ -4219,6 +4303,71 @@ def admin_jeton_valide(valeur, ip):
         if hmac.compare_digest(str(valeur), j) and ipj == str(ip)[:60]: bon = True
     return bon
 
+# V96 : deuxième code (application de sécurité du téléphone) pour entrer dans l'administration. Facultatif : elle l'active dans « Sécurité ».
+_REQ = threading.local()
+def _double():
+    if os.environ.get("ADMIN_DOUBLE_OFF") == "1": return {}      # secours : téléphone perdu et codes de secours perdus
+    r = sql("select val from reglages where cle='admin_double'").fetchone()
+    if not r: return {}
+    d = json.loads(r[0])            # abîmé = erreur = accès refusé (jamais ouvert par défaut)
+    if not d.get("cle"): raise ValueError("double")
+    return d
+def _garder_double(d): sql("insert into reglages(cle,val) values('admin_double',?) on conflict(cle) do update set val=excluded.val", (json.dumps(d),))
+def totp(cle, pas):
+    m = hmac.new(base64.b32decode(cle), int(pas).to_bytes(8, "big"), hashlib.sha1).digest(); o = m[-1] & 15      # RFC 6238 : SHA-1 est imposé par les applications de sécurité
+    return "%06d" % ((int.from_bytes(m[o:o + 4], "big") & 0x7fffffff) % 1000000)
+def totp_bon(d, code):
+    """Un code n'est accepté qu'une fois, avec 30 secondes de tolérance."""
+    n = int(time.time() // 30); bon = 0
+    for p in (n - 1, n, n + 1):
+        if hmac.compare_digest(totp(d["cle"], p), str(code)) and p > d.get("pas", 0): bon = p
+    return bon
+def _signe_double(fin, d): return hmac.new(SECRET, ("double|%s|%s" % (fin, d["cle"])).encode(), hashlib.sha256).hexdigest()
+def _biscuit_double(d):
+    fin = str(int(time.time() + 30 * 86400)); h = getattr(_REQ, "h", None)
+    if h is not None: h._biscuits = ["adm2f=%s.%s; HttpOnly; SameSite=Strict; Path=/; Max-Age=2592000%s" % (fin, _signe_double(fin, d), "; Secure" if TRUST_PROXY else "")]
+def _appareil_double(d):
+    h = getattr(_REQ, "h", None)
+    for p in ((h.headers.get("Cookie") or "") if h is not None else "").split(";"):
+        p = p.strip()
+        if p.startswith("adm2f=") and "." in p:
+            fin, s = p[6:].split(".", 1)
+            if fin.isdigit() and int(fin) > time.time() and hmac.compare_digest(s, _signe_double(fin, d)): return True
+    return False
+_VDO = threading.Lock()
+def double_verifier(c, ip):
+    """None si c'est bon. Appelé seulement quand le code administrateur est juste."""
+    try: d = _double()
+    except Exception: return 403, {"error": "La vérification en deux étapes ne répond pas. Accès refusé."}
+    if not d or _appareil_double(d): return None
+    otp = re.sub(r"[^0-9A-Za-z]", "", str(c.get("otp") or ""))[:20]
+    if not otp: return 403, {"error": "Écris le code à 6 chiffres de ton application de sécurité.", "double": True}
+    with _VDO:
+        if compte_echecs("admin-double|*", 900) >= 5: return 429, {"error": "Trop d'essais. Réessaie dans 15 minutes.", "double": True}
+        d = _double(); p = totp_bon(d, otp) if len(otp) == 6 and otp.isdigit() else 0
+        s = next((x for x in d.get("secours", []) if verif_pin(otp.upper(), x)), None) if len(otp) == 10 else None
+        if not p and not s:
+            enregistrer_echec("admin-double|*"); jrn(ip, "admin-double-echec"); return 403, {"error": "Ce code n'est pas bon. Attends le prochain et réessaie.", "double": True}
+        if p: d["pas"] = p
+        else: d["secours"].remove(s); _log_admin(ip, "code-de-secours", "utilisé", "il en reste %d" % len(d["secours"]))
+        _garder_double(d); _biscuit_double(d)
+    return None
+def admin_double(c, ip, op):
+    d = _double()
+    if op == "double_etat": return 200, {"actif": bool(d), "secours": len(d.get("secours", []))}
+    if op == "double_preparer":
+        if d: return 400, {"error": "La vérification en deux étapes est déjà activée."}
+        ADMIN_DOUBLE_NEUF.update(cle=base64.b32encode(secrets.token_bytes(20)).decode(), t=time.time())
+        return 200, {"cle": ADMIN_DOUBLE_NEUF["cle"], "lien": "otpauth://totp/Jetson%20Pro:administration?secret=" + ADMIN_DOUBLE_NEUF["cle"] + "&issuer=Jetson%20Pro"}
+    if op == "double_activer":
+        if d or not ADMIN_DOUBLE_NEUF.get("cle") or time.time() - ADMIN_DOUBLE_NEUF["t"] > 1800: return 400, {"error": "Recommence depuis le début."}
+        n = {"cle": ADMIN_DOUBLE_NEUF["cle"], "pas": 0}; p = totp_bon(n, re.sub(r"\D", "", str(c.get("otp") or "")))
+        if not p: return 400, {"error": "Ce code n'est pas bon. Vérifie que l'heure de ton téléphone est automatique, puis écris le nouveau code."}
+        S = ["".join(secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(10)) for _ in range(6)]
+        n.update(pas=p, secours=[hpin(x) for x in S]); _garder_double(n); _biscuit_double(n); ADMIN_DOUBLE_NEUF.clear(); ADMIN_JETONS.clear(); _log_admin(ip, "double-code", "activé")
+        return 200, {"ok": True, "secours": S}
+    sql("delete from reglages where cle='admin_double'"); _log_admin(ip, "double-code", "désactivé"); return 200, {"ok": True}
+ADMIN_DOUBLE_NEUF = {}
 def admin_auth(c, ip):
     """Vérifie le code administrateur, ou le jeton temporaire donné après une entrée réussie du code.
     Seuls les codes FAUX comptent pour le blocage (8 par adresse et 30 au total, par 15 minutes)."""
@@ -4235,6 +4384,8 @@ def admin_auth(c, ip):
     if not bon:
         for k in (str(ip)[:60], "*"): enregistrer_echec("admin-echec|" + k)
         jrn(ip, "admin-echec"); return 403, {"error": "Code incorrect."}
+    err = double_verifier(c, ip)
+    if err: return err
     if time.time() - ADMIN_VUS.get(str(ip), 0) > 1800:   # V78 : chaque entrée laisse une trace dans « Sécurité »
         if len(ADMIN_VUS) > 500: ADMIN_VUS.clear()
         ADMIN_VUS[str(ip)] = time.time(); _log_admin(ip, "entree-admin", "adresse " + str(ip)[:45])
@@ -4407,6 +4558,7 @@ def admin_api(c, ip):
     def user(): return sql("select * from users where id=?", (ent(c.get("id")),)).fetchone()
     if op in ("paie_etat", "paie_alerte", "paie_valider", "paie_refuser", "credits_offrir", "ultime_offrir", "paie_reglages"): return admin_paiements(c, ip, op)
     if op in ("alerte_etat", "alerte_abonner", "alerte_retirer", "alerte_essai"): return admin_alertes(c, ip, op)
+    if op in ("double_etat", "double_preparer", "double_activer", "double_couper"): return admin_double(c, ip, op)
     if op == "sauvegarde": return admin_sauvegarde(c, ip)
     if op in ("savoirs_liste", "savoir_ajouter", "savoir_valider", "savoir_refuser", "savoir_supprimer"): return admin_savoirs(c, ip, op)
     if op == "notif_etat":
@@ -4508,7 +4660,7 @@ def admin_api(c, ip):
         r = user()
         if not r: return 404, {"error": "Compte introuvable."}
         tmp = "".join(secrets.choice("0123456789") for _ in range(6))
-        sql("update users set pin=?, pin_essais=0, pin_bloque=0 where id=?", (hpin(tmp), r[0])); sql("delete from sessions where uid=?", (r[0],))
+        sql("update users set pin=?, pin_essais=0, pin_bloque=0, pin_tours=0, pin_temp=? where id=?", (hpin(tmp), time.time() + 86400, r[0])); sql("delete from sessions where uid=?", (r[0],))
         _log_admin(ip, "reinit-code", "uid %d" % r[0]); jrn(ip, "pin-reinitialise", "uid %d" % r[0]); return 200, {"pin_temporaire": tmp}
     if op == "bloquer":
         r = user()
@@ -4600,15 +4752,19 @@ def reinit_pin(c, ip):
     u = sql("select id from users where role=? and cle=?", (role, hcle(role, cle))).fetchone()
     if not u: return 404, {"error": "Aucun compte trouvé."}
     tmp = "".join(secrets.choice("0123456789") for _ in range(6))
-    sql("update users set pin=?, pin_essais=0, pin_bloque=0 where id=?", (hpin(tmp), u[0])); sql("delete from sessions where uid=?", (u[0],)); jrn(ip, "pin-reinitialise", "uid %d" % u[0])
+    sql("update users set pin=?, pin_essais=0, pin_bloque=0, pin_tours=0, pin_temp=? where id=?", (hpin(tmp), time.time() + 86400, u[0])); sql("delete from sessions where uid=?", (u[0],)); jrn(ip, "pin-reinitialise", "uid %d" % u[0])
     return 200, {"pin_temporaire": tmp}
 def changer_pin(u, c, ip, jeton=""):
     if trop_de_tentatives(str(u[0]), "chg-pin", 8, 900): return 429, {"error": "Trop d'essais."}
     nv = str(c.get("nouveau", "")).strip()
     if not PIN_RE.fullmatch(nv): return 400, {"error": "Le nouveau code doit avoir 4 à 6 chiffres."}
     if not u[9] or not verif_pin(str(c.get("ancien", "")).strip(), u[9]): return 403, {"error": "Ancien code incorrect."}
-    sql("update users set pin=?, pin_essais=0 where id=?", (hpin(nv), u[0]))
+    if pin_facile(nv): return 400, {"error": MSG_FACILE}
+    if nv == str(c.get("ancien", "")).strip(): return 400, {"error": "Choisis un code différent de l'ancien."}
+    sql("update users set pin=?, pin_essais=0, pin_temp=0 where id=?", (hpin(nv), u[0]))
     sql("delete from sessions where uid=? and token<>?", (u[0], str(jeton)))   # V78 : les autres appareils connectés sont déconnectés
+    try: notifier([u[0]], "🔑 Code secret changé", "Ton code secret vient d'être changé. Si ce n'est pas toi, préviens l'équipe tout de suite.", "/#chat", "info")
+    except Exception: pass
     return 200, {"ok": True}
 MANIFEST = {"id": "/", "name": "Jetson AI – assistant scolaire", "short_name": "Jetson AI", "start_url": "/", "scope": "/",
             "display": "standalone", "orientation": "portrait", "background_color": "#0c3422", "theme_color": "#0c3422",
@@ -4618,6 +4774,11 @@ MANIFEST = {"id": "/", "name": "Jetson AI – assistant scolaire", "short_name":
                       {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
                       {"src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
                       {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+# V95 : Jetson Pro (l'administration) s'installe aussi sur l'ordinateur, à part de Jetson AI
+MANIFEST_PRO = {"id": ADMIN_PATH, "name": "Jetson Pro", "short_name": "Jetson Pro", "start_url": ADMIN_PATH, "scope": ADMIN_PATH, "display": "standalone",
+                "background_color": "#0c3422", "theme_color": "#0c3422", "lang": "fr", "dir": "ltr", "description": "L'administration de Jetson AI.",
+                "icons": [{"src": "/pro-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/pro-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                          {"src": "/pro-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 # Lien entre le site et l'application Android du Play Store : sans ce fichier, l'application s'ouvre avec la barre
 # d'adresse du navigateur en haut. L'empreinte est donnée par l'outil qui fabrique l'application ; elle se met dans
 # la variable d'environnement ANDROID_FINGERPRINT (et ANDROID_PACKAGE pour le nom du paquet).
@@ -4828,13 +4989,13 @@ def diffuser_nouveaute():
 
 # V94 : alerte de paiement sur le téléphone de l'administratrice, même quand Jetson Pro et Chrome sont fermés
 DB.execute("create table if not exists admin_abos(endpoint text primary key, p256dh text, auth text, cree real)"); DB.commit()
-def push_admin(titre, texte, marque="", attendre=False):
+def push_admin(titre, texte, marque="", attendre=False, url="#/paiements"):
     """Envoie une notification urgente aux téléphones de l'administration. Renvoie le nombre de téléphones atteints si attendre=True."""
     if not PUSH_OK: return 0
     def go():
         n = 0
         try:
-            charge = json.dumps({"t": str(titre)[:80], "b": str(texte)[:160], "u": ADMIN_PATH + "#/paiements", "g": marque or "paiement"}, ensure_ascii=False).encode("utf8")
+            charge = json.dumps({"t": str(titre)[:80], "b": str(texte)[:160], "u": ADMIN_PATH + url, "g": marque or "paiement"}, ensure_ascii=False).encode("utf8")
             for a in sql("select endpoint,p256dh,auth from admin_abos order by cree desc limit 5").fetchall(): n += 1 if push_un(a, charge, "high", "1800") else 0
         except Exception as e: jrn("admin", "alerte-erreur", type(e).__name__)
         return n
@@ -4999,8 +5160,10 @@ SITEMAP_XML = ("""<?xml version="1.0" encoding="UTF-8"?>
 </urlset>""").encode("utf-8")
 
 FIXES_CACHE = {}
-FICHIERS_FIXES = {"/logo-anime-texte.svg", "/logo-anime-splash.svg", "/logo-anime.svg", "/icon-192.png", "/icon-512.png", "/icon-maskable-192.png", "/icon-maskable-512.png", "/og-image.jpg", "/favicon.ico"}
+FICHIERS_FIXES = {"/logo-anime-texte.svg", "/logo-anime-splash.svg", "/logo-anime.svg", "/icon-192.png", "/icon-512.png", "/icon-maskable-192.png", "/icon-maskable-512.png", "/og-image.jpg", "/favicon.ico", "/pro-192.png", "/pro-512.png", "/pro-maskable-512.png"}
 TYPES_FIXES = {"svg": "image/svg+xml", "png": "image/png", "jpg": "image/jpeg", "webp": "image/webp", "woff2": "font/woff2", "ico": "image/x-icon"}
+ENTETES_SECURITE = (("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"), ("Referrer-Policy", "same-origin"), ("Strict-Transport-Security", "max-age=63072000; includeSubDomains"),
+                    ("Cross-Origin-Opener-Policy", "same-origin-allow-popups"), ("Cross-Origin-Resource-Policy", "same-origin"), ("X-Permitted-Cross-Domain-Policies", "none"))
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def ip(self):
@@ -5066,8 +5229,9 @@ class H(BaseHTTPRequestHandler):
     def session(self):
         t = self.jeton()
         if not t: return None
-        r = sql("select u.* from sessions s join users u on u.id=s.uid where s.token=? and s.cree>?", (t, time.time() - 2592000)).fetchone()
+        r = sql("select u.* from sessions s join users u on u.id=s.uid where s.token=? and s.cree>? and (coalesce(s.vu,0)=0 or s.vu>?)", (t, time.time() - 2592000, time.time() - 14 * 86400)).fetchone()   # V96 : fermée après 14 jours sans l'utiliser
         if not r: return None
+        sql("update sessions set vu=? where token=? and coalesce(vu,0)<?", (time.time(), t, time.time() - 3600))
         if len(r) > 13 and r[13]: return None  # compte bloqué par l'administrateur
         if len(r) > 12 and time.time() - (r[12] or 0) > 30: marquer_vu(r[0])  # présence : « en ligne » = actif dans les 5 dernières minutes
         return r
@@ -5173,14 +5337,21 @@ class H(BaseHTTPRequestHandler):
         if not o: return False
         h = {x.lower() for x in (self.headers.get("Host"), self.headers.get("X-Forwarded-Host")) if x}
         return urllib.parse.urlparse(o).netloc.lower() not in h
-    def do_GET(self): self._sauf(lambda: self._freine() or self._get())
+    def do_GET(self): _REQ.h = self; self._sauf(lambda: self._freine() or self._get())
 
-    def do_POST(self): self._sauf(lambda: self._freine() or self._post())
+    def do_POST(self): _REQ.h = self; self._sauf(lambda: self._freine() or self._post())
+    def end_headers(self):
+        """V96 : les mêmes protections sur TOUTES les réponses (pages, scripts, images, vidéos), sans doublon."""
+        deja = b"".join(getattr(self, "_headers_buffer", [])).lower()
+        for k, v in ENTETES_SECURITE:
+            if k.lower().encode() + b":" not in deja: self.send_header(k, v)
+        for b in self.__dict__.pop("_biscuits", []): self.send_header("Set-Cookie", b)
+        super().end_headers()
 
     GATE_EXEMPT = {"/fond.mp4", "/fond.jpg", "/health", "/api/acces", "/whatsapp", "/api/sms", "/manifest.webmanifest", "/sw.js",
                    "/logo-anime-texte.svg", "/logo-anime-splash.svg", "/logo-anime.svg",
                    "/icon-192.png", "/icon-512.png", "/icon-maskable-192.png", "/icon-maskable-512.png",
-                   "/.well-known/assetlinks.json", ADMIN_PATH, ADMIN_PATH.rstrip("/") + "/jetson-pro.apk"}
+                   "/.well-known/assetlinks.json", ADMIN_PATH, ADMIN_PATH.rstrip("/") + "/jetson-pro.apk", ADMIN_PATH.rstrip("/") + "/manifest.webmanifest", "/pro-192.png", "/pro-512.png", "/pro-maskable-512.png"}
 
     def _passe_la_barriere(self, p):
         """Avant le lancement officiel, seuls le tableau de bord admin et quelques fichiers techniques
@@ -5302,6 +5473,7 @@ class H(BaseHTTPRequestHandler):
         elif p == ADMIN_PATH and (ICI / "admin.html").exists(): self.envoyer(200, (ICI / "admin.html").read_bytes(), "text/html; charset=utf-8")
         elif p == ADMIN_PATH.rstrip("/") + "/jetson-pro.apk" and (ICI / "jetson-pro.apk").exists():   # V93 : l'application Android de l'administration
             self.envoyer(200, (ICI / "jetson-pro.apk").read_bytes(), "application/vnd.android.package-archive", entetes={"Content-Disposition": 'attachment; filename="Jetson-Pro.apk"'})
+        elif p == ADMIN_PATH.rstrip("/") + "/manifest.webmanifest": self.envoyer(200, json.dumps(MANIFEST_PRO).encode(), "application/manifest+json")
         elif p == "/manifest.webmanifest": self.envoyer(200, json.dumps(MANIFEST).encode(), "application/manifest+json")
         elif p == "/.well-known/assetlinks.json": self.envoyer(200, ASSETLINKS, "application/json")
         elif p == "/sw.js": self.envoyer(200, SW.encode(), "application/javascript; charset=utf-8")
@@ -5399,6 +5571,7 @@ class H(BaseHTTPRequestHandler):
         if not u: return self._routes_post(p, c)
         if p in ROUTES_IA_LIMITE and trop_de_tentatives(str(u[0]), "ia-u", 20, 60): return self.envoyer(429, {"error": "Tu vas trop vite. Attends quelques secondes puis réessaie."})
         n = 0
+        if plafond_atteint(u[0]): return self.envoyer(429, {"error": "Jetson AI a reçu énormément de questions aujourd'hui. Reviens demain, ou recharge ton compte pour continuer tout de suite."})
         if p in ROUTES_IA:
             n, err = reserver_credits(u[0], "carte" if p == "/api/carte" else "parent" if p == "/api/parent/aide" else c.get("mode"))
             if err: return self.envoyer(*err)
