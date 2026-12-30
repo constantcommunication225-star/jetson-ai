@@ -19,8 +19,8 @@ def ecran(u):
     g = E.G; g["traiter_attentes"](); R = g["reglages_paie"](); L = []
     for i, n, p in E.sql("select u.id,u.nom,u.prenoms from liens l join users u on u.id=l.enfant where l.parent=? and l.statut='accepte' order by u.prenoms", (u[0],)).fetchall():
         L.append({"id": i, "nom": E.prenom(p, n), "solde": g["solde_credits"](i), "ultime": g["ultime_jusqua"](i) if R["actif"] and not R.get("demo") else 0})
-    H = [{"nom": E.prenom(p, n), "francs": m, "credits": c, "statut": s or "valide", "t": t, "txid": x if s == "attente" else "", "operateur": o or ""} for p, n, m, c, s, t, x, o in E.sql("select u.prenoms,u.nom,p.montant,d.credits,p.statut,d.t,p.txid,p.operateur from edt_dons d join users u on u.id=d.enfant left join paiements p on p.id=d.pid where d.parent=? order by d.id desc limit 8", (u[0],)).fetchall()]
-    return 200, {"actif": bool(R["actif"]) and not R.get("demo"), "enfants": L, "packs": R["packs"], "ultime_pack": max(x["francs"] for x in R["packs"]), "ultime_jours": g["UL_JOURS"], "operateurs": [{k: x.get(k, "") for k in ("id", "nom", "numero", "titulaire")} for x in R["operateurs"] if x["numero"]], "donnables": donnables(u[0]) if R["actif"] else 0, "historique": H, "seuil": SEUIL}
+    H = [{"nom": E.prenom(p, n), "francs": m, "credits": c, "statut": s or "valide", "t": t, "txid": g["id_public"](x) if s == "attente" else "", "operateur": o or ""} for p, n, m, c, s, t, x, o in E.sql("select u.prenoms,u.nom,p.montant,d.credits,p.statut,d.t,p.txid,p.operateur from edt_dons d join users u on u.id=d.enfant left join paiements p on p.id=d.pid where d.parent=? order by d.id desc limit 8", (u[0],)).fetchall()]
+    return 200, {"actif": bool(R["actif"]) and not R.get("demo"), "enfants": L, "packs": R["packs"], "ultime_pack": max(x["francs"] for x in R["packs"]), "ultime_jours": g["UL_JOURS"], "operateurs": [{k: x.get(k, "") for k in ("id", "nom", "numero", "titulaire", "lien")} for x in R["operateurs"] if x["numero"] or x.get("lien")], "donnables": donnables(u[0]) if R["actif"] else 0, "historique": H, "seuil": SEUIL}
 def payer(u, c, ip):
     e = lien(u, c.get("enfant"))
     if not e: return 404, {"error": "Choisissez votre enfant."}
@@ -67,7 +67,7 @@ def suivre(n, une_fois, notifier):
         E.sql("update edt_dons set dit=1 where id=?", (i,)); notifier([par], "Paiement non trouvé pour %s" % E.prenom(pr, nom), "Votre paiement de %d F n’a pas été retrouvé. Vérifiez l’ID dans le SMS de confirmation, puis recommencez." % m, genre="bilan")
     if not 8 <= n.hour < 20: return
     R = E.G["reglages_paie"]()
-    if not R["actif"] or R.get("demo") or not any(x["numero"] for x in R["operateurs"]): return
+    if not R["actif"] or R.get("demo") or not any(x["numero"] or x.get("lien") for x in R["operateurs"]): return
     for i, pr, nom, s in E.sql("select u.id,u.prenoms,u.nom,c.solde from credits c join users u on u.id=c.uid where c.solde<=? and coalesce(u.bloque,0)=0 and exists(select 1 from liens l where l.enfant=u.id and l.statut='accepte')", (SEUIL,)).fetchall():
         if not une_fois("cred|%s|%s" % (i, "%d-%02d" % n.isocalendar()[:2])): continue
         P = [r[0] for r in E.sql("select parent from liens where enfant=? and statut='accepte'", (i,)).fetchall()]; pr = E.prenom(pr, nom)

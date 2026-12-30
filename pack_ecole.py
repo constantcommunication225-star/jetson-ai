@@ -153,7 +153,7 @@ def ecran(u):
     if not actif(): return 200, {"actif": False}
     transferer(); now = time.time(); m = mois_de(now); R = E.G["reglages_paie"]()
     r = {"actif": True, "peut_gerer": u[1] in RESPONSABLES, "peut_rejoindre": u[1] in ELEVES, "seuil": SEUIL, "palier": PALIER, "plafonds": list(PLAFONDS), "max_classes": MAX_CLASSES,
-         "packs": R["packs"], "operateurs": [{k: x.get(k, "") for k in ("id", "nom", "numero", "titulaire")} for x in R["operateurs"] if x["numero"]], "classes": [], "membre": None}
+         "packs": R["packs"], "operateurs": [{k: x.get(k, "") for k in ("id", "nom", "numero", "titulaire", "lien")} for x in R["operateurs"] if x["numero"] or x.get("lien")], "classes": [], "membre": None}
     q = E.sql("select e.id,e.nom,e.plafond,x.recu_mois,x.mois from edt_ecole_eleves x join edt_ecoles e on e.id=x.ecole where x.uid=?", (u[0],)).fetchone()
     if q: r["membre"] = {"nom": q[1], "recu": q[3] if q[4] == m else 0, "plafond": q[2], "solde": E.G["solde_credits"](u[0])}
     if r["peut_gerer"]:

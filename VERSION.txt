@@ -517,3 +517,59 @@ V84 – 29/12/2026 – Classe de 4e : tous les cours du dossier intégrés
 Physique-Chimie 13 leçons, SVT 9, EDHC 13, Anglais 20, Espagnol 27, Allemand 7, Informatique 7, EPS 10 ; Mathématiques (9 cours en plus) et La CEDEAO complétés.
 Leçons, formules, exercices, corrigés du dossier et 391 schémas placés à leur endroit dans la leçon.
 Fichiers modifiés : corpus.jsonl, images.jsonl, images/ (q4_*.webp), programme_lecons.json, jetson_server.py, VERSION.txt.
+
+V85 – 29/12/2026 – Corrections rédigées et sujets mélangés, dans toutes les matières
+- « Correction » : Jetson AI ne colle plus le barème du correcteur. L'IA lit l'énoncé, refait le raisonnement, vérifie avec le corrigé, puis rédige une copie complète. Consignes de rédaction propres à chaque matière.
+- Contrôle automatique : les points (« 0,5 pt ») sont retirés, et une réponse qui garde le style d'un correcteur est réécrite une fois.
+- Le barème officiel reste disponible : bouton « Voir le barème », ou écrire « barème » / « corrigé officiel ». Les enseignants gardent le document du correcteur.
+- « Donne-moi un sujet » : maths, physique-chimie et SVT (Terminale C, D) = un exercice par année (2021 à 2026), 20 points, leçons différentes. Autres matières, série A et BEPC : l'IA compose à partir de plusieurs années anciennes et récentes. « Le sujet du BAC 2024 » donne toujours le vrai sujet.
+- « Donne-moi un exercice » : tirage au hasard dans la leçon ou dans le programme, sans redonner un exercice déjà proposé.
+Fichiers modifiés : jetson_server.py, jetson-ai.html, VERSION.txt.
+
+V86 – 29/12/2026 – Classe de 3e : les cours de Physique-Chimie intégrés
+12 leçons (1 à 11, puis 14) avec leurs formules, 73 exercices et 116 schémas placés à leur endroit dans la leçon. La leçon « Masse et poids d’un corps », mal extraite avant, est remplacée par une version propre.
+Leçons 12 et 13 : pas dans le dossier. « Puissance et énergie électriques » reste sans cours.
+Fichiers modifiés : corpus.jsonl, images.jsonl, images/ (q3_*.webp), programme_lecons.json, jetson_server.py, VERSION.txt.
+
+V87 – 29/12/2026 – Vraies écritures mathématiques partout
+- Une division s'affiche en fraction (numérateur au-dessus du trait, dénominateur en dessous), plus avec « / ». Les racines, les indices et les puissances sont aussi bien écrits. Vaut pour toutes les classes et toutes les matières, et pour les anciennes conversations.
+- Restent avec la barre : les unités (m/s, N/kg), les droites parallèles (//), les notes (14/20), les dates, les couples chimiques.
+- Consigne renforcée : l'IA ne recopie plus les fractions tapées avec une barre dans les leçons.
+Fichiers modifiés : jetson-ai.html, jetson_server.py, VERSION.txt.
+
+V88 – 30/12/2026 – Les devoirs littéraires sont présentés comme sur une vraie copie
+- Français, philosophie, histoire-géographie, langues, EDHC : alinéa au début de chaque paragraphe, texte aligné à gauche et à droite.
+- Rédaction : introduction en un paragraphe, une idée par paragraphe, connecteurs logiques variés, transition entre les parties, conclusion.
+Fichiers modifiés : jetson-ai.html, jetson_server.py, VERSION.txt.
+
+V89 - Telechargement Word et PDF fidele a l'ecran
+- Expose : le bouton Word donne un vrai fichier .docx (page de garde, couleurs, cadres, sommaire, images, titres comme a l'ecran).
+- Nouveau bouton « Telecharger (PDF) » dans l'atelier d'expose.
+- Les autres telechargements Word (reponses, bibliotheque, cahier de textes, rattrapage) : vrai .docx, vraies fractions et tableaux.
+- Les pages de garde en couleur restent enregistrees quand on rouvre l'expose.
+
+V90 – 30/12/2026 – Payer avec Wave en un clic
+- Bouton « Payer 2 000 F avec Wave » : le lien Wave Business s'ouvre avec le montant du pack déjà écrit (élève, parent, pack école).
+- Le lien se colle dans Administration > Paiements et crédits (ou variable WAVE_LIEN sur Render).
+- Avec la clé WAVE_API_KEY sur Render : Jetson AI demande à Wave si c'est payé, récupère l'ID et ajoute les crédits tout seul (écran « Mes crédits »).
+Fichiers modifiés : jetson-ai.html, admin.html, jetson_server.py, pack_ecole.py, recharge_enfant.py, pack-ecole.js, recharge-enfant.js, VERSION.txt.
+
+V91 – 30/12/2026 – Le logo Wave ouvre directement le paiement
+- Le lien Wave Business est déjà mis. Chaque pack a son lien avec son prix : 500, 1 000, 2 000, 3 000, 4 000, 5 000 et 10 000 F.
+- On choisit le pack, on touche Wave : Wave s'ouvre avec le montant. On revient, on touche « J'ai payé » : le chrono de 5 minutes démarre et l'administration est prévenue.
+- Plus besoin de coller l'ID avec Wave (nom du compte Wave facultatif). MTN ne change pas.
+Fichiers modifiés : jetson-ai.html, admin.html, jetson_server.py, recharge_enfant.py, pack-ecole.js, recharge-enfant.js, VERSION.txt.
+
+V92 – 30/12/2026 – Paiement Wave : le numéro et « Copier le numéro » sont retirés (élève, parent, pack école). MTN garde son numéro.
+Fichiers modifiés : jetson-ai.html, pack-ecole.js, recharge-enfant.js, VERSION.txt.
+
+V93 – 30/12/2026 – Jetson Pro : l'administration en application Android
+- Sur la page d'administration ouverte avec un téléphone Android : bouton « Installer Jetson Pro ».
+- L'application ouvre l'administration ; le code est demandé à l'ouverture et après 15 minutes d'absence. Le code n'est jamais enregistré dans l'application.
+Fichiers modifiés : admin.html, jetson_server.py, VERSION.txt. Nouveau fichier : jetson-pro.apk.
+
+V94 – 30/12/2026 – Alerte de paiement sur le téléphone de l'administratrice
+- Dès que quelqu'un touche « J'ai payé », une notification part avec le nom, le montant et le pack, même si Jetson Pro et Chrome sont fermés.
+- À activer une fois dans Chrome : Administration > Paiements et crédits > Alerte de paiement > Activer, puis « Faire un essai ».
+- Jetson Pro 2.0 (jetson-pro.apk) : s'installe par-dessus la 1.0.
+Fichiers modifiés : admin.html, jetson_server.py, jetson-pro.apk, VERSION.txt.
